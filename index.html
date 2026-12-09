@@ -14,7 +14,6 @@
       --accent: #b84a1e;
       --accent-hover: #9a3b15;
       --green: #2c5e3b;
-      --green-hover: #21472c;
       --border: #e2dbd0;
       --radius: 20px;
       --shadow: 0 10px 30px rgba(31, 36, 31, 0.06);
@@ -70,7 +69,7 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -78,7 +77,7 @@
       text-decoration: none;
       color: var(--muted);
       font-weight: 500;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       transition: color 0.15s;
     }
 
@@ -111,7 +110,7 @@
     .hero p {
       font-size: 1.08rem;
       color: var(--muted);
-      max-width: 740px;
+      max-width: 720px;
       margin: 0;
     }
 
@@ -199,20 +198,6 @@
       cursor: not-allowed;
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-green:hover {
-      background: var(--green-hover);
-    }
-
-    .btn-green:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
     .btn-secondary {
       background: var(--surface-soft);
       color: var(--text);
@@ -265,7 +250,7 @@
       font-size: 0.92rem;
     }
 
-    /* Tariffs */
+    /* Standalone Tariffs Grid */
     .tariff-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -279,37 +264,40 @@
       }
     }
 
-    .tariff-card {
+    .tariff-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .tariff-name {
+    .tariff-title {
       font-weight: 700;
       font-size: 1rem;
-      margin-bottom: 6px;
       color: var(--text);
+    }
+
+    .tariff-time {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .tariff-price {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-top: 4px;
     }
 
     .tariff-price span {
-      font-family: inherit;
-      font-size: 0.95rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: var(--muted);
-    }
-
-    .tariff-note {
-      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -360,7 +348,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 540px) {
@@ -403,48 +391,6 @@
       background: #ffffff;
     }
 
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .password-wrap input {
-      padding-right: 42px;
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      padding: 4px;
-      cursor: pointer;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .eye-btn:hover {
-      color: var(--text);
-    }
-
-    .load-last-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
     .sub-caption {
       font-size: 0.8rem;
       font-weight: 700;
@@ -474,13 +420,6 @@
       background: #fce8e6;
       border: 1px solid #f4c7c3;
       color: #a50e0e;
-    }
-
-    .status-msg.loading {
-      display: block;
-      background: #e8f0fe;
-      border: 1px solid #c2d7fa;
-      color: #174ea6;
     }
 
     .history-panel {
@@ -524,11 +463,11 @@
       padding: 8px 0;
     }
 
+    /* Appeals & Chat */
     .two-col {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
-      align-items: start;
     }
 
     @media (max-width: 820px) {
@@ -538,27 +477,14 @@
     }
 
     footer {
-      padding: 32px 0 44px;
+      padding: 36px 0 48px;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
     }
-  /* Отдельный защищённый стиль для фона */
-  body {
-  background-color: var(--bg) !important;
-  background-image: url("fon.jpg") !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  }
-
-     /* ...остальной ваш CSS-код... */
   </style>
-  <link rel="stylesheet" href="fon.css" />
 </head>
-
-  <body>
+<body>
 
   <header>
     <div class="container nav">
@@ -570,320 +496,235 @@
         <a href="#meters">Счётчики</a>
         <a href="#appeals">Обращения</a>
         <a href="#chat">Чат</a>
-        <a href="#requisites">Реквизиты</a>
         <a href="docs/ustav.pdf" target="_blank" rel="noopener">Устав</a>
-        <a href="docs/musor.pdf" target="_blank" rel="noopener">Договор на мусор</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ПЕРВЫЙ ЭКРАН -->
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Московская область, Талдомский г.о., д. Растовцы</span>
-        <h1>СНТ «Высотка»</h1>
-        <p>Добро пожаловать домой — туда, где тишина леса, чистый воздух и добрые соседи. Здесь собрано всё для спокойной загородной жизни: удобный проезд, актуальные тарифы, передача показаний за пару кликов и прямая связь с правлением.</p>
-        <div class="btn-row" style="margin-top: 20px;">
-          <a class="btn btn-secondary" href="docs/ustav.pdf" target="_blank" rel="noopener">Открыть Устав СНТ (PDF)</a>
-          <a class="btn btn-secondary" href="docs/musor.pdf" target="_blank" rel="noopener">Договор на вывоз мусора (PDF)</a>
-        </div>
+  <main class="container">
+    <div class="hero">
+      <span class="eyebrow">Московская область, Талдомский г.о., д. Растовцы</span>
+      <h1>СНТ «Высотка»</h1>
+      <p>Информационная страница товарищества: схема проезда, расписание вывоза мусора, онлайн-передача показаний электросчётчиков и связь с правлением.</p>
+      <div class="btn-row" style="margin-top: 18px;">
+        <a class="btn btn-secondary" href="docs/ustav.pdf" target="_blank" rel="noopener">Открыть Устав СНТ (PDF)</a>
       </div>
-    </section>
+    </div>
 
-    <!-- КАК ПРОЕХАТЬ -->
+    <!-- Как проехать -->
     <section id="route">
-      <div class="container">
-        <div class="card">
-          <h2>Как проехать</h2>
-          <p class="section-sub">Координаты въезда: <strong>56.644176, 37.628591</strong> (Талдомский городской округ, рядом с д. Растовцы).</p>
-          <div class="map-frame">
-            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.628591%2C56.644176&pt=37.628591%2C56.644176%2Cpm2rdm&z=15" title="Карта проезда в СНТ Высотка"></iframe>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="https://yandex.ru/maps/?rtext=~56.644176%2C37.628591" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах</a>
-            <button type="button" class="btn btn-secondary" id="copyCoordsBtn">Скопировать координаты</button>
-          </div>
+      <div class="card">
+        <h2>Как проехать</h2>
+        <p class="section-sub">Координаты въезда: <strong>56.644176, 37.628591</strong> (Талдомский городской округ, рядом с д. Растовцы).</p>
+        <div class="map-frame">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=37.628591%2C56.644176&z=15&pt=37.628591,56.644176,pm2rdm" loading="lazy" title="Карта проезда в СНТ Высотка"></iframe>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://yandex.ru/maps/?rtext=~56.644176,37.628591&rtt=auto" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах</a>
+          <button class="btn btn-secondary" type="button" id="copyCoordsBtn">Скопировать координаты</button>
         </div>
       </div>
     </section>
 
-    <!-- ГРАФИК ВЫВОЗА МУСОРА -->
+    <!-- График вывоза мусора -->
     <section id="trash">
-      <div class="container">
-        <div class="card">
-          <h2>График вывоза мусора</h2>
-          <p class="section-sub">Вывоз ТКО осуществляется региональным оператором по сезонному расписанию.</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Период</th>
-                <th>Дни вывоза</th>
-                <th>Примечание</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Летний сезон</strong> (С мая по сентябрь)</td>
-                <td>Среда</td>
-                <td>Контейнерная площадка у въезда</td>
-              </tr>
-              <tr>
-                <td><strong>Летний сезон</strong> (апрель — октябрь)</td>
-                <td>Последний четверг месяца</td>
-                <td>Контейнерная площадка у въезда</td>
-              </tr>
-              <tr>
-                <td><strong>Крупногабаритный мусор (КГО)</strong></td>
-                <td>2 раза за летний период</td>
-                <td>По отдельному графику (объявление в чате)</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="notice">
-            <strong>Важно:</strong> строительный мусор, ветки, траву, шины и бытовую технику запрещено складывать в обычные контейнеры для ТКО.
-          </div>
+      <div class="card">
+        <h2>График вывоза мусора</h2>
+        <p class="section-sub">Вывоз ТКО осуществляется региональным оператором по сезонному расписанию.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Период</th>
+              <th>Дни вывоза</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Летний сезон</strong> (апрель — октябрь)</td>
+              <td>Среда, Суббота</td>
+              <td>Контейнерная площадка у въезда</td>
+            </tr>
+            <tr>
+              <td><strong>Зимний сезон</strong> (ноябрь — март)</td>
+              <td>Мусорная площадка закрыта</td>
+              <td>Мусорная площадка закрыта</td>
+            </tr>
+            <tr>
+              <td><strong>Крупногабаритный мусор (КГО)</strong></td>
+              <td>По отдельному графику</td>
+              <td>Заказывается бункер правлением (объявление в чате)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="notice">
+          <strong>Важно:</strong> строительный мусор, ветки, траву, шины и бытовую технику запрещено складывать в обычные контейнеры для ТКО.
         </div>
       </div>
     </section>
 
-    <!-- ТАРИФЫ НА ЭЛЕКТРОЭНЕРГИЮ -->
+    <!-- Отдельный блок: Тарифы на электроэнергию -->
     <section id="tariffs">
-      <div class="container">
-        <div class="card">
-          <h2>Тарифы на электроэнергию</h2>
-          <p class="section-sub">Актуальные ставки АО «Мосэнергосбыт» для СНТ Московской области (1-й диапазон потребления до 3 900 кВт·ч/мес, с 01.10.2026).</p>
-          <div class="tariff-grid">
-            <div class="tariff-card">
-              <div class="tariff-name">Однотарифный</div>
-              <div class="tariff-price">9,51 ₽ <span>/ кВт·ч</span></div>
-              <div class="tariff-note">Круглосуточно</div>
+      <div class="card">
+        <h2>Тарифы на электроэнергию</h2>
+        <p class="section-sub">Актуальные ставки АО «Мосэнергосбыт» для СНТ Московской области (1-й диапазон потребления до 3 900 кВт·ч/мес, с 01.10.2026).</p>
+        <div class="tariff-grid">
+          <div class="tariff-box">
+            <div>
+              <div class="tariff-title">Однотарифный</div>
+              <div class="tariff-time">Круглосуточно</div>
             </div>
-            <div class="tariff-card">
-              <div class="tariff-name">День (зона Т1)</div>
-              <div class="tariff-price">11,68 ₽ <span>/ кВт·ч</span></div>
-              <div class="tariff-note">07:00 – 23:00</div>
-            </div>
-            <div class="tariff-card">
-              <div class="tariff-name">Ночь (зона Т2)</div>
-              <div class="tariff-price">5,30 ₽ <span>/ кВт·ч</span></div>
-              <div class="tariff-note">23:00 – 07:00</div>
-            </div>
+            <div class="tariff-price">9,32 ₽ <span>/ кВт·ч</span></div>
           </div>
-          <div class="notice">
-            <strong>Справочно:</strong> ставки утверждены Распоряжением Комитета по ценам и тарифам Московской области от 29.12.2025 № 396-Р (с учётом НДС).
+          <div class="tariff-box">
+            <div>
+              <div class="tariff-title">День (зона Т1)</div>
+              <div class="tariff-time">07:00 – 23:00</div>
+            </div>
+            <div class="tariff-price">11,46 ₽ <span>/ кВт·ч</span></div>
           </div>
+          <div class="tariff-box">
+            <div>
+              <div class="tariff-title">Ночь (зона Т2)</div>
+              <div class="tariff-time">23:00 – 07:00</div>
+            </div>
+            <div class="tariff-price">5,15 ₽ <span>/ кВт·ч</span></div>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Справочно:</strong> ставки утверждены Распоряжением Комитета по ценам и тарифам Московской области от 29.12.2025 № 396-Р (с учётом НДС).
         </div>
       </div>
     </section>
 
-    <!-- ПОКАЗАНИЯ СЧЁТЧИКОВ -->
+    <!-- Показания счётчиков -->
     <section id="meters">
-      <div class="container">
-        <div class="card">
-          <h2>Показания счётчиков</h2>
-          <p class="section-sub">Приём до <strong>10-го числа</strong> каждого месяца. Указывайте целые значения до запятой — после проверки кода участка данные запишутся в таблицу правления.</p>
+      <div class="card">
+        <h2>Показания счётчиков</h2>
+        <p class="section-sub">Приём до <strong>10-го числа</strong> каждого месяца. Указывайте целые значения до запятой — данные сразу отправятся в таблицу правления и сохранятся в истории браузера.</p>
 
-          <div class="meter-grid">
-            <div>
-              <h3>Передать показания</h3>
+        <div class="meter-grid">
+          <!-- Левая колонка: форма -->
+          <div>
+            <h3>Передать показания</h3>
 
-              <div class="tabs" role="tablist">
-                <button type="button" class="tab-btn active" id="tabSingle" data-tariff="single">Однотарифный</button>
-                <button type="button" class="tab-btn" id="tabTwo" data-tariff="two">Двухтарифный (День / Ночь)</button>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn active" id="tabSingle" data-mode="single">Однотарифный</button>
+              <button type="button" class="tab-btn" id="tabDual" data-mode="dual">Двухтарифный (День / Ночь)</button>
+            </div>
+
+            <form id="meterForm" novalidate>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="readingDate">Дата передачи</label>
+                  <input type="date" id="readingDate" required />
+                </div>
+                <div class="field">
+                  <label for="plotNumber">Номер участка *</label>
+                  <input type="text" id="plotNumber" placeholder="Например: 410" required />
+                </div>
               </div>
 
-              <form id="meterForm" novalidate>
+              <!-- Блок однотарифного -->
+              <div id="singleFields">
+                <div class="sub-caption">Однотарифный счётчик</div>
                 <div class="form-grid-2">
                   <div class="field">
-                    <label for="plotNumber">Номер участка *</label>
-                    <input type="text" id="plotNumber" placeholder="Например: 410" required />
+                    <label for="prevSingle">Предыдущие показания</label>
+                    <input type="number" id="prevSingle" placeholder="12500" inputmode="numeric" />
                   </div>
                   <div class="field">
-                    <label for="meterCode">Код доступа участка *</label>
-                    <div class="password-wrap">
-                      <input type="password" id="meterCode" placeholder="Код из правления" required />
-                      <button type="button" class="eye-btn" data-target="meterCode" aria-label="Показать или скрыть код">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="load-last-bar">
-                  <span>Подтянуть последние принятые показания из таблицы правления:</span>
-                  <button type="button" class="btn btn-green" id="loadLastBtn" style="padding: 8px 16px; font-size: 0.88rem;">Загрузить прошлые из таблицы</button>
-                </div>
-
-                <!-- Блок однотарифного счётчика -->
-                <div id="singleFields">
-                  <div class="sub-caption">Однотарифный счётчик</div>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="prevSingle">Предыдущие показания</label>
-                      <input type="number" id="prevSingle" inputmode="numeric" placeholder="0" />
-                    </div>
-                    <div class="field">
-                      <label for="currSingle">Текущие показания *</label>
-                      <input type="number" id="currSingle" inputmode="numeric" placeholder="0" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Блок двухтарифного счётчика -->
-                <div id="twoFields" style="display: none;">
-                  <div class="sub-caption">Двухтарифный счётчик (День Т1 / Ночь Т2)</div>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="prevT1">Предыдущие Т1 (День)</label>
-                      <input type="number" id="prevT1" inputmode="numeric" placeholder="0" />
-                    </div>
-                    <div class="field">
-                      <label for="currT1">Текущие Т1 (День) *</label>
-                      <input type="number" id="currT1" inputmode="numeric" placeholder="0" />
-                    </div>
-                  </div>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="prevT2">Предыдущие Т2 (Ночь)</label>
-                      <input type="number" id="prevT2" inputmode="numeric" placeholder="0" />
-                    </div>
-                    <div class="field">
-                      <label for="currT2">Текущие Т2 (Ночь) *</label>
-                      <input type="number" id="currT2" inputmode="numeric" placeholder="0" />
-                    </div>
-                  </div>
-                </div>
-
-                <div class="btn-row" style="margin-top: 8px;">
-                  <button type="submit" class="btn btn-primary" id="submitMeterBtn">Отправить показания в таблицу</button>
-                  <button type="button" class="btn btn-secondary" disabled>Открыть Google Форму</button>
-                </div>
-
-                <div id="meterStatus" class="status-msg"></div>
-              </form>
-            </div>
-
-            <!-- История в браузере -->
-            <aside class="history-panel">
-              <h3>Последние записи в этом браузере</h3>
-              <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания также можно загрузить напрямую из таблицы правления.</p>
-              <div id="historyList" class="history-list"></div>
-              <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn">Очистить локальную историю</button>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ОБРАЩЕНИЯ И ЧАТ -->
-    <section id="appeals">
-      <div class="container">
-        <div class="two-col">
-          <div class="card">
-            <h2>Обращения в правление</h2>
-            <p class="section-sub">По вопросам членских взносов, справок, электроснабжения и благоустройства. Заявка отправится в таблицу после проверки кода участка.</p>
-
-            <form id="appealForm" novalidate>
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="appealPlot">Номер участка *</label>
-                  <input type="text" id="appealPlot" placeholder="Например: 410" required />
-                </div>
-                <div class="field">
-                  <label for="appealCode">Код доступа участка *</label>
-                  <div class="password-wrap">
-                    <input type="password" id="appealCode" placeholder="Код из правления" required />
-                    <button type="button" class="eye-btn" data-target="appealCode" aria-label="Показать или скрыть код">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </button>
+                    <label for="currSingle">Текущие показания *</label>
+                    <input type="number" id="currSingle" placeholder="12680" inputmode="numeric" />
                   </div>
                 </div>
               </div>
 
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="appealContact">ФИО или контакт для связи *</label>
-                  <input type="text" id="appealContact" placeholder="Иванов И.И., +7..." required />
+              <!-- Блок двухтарифного -->
+              <div id="dualFields" style="display: none;">
+                <div class="sub-caption">Двухтарифный счётчик (День Т1 / Ночь Т2)</div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="prevT1">Предыдущие Т1 (День)</label>
+                    <input type="number" id="prevT1" placeholder="8400" inputmode="numeric" />
+                  </div>
+                  <div class="field">
+                    <label for="currT1">Текущие Т1 (День) *</label>
+                    <input type="number" id="currT1" placeholder="8520" inputmode="numeric" />
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="appealTopic">Тема обращения *</label>
-                  <select id="appealTopic">
-                    <option value="Электроснабжение">Электроснабжение</option>
-                    <option value="Взносы и бухгалтерия">Взносы и бухгалтерия</option>
-                    <option value="Дороги и шлагбаум">Дороги и шлагбаум</option>
-                    <option value="Вывоз мусора">Вывоз мусора</option>
-                    <option value="Другой вопрос">Другой вопрос</option>
-                  </select>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="prevT2">Предыдущие Т2 (Ночь)</label>
+                    <input type="number" id="prevT2" placeholder="4100" inputmode="numeric" />
+                  </div>
+                  <div class="field">
+                    <label for="currT2">Текущие Т2 (Ночь) *</label>
+                    <input type="number" id="currT2" placeholder="4160" inputmode="numeric" />
+                  </div>
                 </div>
               </div>
 
-              <div class="field" style="margin-bottom: 16px;">
-                <label for="appealText">Текст обращения *</label>
-                <textarea id="appealText" rows="4" placeholder="Опишите ваш вопрос или предложение..." required></textarea>
+              <div class="btn-row" style="margin-top: 8px;">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Отправить показания в таблицу</button>
+                <button type="button" class="btn btn-secondary" id="openFormBtn" disabled>Открыть Google Форму</button>
               </div>
 
-              <button type="submit" class="btn btn-primary" id="submitAppealBtn">Отправить обращение в правление</button>
-              <div id="appealStatus" class="status-msg"></div>
+              <div id="formStatus" class="status-msg" role="status"></div>
             </form>
           </div>
 
-          <div class="card" id="chat">
-            <h2>Чат садоводов</h2>
-            <p class="section-sub">Оперативные объявления правления, новости об отключениях электроэнергии, приезд техники и общение соседей.</p>
-            <div class="notice" style="margin-bottom: 18px;">
-              Для вступления в закрытый чат СНТ «Высотка» при подаче заявки укажите <strong>номер вашего участка и ФИО собственника</strong>.
+          <!-- Правая колонка: история -->
+          <aside class="history-panel">
+            <h3>Последние записи в этом браузере</h3>
+            <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания подставляются автоматически.</p>
+            <div id="historyList" class="history-list">
+              <div class="history-empty">Пока нет сохранённых отправок в этом браузере.</div>
             </div>
-            <div class="btn-row">
-              <a class="btn btn-secondary" href="#meters">Передать показания</a>
-              <a class="btn btn-secondary" href="#route">Схема проезда</a>
-            </div>
-          </div>
+            <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn">Очистить локальную историю</button>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- РЕКВИЗИТЫ -->
-    <section id="requisites">
-      <div class="container">
+    <!-- Обращения и Чат -->
+    <section id="appeals">
+      <div class="two-col">
         <div class="card">
-          <h2>Реквизиты СНТ «Высотка»</h2>
-          <p class="section-sub">Официальные регистрационные данные и контакты правления товарищества (Талдомский городской округ, Московская область).</p>
-          <table>
-            <tbody>
-              <tr>
-                <td style="width: 34%; color: var(--muted);">Полное наименование</td>
-                <td><strong>Садоводческое некоммерческое товарищество «Высотка»</strong></td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">ИНН / КПП</td>
-                <td>5078006575 / 507801001</td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">ОГРН</td>
-                <td>1035011900406 (присвоен 31.12.2002, организация зарегистрирована 24.01.1983)</td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">ОКПО</td>
-                <td>70389005</td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">Юридический адрес</td>
-                <td>141900, Московская область, г. Талдом, тер. снт Высотка</td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">Председатель правления</td>
-                <td>Тертерова Мария Алексеевна (ИНН 771406690216, в должности с 9 февраля 2024 года)</td>
-              </tr>
-              <tr>
-                <td style="color: var(--muted);">Электронная почта</td>
-                <td>
-                  <a href="mailto:snt-vysotka-taldom@yandex.ru" style="color: var(--accent); font-weight: 600; text-decoration: none;">snt-vysotka-taldom@yandex.ru</a>
-                  <button type="button" class="btn btn-secondary" id="copyEmailBtn" style="padding: 6px 12px; font-size: 0.82rem; margin-left: 8px;">Скопировать e-mail</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <h2>Обращения в правление</h2>
+          <p class="section-sub">По вопросам членских взносов, справок, электроснабжения и благоустройства.</p>
+          <form id="appealForm">
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="appealPlot">Номер участка</label>
+              <input type="text" id="appealPlot" placeholder="Например: 410" required />
+            </div>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="appealTopic">Тема обращения</label>
+              <select id="appealTopic">
+                <option value="Электроснабжение">Электроснабжение</option>
+                <option value="Взносы и бухгалтерия">Взносы и бухгалтерия</option>
+                <option value="Дороги и шлагбаум">Дороги и шлагбаум</option>
+                <option value="Вывоз мусора">Вывоз мусора</option>
+                <option value="Другой вопрос">Другой вопрос</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom: 16px;">
+              <label for="appealText">Текст обращения</label>
+              <textarea id="appealText" rows="3" placeholder="Опишите ваш вопрос..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Сформировать письмо в правление</button>
+            <div id="appealStatus" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="card" id="chat">
+          <h2>Чат садоводов</h2>
+          <p class="section-sub">Оперативные объявления правления, новости об отключениях электроэнергии, приезд техники и общение соседей.</p>
+          <p style="margin-bottom: 20px; color: var(--muted);">Для вступления в закрытый чат СНТ «Высотка» при подаче заявки укажите <strong>номер вашего участка и ФИО собственника</strong>.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#meters">Передать показания</a>
+            <a class="btn btn-secondary" href="#route">Схема проезда</a>
+          </div>
         </div>
       </div>
     </section>
@@ -891,311 +732,279 @@
 
   <footer>
     <div class="container">
-      СНТ «Высотка» · ИНН 5078006575 · Московская область, Талдомский городской округ, д. Растовцы · snt-vysotka-taldom@yandex.ru
+      СНТ «Высотка» · Московская область, Талдомский городской округ, д. Растовцы
     </div>
   </footer>
 
+  <!-- Скрытый iframe для гарантированной отправки в Google Форму -->
+  <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" style="display:none;"></iframe>
+  <form id="googleHiddenForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdyGeWPs0vM5Kb-gbEx3bFHvjizjQ3z5jDV1Im98_ZowW-rKg/formResponse" method="POST" target="hidden_gform_iframe" style="display:none;">
+    <input type="hidden" name="entry.208429909" id="gf_plot" />
+    <input type="hidden" name="entry.186754445" id="gf_prevSingle" />
+    <input type="hidden" name="entry.1774987794" id="gf_currSingle" />
+    <input type="hidden" name="entry.76731020" id="gf_prevT1" />
+    <input type="hidden" name="entry.542339748" id="gf_currT1" />
+    <input type="hidden" name="entry.1838491354" id="gf_prevT2" />
+    <input type="hidden" name="entry.791655817" id="gf_currT2" />
+  </form>
+
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKIGeeOqiA410qDm6unVvAVPIYN1S5c9IUDwfvwnEQvuMJNb1V_KPgetT7G1cLXLWK/exec";
-    const STORAGE_KEY = "snt_vysotka_meters_v1";
-    const AUTH_KEY = "snt_vysotka_auth_v1";
+    (function () {
+      const STORAGE_KEY = 'snt_vysotka_meter_history_v2';
+      let currentMode = 'single';
 
-    let currentTariff = "single";
+      const dateInput = document.getElementById('readingDate');
+      const plotInput = document.getElementById('plotNumber');
+      const tabSingle = document.getElementById('tabSingle');
+      const tabDual = document.getElementById('tabDual');
+      const singleFields = document.getElementById('singleFields');
+      const dualFields = document.getElementById('dualFields');
 
-    // Переключение видимости пароля ("глаз")
-    document.querySelectorAll(".eye-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        if (!input) return;
-        input.type = input.type === "password" ? "text" : "password";
+      const prevSingle = document.getElementById('prevSingle');
+      const currSingle = document.getElementById('currSingle');
+      const prevT1 = document.getElementById('prevT1');
+      const currT1 = document.getElementById('currT1');
+      const prevT2 = document.getElementById('prevT2');
+      const currT2 = document.getElementById('currT2');
+
+      const meterForm = document.getElementById('meterForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formStatus = document.getElementById('formStatus');
+      const historyList = document.getElementById('historyList');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+      // Установка сегодняшней даты по умолчанию
+      function setToday() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+      setToday();
+
+      // Переключение режимов Однотарифный / Двухтарифный
+      function setMode(mode) {
+        currentMode = mode;
+        if (mode === 'single') {
+          tabSingle.classList.add('active');
+          tabDual.classList.remove('active');
+          singleFields.style.display = 'block';
+          dualFields.style.display = 'none';
+        } else {
+          tabDual.classList.add('active');
+          tabSingle.classList.remove('active');
+          singleFields.style.display = 'none';
+          dualFields.style.display = 'block';
+        }
+        autofillFromHistory(plotInput.value.trim());
+      }
+
+      tabSingle.addEventListener('click', () => setMode('single'));
+      tabDual.addEventListener('click', () => setMode('dual'));
+
+      // Работа с локальной историей
+      function getHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 15)));
+        } catch (e) {}
+      }
+
+      function renderHistory() {
+        const items = getHistory();
+        if (!items.length) {
+          historyList.innerHTML = '<div class="history-empty">Пока нет сохранённых отправок в этом браузере.</div>';
+          return;
+        }
+        historyList.innerHTML = items.map(item => {
+          const readingsText = item.mode === 'single'
+            ? `Однотарифный: ${item.prevSingle || '—'} → <strong>${item.currSingle}</strong>`
+            : `День Т1: ${item.prevT1 || '—'} → <strong>${item.currT1}</strong> · Ночь Т2: ${item.prevT2 || '—'} → <strong>${item.currT2}</strong>`;
+          return `
+            <div class="history-item">
+              <div class="history-item-top">
+                <span>Участок № ${item.plot}</span>
+                <span style="color: var(--muted); font-weight: 500;">${item.date}</span>
+              </div>
+              <div>${readingsText}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Автоподстановка предыдущих показаний по номеру участка
+      function autofillFromHistory(plot) {
+        if (!plot) return;
+        const items = getHistory();
+        const lastSame = items.find(i => i.plot.toLowerCase() === plot.toLowerCase() && i.mode === currentMode);
+        if (!lastSame) return;
+
+        if (currentMode === 'single' && lastSame.currSingle && !prevSingle.value) {
+          prevSingle.value = lastSame.currSingle;
+        } else if (currentMode === 'dual') {
+          if (lastSame.currT1 && !prevT1.value) prevT1.value = lastSame.currT1;
+          if (lastSame.currT2 && !prevT2.value) prevT2.value = lastSame.currT2;
+        }
+      }
+
+      plotInput.addEventListener('blur', () => {
+        autofillFromHistory(plotInput.value.trim());
       });
-    });
 
-    // Восстановление сохранённого участка и кода
-    function loadSavedAuth() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
-        if (saved && saved.plot) {
-          document.getElementById("plotNumber").value = saved.plot;
-          document.getElementById("appealPlot").value = saved.plot;
-        }
-        if (saved && saved.code) {
-          document.getElementById("meterCode").value = saved.code;
-          document.getElementById("appealCode").value = saved.code;
-        }
-      } catch (e) {}
-    }
-
-    function saveAuth(plot, code) {
-      try {
-        localStorage.setItem(AUTH_KEY, JSON.stringify({ plot, code }));
-      } catch (e) {}
-    }
-
-    // Переключение тарифов
-    const tabSingle = document.getElementById("tabSingle");
-    const tabTwo = document.getElementById("tabTwo");
-    const singleFields = document.getElementById("singleFields");
-    const twoFields = document.getElementById("twoFields");
-
-    function setTariff(tariff) {
-      currentTariff = tariff;
-      if (tariff === "single") {
-        tabSingle.classList.add("active");
-        tabTwo.classList.remove("active");
-        singleFields.style.display = "block";
-        twoFields.style.display = "none";
-      } else {
-        tabTwo.classList.add("active");
-        tabSingle.classList.remove("active");
-        singleFields.style.display = "none";
-        twoFields.style.display = "block";
-      }
-    }
-
-    tabSingle.addEventListener("click", () => setTariff("single"));
-    tabTwo.addEventListener("click", () => setTariff("two"));
-
-    // Загрузка прошлых показаний из Google Таблицы
-    const loadLastBtn = document.getElementById("loadLastBtn");
-    const meterStatus = document.getElementById("meterStatus");
-
-    loadLastBtn.addEventListener("click", async () => {
-      const plot = document.getElementById("plotNumber").value.trim();
-      const code = document.getElementById("meterCode").value.trim();
-
-      if (!plot || !code) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Укажите номер участка и код доступа, чтобы загрузить прошлые показания.";
-        return;
-      }
-
-      loadLastBtn.disabled = true;
-      meterStatus.className = "status-msg loading";
-      meterStatus.textContent = "Загружаем последние показания из таблицы...";
-
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "get_last", plot, code })
-        });
-        const result = await response.json();
-
-        if (result.status === "ok" && result.data) {
-          saveAuth(plot, code);
-          setTariff(result.data.tariff || "single");
-          if (result.data.tariff === "two") {
-            document.getElementById("prevT1").value = result.data.currT1 || "";
-            document.getElementById("prevT2").value = result.data.currT2 || "";
-            document.getElementById("currT1").focus();
-          } else {
-            document.getElementById("prevSingle").value = result.data.currSingle || "";
-            document.getElementById("currSingle").focus();
-          }
-          meterStatus.className = "status-msg ok";
-          meterStatus.textContent = "Прошлые показания загружены из таблицы правления.";
-        } else if (result.status === "empty") {
-          saveAuth(plot, code);
-          meterStatus.className = "status-msg err";
-          meterStatus.textContent = result.message || "По этому участку пока нет записей в таблице.";
+      // Инициализация из последней записи
+      const initialHistory = getHistory();
+      if (initialHistory.length) {
+        plotInput.value = initialHistory[0].plot;
+        if (initialHistory[0].mode === 'dual') {
+          setMode('dual');
         } else {
-          meterStatus.className = "status-msg err";
-          meterStatus.textContent = result.message || "Неверный номер участка или код доступа.";
+          autofillFromHistory(initialHistory[0].plot);
         }
-      } catch (err) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Ошибка соединения с таблицей. Попробуйте ещё раз.";
-      } finally {
-        loadLastBtn.disabled = false;
       }
-    });
-
-    // Локальная история в браузере
-    function getHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      const items = getHistory();
-      if (!items.length) {
-        list.innerHTML = '<div class="history-empty">В этом браузере пока нет сохранённых показаний.</div>';
-        return;
-      }
-      list.innerHTML = items.map((item) => `
-        <div class="history-item">
-          <div class="history-item-top">
-            <span>Участок №${item.plot}</span>
-            <span style="color: var(--muted); font-weight: 500;">${item.date}</span>
-          </div>
-          <div>${item.summary}</div>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
       renderHistory();
-    });
 
-    // Отправка показаний счётчиков
-    const meterForm = document.getElementById("meterForm");
-    const submitMeterBtn = document.getElementById("submitMeterBtn");
+      clearHistoryBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+      });
 
-    meterForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const plot = document.getElementById("plotNumber").value.trim();
-      const code = document.getElementById("meterCode").value.trim();
-
-      if (!plot || !code) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Пожалуйста, заполните номер участка и код доступа.";
-        return;
+      function showStatus(type, text) {
+        formStatus.className = 'status-msg ' + type;
+        formStatus.textContent = text;
       }
 
-      const payload = {
-        type: "meters",
-        plot,
-        code,
-        tariff: currentTariff,
-        prevSingle: document.getElementById("prevSingle").value.trim(),
-        currSingle: document.getElementById("currSingle").value.trim(),
-        prevT1: document.getElementById("prevT1").value.trim(),
-        currT1: document.getElementById("currT1").value.trim(),
-        prevT2: document.getElementById("prevT2").value.trim(),
-        currT2: document.getElementById("currT2").value.trim()
-      };
+      // Отправка формы
+      meterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formStatus.style.display = 'none';
 
-      if (currentTariff === "single" && !payload.currSingle) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Укажите текущие показания счётчика.";
-        return;
-      }
+        const dateVal = dateInput.value.trim();
+        const plotVal = plotInput.value.trim();
 
-      if (currentTariff === "two" && (!payload.currT1 || !payload.currT2)) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Укажите текущие показания для Дня (Т1) и Ночи (Т2).";
-        return;
-      }
+        if (!plotVal) {
+          showStatus('err', 'Пожалуйста, укажите номер участка.');
+          plotInput.focus();
+          return;
+        }
 
-      submitMeterBtn.disabled = true;
-      meterStatus.className = "status-msg loading";
-      meterStatus.textContent = "Проверяем код участка и отправляем показания...";
+        let pSingle = '', cSingle = '', pT1 = '', cT1 = '', pT2 = '', cT2 = '';
 
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
+        if (currentMode === 'single') {
+          pSingle = prevSingle.value.trim();
+          cSingle = currSingle.value.trim();
+          if (!cSingle) {
+            showStatus('err', 'Введите текущие показания однотарифного счётчика.');
+            currSingle.focus();
+            return;
+          }
+          if (pSingle !== '' && Number(cSingle) < Number(pSingle)) {
+            showStatus('err', 'Текущие показания не могут быть меньше предыдущих.');
+            currSingle.focus();
+            return;
+          }
+        } else {
+          pT1 = prevT1.value.trim();
+          cT1 = currT1.value.trim();
+          pT2 = prevT2.value.trim();
+          cT2 = currT2.value.trim();
 
-        if (result.status === "ok") {
-          saveAuth(plot, code);
-          const summary = currentTariff === "single"
-            ? `Однотарифный: ${payload.prevSingle ? payload.prevSingle + " → " : ""}${payload.currSingle} кВт·ч`
-            : `Двухтарифный: Т1 ${payload.currT1} / Т2 ${payload.currT2} кВт·ч`;
+          if (!cT1 || !cT2) {
+            showStatus('err', 'Введите текущие показания для Дня (Т1) и Ночи (Т2).');
+            (!cT1 ? currT1 : currT2).focus();
+            return;
+          }
+          if ((pT1 !== '' && Number(cT1) < Number(pT1)) || (pT2 !== '' && Number(cT2) < Number(pT2))) {
+            showStatus('err', 'Текущие показания Т1 или Т2 не могут быть меньше предыдущих.');
+            return;
+          }
+        }
 
-          const history = getHistory();
-          history.unshift({
-            plot,
-            date: new Date().toLocaleDateString("ru-RU"),
-            summary
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+
+        // Заполняем скрытую форму Google Forms
+        document.getElementById('gf_plot').value = plotVal;
+        document.getElementById('gf_prevSingle').value = pSingle;
+        document.getElementById('gf_currSingle').value = cSingle;
+        document.getElementById('gf_prevT1').value = pT1;
+        document.getElementById('gf_currT1').value = cT1;
+        document.getElementById('gf_prevT2').value = pT2;
+        document.getElementById('gf_currT2').value = cT2;
+
+        document.getElementById('googleHiddenForm').submit();
+
+        // Сохраняем в локальную историю
+        const record = {
+          date: dateVal,
+          plot: plotVal,
+          mode: currentMode,
+          prevSingle: pSingle,
+          currSingle: cSingle,
+          prevT1: pT1,
+          currT1: cT1,
+          prevT2: pT2,
+          currT2: cT2
+        };
+
+        const updated = [record, ...getHistory()];
+        saveHistory(updated);
+        renderHistory();
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить показания в таблицу';
+          showStatus('ok', `Показания по участку № ${plotVal} успешно отправлены в таблицу правления!`);
+
+          // Переносим текущие в предыдущие для удобства следующей передачи
+          if (currentMode === 'single') {
+            prevSingle.value = cSingle;
+            currSingle.value = '';
+          } else {
+            prevT1.value = cT1;
+            currT1.value = '';
+            prevT2.value = cT2;
+            currT2.value = '';
+          }
+        }, 500);
+      });
+
+      // Копирование координат
+      document.getElementById('copyCoordsBtn').addEventListener('click', function () {
+        const coords = '56.644176, 37.628591';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(coords).then(() => {
+            this.textContent = 'Координаты скопированы!';
+            setTimeout(() => { this.textContent = 'Скопировать координаты'; }, 2000);
           });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 10)));
-          renderHistory();
-
-          meterStatus.className = "status-msg ok";
-          meterStatus.textContent = result.message || "Показания проверены и успешно записаны в таблицу!";
-        } else {
-          meterStatus.className = "status-msg err";
-          meterStatus.textContent = result.message || "Неверный номер участка или код доступа.";
         }
-      } catch (err) {
-        meterStatus.className = "status-msg err";
-        meterStatus.textContent = "Ошибка отправки. Проверьте подключение к интернету.";
-      } finally {
-        submitMeterBtn.disabled = false;
-      }
-    });
+      });
 
-    // Отправка обращения в правление
-    const appealForm = document.getElementById("appealForm");
-    const appealStatus = document.getElementById("appealStatus");
-    const submitAppealBtn = document.getElementById("submitAppealBtn");
+      // Форма обращения в правление
+      document.getElementById('appealForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const plot = document.getElementById('appealPlot').value.trim();
+        const topic = document.getElementById('appealTopic').value;
+        const text = document.getElementById('appealText').value.trim();
+        const status = document.getElementById('appealStatus');
 
-    appealForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const plot = document.getElementById("appealPlot").value.trim();
-      const code = document.getElementById("appealCode").value.trim();
-      const contact = document.getElementById("appealContact").value.trim();
-      const topic = document.getElementById("appealTopic").value;
-      const text = document.getElementById("appealText").value.trim();
+        const subject = encodeURIComponent(`СНТ Высотка — Участок №${plot}: ${topic}`);
+        const body = encodeURIComponent(`Участок №: ${plot}
+Тема: ${topic}
 
-      if (!plot || !code || !contact || !text) {
-        appealStatus.className = "status-msg err";
-        appealStatus.textContent = "Заполните все обязательные поля: участок, код доступа, контакт и текст обращения.";
-        return;
-      }
-
-      submitAppealBtn.disabled = true;
-      appealStatus.className = "status-msg loading";
-      appealStatus.textContent = "Проверяем код участка и отправляем обращение...";
-
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "appeal", plot, code, contact, topic, text })
-        });
-        const result = await response.json();
-
-        if (result.status === "ok") {
-          saveAuth(plot, code);
-          document.getElementById("appealText").value = "";
-          appealStatus.className = "status-msg ok";
-          appealStatus.textContent = result.message || "Обращение проверено и передано в правление!";
-        } else {
-          appealStatus.className = "status-msg err";
-          appealStatus.textContent = result.message || "Неверный номер участка или код доступа.";
-        }
-      } catch (err) {
-        appealStatus.className = "status-msg err";
-        appealStatus.textContent = "Ошибка отправки обращения. Попробуйте ещё раз.";
-      } finally {
-        submitAppealBtn.disabled = false;
-      }
-    });
-
-    // Копирование координат и e-mail
-    document.getElementById("copyCoordsBtn").addEventListener("click", async function () {
-      try {
-        await navigator.clipboard.writeText("56.644176, 37.628591");
-        const old = this.textContent;
-        this.textContent = "Координаты скопированы!";
-        setTimeout(() => (this.textContent = old), 2000);
-      } catch (e) {}
-    });
-
-    document.getElementById("copyEmailBtn").addEventListener("click", async function () {
-      try {
-        await navigator.clipboard.writeText("snt-vysotka-taldom@yandex.ru");
-        const old = this.textContent;
-        this.textContent = "Скопировано!";
-        setTimeout(() => (this.textContent = old), 2000);
-      } catch (e) {}
-    });
-
-    loadSavedAuth();
-    renderHistory();
+${text}`);
+        status.className = 'status-msg ok';
+        status.innerHTML = `Черновик обращения сформирован. <a href="mailto:?subject=${subject}&body=${body}" style="color: inherit; font-weight: 700;">Открыть в почтовой программе</a>`;
+      });
+    })();
   </script>
 </body>
 </html>
