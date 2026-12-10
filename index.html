@@ -72,18 +72,18 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+        .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 10px;
+      padding: 6px 0; /* Было 14px — убирает лишнюю высоту сверху и снизу */
       flex-wrap: wrap;
     }
 
     .brand {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
+      font-size: 1.1rem; /* Было 1.25rem */
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
@@ -92,19 +92,19 @@
     .main-tabs {
       display: inline-flex;
       background: var(--surface-soft);
-      padding: 4px;
+      padding: 3px; /* Было 4px */
       border-radius: 999px;
       border: 1px solid var(--border);
-      gap: 4px;
+      gap: 2px; /* Было 4px */
       flex-wrap: wrap;
     }
 
     .main-tab-btn {
       border: none;
       background: transparent;
-      padding: 12px 26px;
+      padding: 5px 14px; /* Было 12px 26px — главный источник лишней высоты */
       border-radius: 999px;
-      font-size: 1.08rem;
+      font-size: 0.9rem; /* Было 1.08rem */
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -120,7 +120,7 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 12px; /* Было 16px — ссылки встанут ближе друг к другу */
       flex-wrap: wrap;
       align-items: center;
     }
@@ -129,13 +129,14 @@
       text-decoration: none;
       color: var(--muted);
       font-weight: 500;
-      font-size: 0.94rem;
+      font-size: 0.88rem; /* Было 0.94rem */
       transition: color 0.15s;
     }
 
     .nav-links a:hover {
       color: var(--accent);
     }
+
 
     .hero {
       padding: 44px 0 28px;
