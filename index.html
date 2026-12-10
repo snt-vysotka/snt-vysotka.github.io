@@ -695,6 +695,124 @@
         font-size: 0.88rem;
       }
     }
+       /* Стили фотогалереи */
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gal-tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .gal-tab-btn:hover {
+      background: rgba(230, 223, 211, 0.95);
+      color: var(--text);
+    }
+
+    .gal-tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .gal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .gal-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gal-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .gal-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 12px 10px;
+      background: linear-gradient(transparent, rgba(31, 36, 31, 0.82));
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(20, 24, 20, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 76vh;
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #f6f3ee;
+      margin-top: 12px;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+
+    .lightbox-controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -712,10 +830,12 @@
         <a href="#route">Проезд</a>
         <a href="#trash">Мусор</a>
         <a href="#chat">Чат</a>
+        <a href="#gallery">Фото</a>
         <a href="#requisites">Реквизиты</a>
         <a href="docs/ustav.pdf" target="_blank" rel="noopener">Устав</a>
         <a href="docs/musor.pdf" target="_blank" rel="noopener">Договор на мусор</a>
       </nav>
+
 
       <nav class="nav-links" id="cabinetSubNav" style="display: none;">
         <a href="#tariffs">Тарифы</a>
@@ -814,7 +934,18 @@
           </div>
         </div>
       </section>
-
+             <section id="gallery">
+        <div class="container">
+          <div class="card">
+            <h2>Фотогалерея СНТ «Высотка»</h2>
+            <p class="section-sub">Жизнь нашего товарищества: субботники, ремонт дорог, праздники и природа.</p>
+            <div id="galleryTabs" class="gallery-tabs">
+              <button type="button" class="gal-tab-btn active">Загрузка альбомов...</button>
+            </div>
+            <div id="galleryGrid" class="gallery-grid"></div>
+          </div>
+        </div>
+      </section>
       <section id="requisites">
         <div class="container">
           <div class="card">
@@ -1088,6 +1219,15 @@
       </div>
     </div>
   </footer>
+    <div id="galleryLightbox" class="lightbox-overlay">
+    <button type="button" id="lbCloseBtn" class="lightbox-close" aria-label="Закрыть">&times;</button>
+    <img id="lbImage" class="lightbox-img" src="" alt="" />
+    <div id="lbCaption" class="lightbox-caption"></div>
+    <div class="lightbox-controls">
+      <button type="button" id="lbPrevBtn" class="btn btn-secondary">&#8592; Назад</button>
+      <button type="button" id="lbNextBtn" class="btn btn-secondary">Вперёд &#8594;</button>
+    </div>
+  </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKIGeeOqiA410qDm6unVvAVPIYN1S5c9IUDwfvwnEQvuMJNb1V_KPgetT7G1cLXLWK/exec";
@@ -1545,6 +1685,122 @@
         setTimeout(() => (this.textContent = old), 2000);
       } catch (e) {}
     });
+       // Загрузка и отображение фотогалереи с Google Диска
+    let galleryAlbums = [];
+    let galleryActivePhotos = [];
+    let galleryCurrentIndex = 0;
+
+    async function loadGallery() {
+      const tabsEl = document.getElementById("galleryTabs");
+      const gridEl = document.getElementById("galleryGrid");
+      if (!tabsEl || !gridEl) return;
+
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=getGallery");
+        const data = await res.json();
+
+        if (data.status !== "ok" || !Array.isArray(data.albums) || !data.albums.length) {
+          tabsEl.innerHTML = '<div class="notice">Альбомы пока пусты. Добавьте подпапки с фотографиями на Google Диск.</div>';
+          return;
+        }
+
+        galleryAlbums = data.albums;
+        renderGalleryTabs();
+        renderGalleryPhotos("all");
+      } catch (err) {
+        tabsEl.innerHTML = '<div class="notice">Не удалось загрузить фотогалерею. Проверьте доступ к папке на Google Диске.</div>';
+      }
+    }
+
+    function renderGalleryTabs() {
+      const tabsEl = document.getElementById("galleryTabs");
+      const totalCount = galleryAlbums.reduce((sum, a) => sum + a.photos.length, 0);
+      let html = `<button type="button" class="gal-tab-btn active" data-album="all">Все фото (${totalCount})</button>`;
+
+      galleryAlbums.forEach((album) => {
+        html += `<button type="button" class="gal-tab-btn" data-album="${album.name}">${album.name} (${album.photos.length})</button>`;
+      });
+
+      tabsEl.innerHTML = html;
+
+      tabsEl.querySelectorAll(".gal-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabsEl.querySelectorAll(".gal-tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGalleryPhotos(btn.dataset.album);
+        });
+      });
+    }
+
+    function renderGalleryPhotos(albumName) {
+      const gridEl = document.getElementById("galleryGrid");
+      galleryActivePhotos = [];
+
+      if (albumName === "all") {
+        galleryAlbums.forEach((a) => galleryActivePhotos.push(...a.photos));
+      } else {
+        const found = galleryAlbums.find((a) => a.name === albumName);
+        if (found) galleryActivePhotos = found.photos;
+      }
+
+      gridEl.innerHTML = galleryActivePhotos.map((photo, index) => `
+        <div class="gal-card" data-index="${index}">
+          <img src="${photo.thumb}" alt="${photo.title}" loading="lazy" />
+          <div class="gal-caption">${photo.title}</div>
+        </div>
+      `).join("");
+
+      gridEl.querySelectorAll(".gal-card").forEach((card) => {
+        card.addEventListener("click", () => openGalleryLightbox(Number(card.dataset.index)));
+      });
+    }
+
+    const galleryLightbox = document.getElementById("galleryLightbox");
+    const lbImage = document.getElementById("lbImage");
+    const lbCaption = document.getElementById("lbCaption");
+
+    function openGalleryLightbox(index) {
+      galleryCurrentIndex = index;
+      updateGalleryLightbox();
+      galleryLightbox.style.display = "flex";
+    }
+
+    function updateGalleryLightbox() {
+      const photo = galleryActivePhotos[galleryCurrentIndex];
+      if (!photo) return;
+      lbImage.src = photo.url;
+      lbImage.alt = photo.title;
+      lbCaption.textContent = `${photo.title} (${galleryCurrentIndex + 1} из ${galleryActivePhotos.length})`;
+    }
+
+    document.getElementById("lbCloseBtn").addEventListener("click", () => {
+      galleryLightbox.style.display = "none";
+    });
+
+    document.getElementById("lbPrevBtn").addEventListener("click", () => {
+      if (!galleryActivePhotos.length) return;
+      galleryCurrentIndex = (galleryCurrentIndex - 1 + galleryActivePhotos.length) % galleryActivePhotos.length;
+      updateGalleryLightbox();
+    });
+
+    document.getElementById("lbNextBtn").addEventListener("click", () => {
+      if (!galleryActivePhotos.length) return;
+      galleryCurrentIndex = (galleryCurrentIndex + 1) % galleryActivePhotos.length;
+      updateGalleryLightbox();
+    });
+
+    galleryLightbox.addEventListener("click", (e) => {
+      if (e.target === galleryLightbox) galleryLightbox.style.display = "none";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (galleryLightbox.style.display !== "flex") return;
+      if (e.key === "Escape") galleryLightbox.style.display = "none";
+      if (e.key === "ArrowLeft") document.getElementById("lbPrevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNextBtn").click();
+    });
+
+    loadGallery();
 
     checkCabinetAccess();
     renderHistory();
