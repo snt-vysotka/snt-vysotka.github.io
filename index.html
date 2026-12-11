@@ -2088,32 +2088,58 @@
 
         galleryAlbums = data.albums;
         renderGalleryTabs();
-        renderGalleryPhotos("all");
+        document.getElementById("galleryGrid").innerHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
       } catch (err) {
         tabsEl.innerHTML = '<div class="notice">Не удалось загрузить фотогалерею. Проверьте доступ к папке на Google Диске.</div>';
       }
     }
 
-    function renderGalleryTabs() {
+            function renderGalleryTabs() {
       const tabsEl = document.getElementById("galleryTabs");
+      const gridEl = document.getElementById("galleryGrid");
+      const placeholderHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
+
       const totalCount = galleryAlbums.reduce((sum, a) => sum + a.photos.length, 0);
-      let html = `<button type="button" class="gal-tab-btn active" data-album="all">Все фото (${totalCount})</button>`;
+      let html = `<button type="button" class="gal-tab-btn" data-album="all">Все фото (${totalCount})</button>`;
 
       galleryAlbums.forEach((album) => {
         html += `<button type="button" class="gal-tab-btn" data-album="${album.name}">${album.name} (${album.photos.length})</button>`;
       });
 
+      html += `<button type="button" id="galHideBtn" class="gal-tab-btn" style="display: none; background: #f0f0f0; color: #444;">✕ Скрыть фото</button>`;
       tabsEl.innerHTML = html;
 
-      tabsEl.querySelectorAll(".gal-tab-btn").forEach((btn) => {
+      const hideBtn = document.getElementById("galHideBtn");
+
+      function closeGallery() {
+        tabsEl.querySelectorAll(".gal-tab-btn").forEach((b) => b.classList.remove("active"));
+        hideBtn.style.display = "none";
+        galleryActivePhotos = [];
+        gridEl.innerHTML = placeholderHTML;
+
+        // Плавная прокрутка к началу блока галереи
+        const gallerySection = tabsEl.closest("section") || tabsEl.parentElement;
+        if (gallerySection) {
+          gallerySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      hideBtn.addEventListener("click", closeGallery);
+
+      tabsEl.querySelectorAll(".gal-tab-btn[data-album]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (btn.classList.contains("active")) {
+            closeGallery();
+            return;
+          }
+
           tabsEl.querySelectorAll(".gal-tab-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
+          hideBtn.style.display = "inline-block";
           renderGalleryPhotos(btn.dataset.album);
         });
       });
     }
-
     function renderGalleryPhotos(albumName) {
       const gridEl = document.getElementById("galleryGrid");
       galleryActivePhotos = [];
