@@ -2081,20 +2081,22 @@
         const res = await fetch(SCRIPT_URL + "?action=getGallery");
         const data = await res.json();
 
-        if (data.status !== "ok" || !Array.isArray(data.albums) || !data.albums.length) {
+                if (data.status !== "ok" || !Array.isArray(data.albums) || !data.albums.length) {
           tabsEl.innerHTML = '<div class="notice">Альбомы пока пусты. Добавьте подпапки с фотографиями на Google Диск.</div>';
           return;
         }
 
         galleryAlbums = data.albums;
+
         renderGalleryTabs();
         document.getElementById("galleryGrid").innerHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
       } catch (err) {
+        console.error("Ошибка галереи:", err);
         tabsEl.innerHTML = '<div class="notice">Не удалось загрузить фотогалерею. Проверьте доступ к папке на Google Диске.</div>';
       }
     }
 
-            function renderGalleryTabs() {
+    function renderGalleryTabs() {
       const tabsEl = document.getElementById("galleryTabs");
       const gridEl = document.getElementById("galleryGrid");
       const placeholderHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
@@ -2118,10 +2120,10 @@
         gridEl.innerHTML = placeholderHTML;
 
         // Плавная прокрутка к началу блока галереи
-        const gallerySection = tabsEl.closest("section") || tabsEl.parentElement;
-        if (gallerySection) {
-          gallerySection.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+ //      const gallerySection = tabsEl.closest("section") || tabsEl.parentElement;
+ //      if (gallerySection) {
+ //        gallerySection.scrollIntoView({ behavior: "smooth", block: "start" });
+ //       }
       }
 
       hideBtn.addEventListener("click", closeGallery);
@@ -2140,6 +2142,7 @@
         });
       });
     }
+    
     function renderGalleryPhotos(albumName) {
       const gridEl = document.getElementById("galleryGrid");
       galleryActivePhotos = [];
