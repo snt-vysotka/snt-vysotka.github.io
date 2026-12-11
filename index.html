@@ -941,7 +941,7 @@
           <div class="card">
             <h2>Чат садоводов</h2>
             <p class="section-sub">Оперативные объявления правления, новости об отключениях электроэнергии, приезд техники и общение соседей.</p>
-            <div class="notice" style="margin-bottom: 18px;">
+			            <div class="notice" style="margin-bottom: 18px;">
               Для вступления в закрытый чат СНТ «Высотка» при подаче заявки укажите <strong>номер вашего участка и ФИО собственника</strong>.
             </div>
             <div class="btn-row">
@@ -956,7 +956,7 @@
           <div class="card">
             <h2>Фотогалерея СНТ «Высотка»</h2>
             <p class="section-sub">Жизнь нашего товарищества: субботники, ремонт дорог, праздники и природа.</p>
-            <div id="galleryTabs" class="gallery-tabs">
+			            <div id="galleryTabs" class="gallery-tabs">
               <button type="button" class="gal-tab-btn active">Загрузка альбомов...</button>
             </div>
             <div id="galleryGrid" class="gallery-grid"></div>
@@ -968,6 +968,239 @@
           <div class="card">
             <h2>Реквизиты СНТ «Высотка»</h2>
             <p class="section-sub">Официальные регистрационные данные, банковские реквизиты и контакты правления товарищества.</p>
+			<!-- НАЧАЛО БЛОКА С QR-КОДОМ -->
+<div id="snt-qr-container" style="text-align: center; padding: 20px; border: 1px solid #e0e0e0; border-radius: 12px; max-width: 480px; margin: 20px auto; font-family: sans-serif; background: #fff;">
+  <h3 style="margin-top: 0; font-size: 18px; color: #222;">Оплата по QR-коду</h3>
+  <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Отсканируйте код в приложении банка, введите сумму и в поле <b>«Назначение платежа»</b> укажите номер участка и вид взноса</p>
+  
+  <div style="display: flex; justify-content: center; margin: 15px 0;">
+    <canvas id="snt-qr-canvas" width="260" height="260" style="border: 1px solid #f0f0f0; border-radius: 8px;"></canvas>
+  </div>
+  
+  <button id="download-qr-btn" type="button" style="margin-top: 10px; padding: 10px 16px; font-size: 14px; background-color: #0066cc; color: #fff; border: none; border-radius: 6px; cursor: pointer;">
+    Скачать QR-код (PNG)
+  </button>
+</div>
+
+<script>
+(function() {
+  const QR = (function() {
+    const EXP = new Uint8Array(256), LOG = new Uint8Array(256);
+    for (let i = 0, x = 1; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x = (x << 1) ^ (x & 128 ? 0x11d : 0);
+    }
+    function mul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+    function polyMul(p, q) {
+      const r = new Uint8Array(p.length + q.length - 1);
+      for (let i = 0; i < p.length; i++)
+        for (let j = 0; j < q.length; j++) r[i + j] ^= mul(p[i], q[j]);
+      return r;
+    }
+    function rsGen(n) {
+      let g = new Uint8Array([1]);
+      for (let i = 0; i < n; i++) g = polyMul(g, new Uint8Array([1, EXP[i]]));
+      return g;
+    }
+    function rsRem(data, ecLen) {
+      const gen = rsGen(ecLen), res = new Uint8Array(data.length + ecLen);
+      res.set(data);
+      for (let i = 0; i < data.length; i++) {
+        const c = res[i];
+        if (c) for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
+      }
+      return res.slice(data.length);
+    }
+
+    const VERSIONS = [
+      null,
+      [26, 7, 1, 19, 0, 0, []],
+      [44, 10, 1, 34, 0, 0, [6, 18]],
+      [70, 15, 1, 55, 0, 0, [6, 22]],
+      [100, 20, 1, 80, 0, 0, [6, 26]],
+      [134, 26, 1, 108, 0, 0, [6, 30]],
+      [172, 18, 2, 68, 0, 0, [6, 34]],
+      [196, 20, 2, 78, 0, 0, [6, 22, 38]],
+      [242, 24, 2, 97, 0, 0, [6, 24, 42]],
+      [292, 30, 2, 116, 0, 0, [6, 26, 46]],
+      [346, 18, 2, 68, 2, 69, [6, 28, 50]],
+      [404, 20, 4, 81, 0, 0, [6, 30, 54]],
+      [466, 24, 2, 92, 2, 93, [6, 32, 58]],
+      [532, 26, 4, 107, 0, 0, [6, 34, 62]],
+      [581, 30, 3, 115, 1, 116, [6, 26, 46, 66]],
+      [655, 22, 5, 87, 1, 88, [6, 26, 48, 70]]
+    ];
+
+    return function makeQR(str) {
+      const bytes = new TextEncoder().encode(str);
+      let ver = 1;
+      for (; ver < VERSIONS.length; ver++) {
+        const v = VERSIONS[ver];
+        const cap = v[2] * v[3] + v[4] * v[5];
+        const hdr = ver < 10 ? 2 : 3;
+        if (bytes.length + hdr <= cap) break;
+      }
+      const v = VERSIONS[ver], size = ver * 4 + 17;
+      const totalData = v[2] * v[3] + v[4] * v[5];
+
+      const bits = [];
+      const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      push(4, 4);
+      push(bytes.length, ver < 10 ? 8 : 16);
+      bytes.forEach(b => push(b, 8));
+      push(0, Math.min(4, totalData * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        cw.push(b);
+      }
+      for (let pad = 0; cw.length < totalData; pad ^= 1) cw.push(pad ? 0x11 : 0xec);
+
+      const blocks = [], ecs = [];
+      let idx = 0;
+      for (let g = 0; g < 2; g++) {
+        const cnt = g ? v[4] : v[2], len = g ? v[5] : v[3];
+        for (let b = 0; b < cnt; b++) {
+          const blk = new Uint8Array(cw.slice(idx, idx + len));
+          idx += len;
+          blocks.push(blk);
+          ecs.push(rsRem(blk, v[1]));
+        }
+      }
+      const finalCw = [];
+      const maxLen = Math.max(v[3], v[5]);
+      for (let i = 0; i < maxLen; i++) blocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+      for (let i = 0; i < v[1]; i++) ecs.forEach(e => finalCw.push(e[i]));
+
+      const mat = Array.from({ length: size }, () => new Int8Array(size));
+      const res = Array.from({ length: size }, () => new Uint8Array(size));
+      const setMod = (r, c, val, rsv) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          mat[r][c] = val ? 1 : -1;
+          if (rsv) res[r][c] = 1;
+        }
+      };
+
+      const finder = (r, c) => {
+        for (let dr = -1; dr <= 7; dr++)
+          for (let dc = -1; dc <= 7; dc++) {
+            const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setMod(r + dr, c + dc, dark, 1);
+          }
+      };
+      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+
+      const ap = v[6];
+      for (let i = 0; i < ap.length; i++)
+        for (let j = 0; j < ap.length; j++) {
+          if ((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
+          const cr = ap[i], cc = ap[j];
+          for (let dr = -2; dr <= 2; dr++)
+            for (let dc = -2; dc <= 2; dc++)
+              setMod(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (!dr && !dc), 1);
+        }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!res[6][i]) setMod(6, i, i % 2 === 0, 1);
+        if (!res[i][6]) setMod(i, 6, i % 2 === 0, 1);
+      }
+      setMod(size - 8, 8, 1, 1);
+
+      for (let i = 0; i < 9; i++) { res[8][i] = 1; res[i][8] = 1; }
+      for (let i = 0; i < 8; i++) { res[8][size - 1 - i] = 1; res[size - 1 - i][8] = 1; }
+      if (ver >= 7) {
+        for (let i = 0; i < 6; i++)
+          for (let j = 0; j < 3; j++) { res[i][size - 11 + j] = 1; res[size - 11 + j][i] = 1; }
+      }
+
+      let bitIdx = 0;
+      const totalBits = finalCw.length * 8;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        const up = ((right + 1) & 2) === 0;
+        for (let step = 0; step < size; step++) {
+          const r = up ? size - 1 - step : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!res[r][c]) {
+              let bit = bitIdx < totalBits ? (finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
+              bitIdx++;
+              if ((r + c) % 2 === 0) bit ^= 1;
+              setMod(r, c, bit, 0);
+            }
+          }
+        }
+      }
+
+      const fmt = 0x77c4;
+      for (let i = 0; i < 6; i++) setMod(8, i, (fmt >> (14 - i)) & 1, 1);
+      setMod(8, 7, (fmt >> 8) & 1, 1);
+      setMod(8, 8, (fmt >> 7) & 1, 1);
+      setMod(7, 8, (fmt >> 6) & 1, 1);
+      for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >> (5 - i)) & 1, 1);
+      for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1, 1);
+      for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1, 1);
+
+      if (ver >= 7) {
+        let vInfo = ver << 12;
+        for (let i = 5; i >= 0; i--) if ((vInfo >> (i + 12)) & 1) vInfo ^= (0x1f25 << i);
+        vInfo = (ver << 12) | vInfo;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vInfo >> i) & 1;
+          setMod(Math.floor(i / 3), size - 11 + (i % 3), bit, 1);
+          setMod(size - 11 + (i % 3), Math.floor(i / 3), bit, 1);
+        }
+      }
+
+      return mat;
+    };
+  })();
+
+  const paymentString = [
+    "ST00012",
+    "Name=СНТ «Высотка»",
+    "PersonalAcc=40703810200000003129",
+    "BankName=Филиал «Центральный» Банка ВТБ (ПАО)",
+    "BIC=044525411",
+    "CorrespAcc=30101810145250000411",
+    "PayeeINN=5078006575",
+    "KPP=507801001"
+  ].join("|");
+
+  const matrix = QR(paymentString);
+  const canvas = document.getElementById("snt-qr-canvas");
+  const ctx = canvas.getContext("2d");
+  const quiet = 4;
+  const modules = matrix.length + quiet * 2;
+  const scale = Math.floor(260 / modules);
+  const fullSize = modules * scale;
+
+  canvas.width = fullSize;
+  canvas.height = fullSize;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, fullSize, fullSize);
+  ctx.fillStyle = "#000000";
+
+  for (let r = 0; r < matrix.length; r++) {
+    for (let c = 0; c < matrix.length; c++) {
+      if (matrix[r][c] === 1) {
+        ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+  }
+
+  document.getElementById("download-qr-btn").addEventListener("click", function () {
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = "QR_SNT_Vysotka.png";
+    link.click();
+  });
+})();
+</script>
+<!-- КОНЕЦ БЛОКА С QR-КОДОМ -->
+
             <div class="table-wrap">
               <table>
                 <tbody>
