@@ -1380,7 +1380,7 @@
                       </div>
                     </div>
 
-                    <div id="twoFields" style="display: none;">
+                                        <div id="twoFields" style="display: none;">
                       <div class="sub-caption">Двухтарифный счётчик (День Т1 / Ночь Т2)</div>
                       <div class="form-grid-2">
                         <div class="field">
@@ -1404,9 +1404,14 @@
                       </div>
                     </div>
 
+                    <div id="meterCalcBox" style="display: none; margin: 12px 0; padding: 12px 14px; background: #f0f7ff; border: 1px solid #cce3ff; border-radius: 8px; font-size: 14px; color: #1a3a5c;">
+                      <div id="meterCalcDetails" style="margin-bottom: 4px;"></div>
+                      <div id="meterCalcTotal" style="font-size: 16px; font-weight: 700; color: #0056b3;"></div>
+                    </div>
+
                     <div class="btn-row" style="margin-top: 8px;">
                       <button type="submit" class="btn btn-primary" id="submitMeterBtn">Отправить показания в таблицу</button>
-                      <button type="button" class="btn btn-secondary" disabled>Открыть Google Форму</button>
+                      <!-- <button type="button" class="btn btn-secondary" disabled>Открыть Google Форму</button> -->
                     </div>
 
                     <div id="meterStatus" class="status-msg"></div>
@@ -1414,11 +1419,12 @@
                 </div>
 
                 <aside class="history-panel">
-                  <h3>Последние записи в этом браузере</h3>
-                  <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания также можно загрузить напрямую из таблицы правления.</p>
-                  <div id="historyList" class="history-list"></div>
-                  <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn">Очистить локальную историю</button>
-                </aside>
+  <h3>Последние записи в этом браузере</h3>
+  <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания также можно загрузить напрямую из таблицы правления.</p>
+ <div id="historyList" class="history-list" style="max-height: 252px; overflow-y: auto; padding-right: 4px;"></div>
+  <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn" style="margin-top: 10px;">Очистить локальную историю</button>
+</aside>
+
               </div>
             </div>
           </div>
@@ -2215,6 +2221,77 @@
 
     checkCabinetAccess();
     renderHistory();
-  </script>
+        // --- ПЛАВАЮЩАЯ КНОПКА «НАВЕРХ» ---
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("scrollTopBtn");
+      if (btn) btn.style.display = window.scrollY > 400 ? "block" : "none";
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "scrollTopBtn") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    
+        // --- АВТОРАСЧЁТ СУММЫ ЗА ЭЛЕКТРОЭНЕРГИЮ ---
+    const TARIFF_SINGLE = 9.51;  // Однотарифный (базовая ставка)
+    const TARIFF_T1 = 11.68;     // День Т1 (базовая ставка)
+    const TARIFF_T2 = 5.30;      // Ночь Т2 (базовая ставка)
+
+
+    function updateElectricityCalc() {
+      const calcBox = document.getElementById("meterCalcBox");
+      const calcDetails = document.getElementById("meterCalcDetails");
+      const calcTotal = document.getElementById("meterCalcTotal");
+      const singleFields = document.getElementById("singleFields");
+      if (!calcBox || !singleFields) return;
+
+      const isSingle = singleFields.style.display !== "none";
+      let htmlDetails = "";
+      let sum = 0;
+
+      if (isSingle) {
+        const prev = parseFloat(document.getElementById("prevSingle")?.value);
+        const curr = parseFloat(document.getElementById("currSingle")?.value);
+        if (!isNaN(prev) && !isNaN(curr) && curr >= prev) {
+          const diff = curr - prev;
+          sum = diff * TARIFF_SINGLE;
+              htmlDetails = `Расход: <b>${diff} кВт·ч</b> (тариф: ${TARIFF_SINGLE.toFixed(2).replace(".", ",")} ₽/кВт·ч)`;
+        }
+      } else {
+        const prev1 = parseFloat(document.getElementById("prevT1")?.value);
+        const curr1 = parseFloat(document.getElementById("currT1")?.value);
+        const prev2 = parseFloat(document.getElementById("prevT2")?.value);
+        const curr2 = parseFloat(document.getElementById("currT2")?.value);
+        if (!isNaN(prev1) && !isNaN(curr1) && curr1 >= prev1 && !isNaN(prev2) && !isNaN(curr2) && curr2 >= prev2) {
+          const diff1 = curr1 - prev1;
+          const diff2 = curr2 - prev2;
+          sum = diff1 * TARIFF_T1 + diff2 * TARIFF_T2;
+          htmlDetails = `День (Т1): <b>${diff1} кВт·ч</b> · Ночь (Т2): <b>${diff2} кВт·ч</b>`;
+        }
+      }
+
+      if (htmlDetails) {
+        calcDetails.innerHTML = htmlDetails;
+        calcTotal.textContent = `К оплате: ${sum.toFixed(2).replace(".", ",")} ₽`;
+        calcBox.style.display = "block";
+      } else {
+        calcBox.style.display = "none";
+      }
+    }
+
+    const meterFormEl = document.getElementById("meterForm");
+    if (meterFormEl) {
+      meterFormEl.addEventListener("input", updateElectricityCalc);
+    }
+    document.getElementById("tabSingle")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
+    document.getElementById("tabTwo")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
+    document.getElementById("loadLastBtn")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 800));
+	
+  </script>  
+  <button type="button" id="scrollTopBtn" title="Наверх" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; border: none; background: #2e7d32; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+    ↑
+  </button>
+
 </body>
 </html>
