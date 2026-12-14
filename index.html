@@ -2061,14 +2061,37 @@
 
       let summary = "";
 
+      function validateReading(prevStr, currStr, label) {
+        const curr = Number(currStr);
+        const prev = prevStr !== "" ? Number(prevStr) : NaN;
+
+        if (!currStr || isNaN(curr) || curr <= 0) {
+          meterStatus.className = "status-msg err";
+          meterStatus.textContent = `Укажите корректные текущие показания (${label}).`;
+          return false;
+        }
+
+        if (!isNaN(prev) && prev > 0) {
+          if (curr < prev) {
+            return confirm(
+              `Внимание! Текущие показания (${label}: ${curr}) меньше предыдущих (${prev}).\n\nЕсли произошла замена или сброс счётчика — нажмите «ОК». Если ошиблись при вводе — нажмите «Отмена».`
+            );
+          }
+          if (curr - prev > 3000) {
+            return confirm(
+              `Расход по шкале «${label}» составил ${curr - prev} кВт·ч — это очень много. Проверьте, не ввели ли вы лишнюю цифру.\n\nВсё верно, отправить?`
+            );
+          }
+        }
+        return true;
+      }
+
       if (currentTariff === "single") {
         const prevSingle = document.getElementById("prevSingle").value.trim();
         const currSingle = document.getElementById("currSingle").value.trim();
-        if (!currSingle) {
-          meterStatus.className = "status-msg err";
-          meterStatus.textContent = "Укажите текущие показания счётчика.";
-          return;
-        }
+
+        if (!validateReading(prevSingle, currSingle, "Однотарифный")) return;
+
         payload.prevSingle = prevSingle;
         payload.currSingle = currSingle;
         summary = `Однотарифный: ${currSingle} кВт·ч`;
@@ -2077,11 +2100,10 @@
         const currT1 = document.getElementById("currT1").value.trim();
         const prevT2 = document.getElementById("prevT2").value.trim();
         const currT2 = document.getElementById("currT2").value.trim();
-        if (!currT1 || !currT2) {
-          meterStatus.className = "status-msg err";
-          meterStatus.textContent = "Укажите текущие показания Т1 (День) и Т2 (Ночь).";
-          return;
-        }
+
+        if (!validateReading(prevT1, currT1, "День Т1")) return;
+        if (!validateReading(prevT2, currT2, "Ночь Т2")) return;
+
         payload.prevT1 = prevT1;
         payload.currT1 = currT1;
         payload.prevT2 = prevT2;
@@ -2594,55 +2616,14 @@
       const mm = String(now.getMonth() + 1).padStart(2, "0");
       adminMonthInput.value = `${yyyy}-${mm}`;
     }
-    async function checkAndLoadAdminPanel() {
-      const auth = getSavedAuth();
-      if (!auth || !adminBoardSection) {
-        if (adminBoardSection) adminBoardSection.style.display = "none";
-        return;
-      }
-
-      try {
-        const res = await sendToScript({ type: "get_last", plot: auth.plot, code: auth.code }, false);
-        if (res && res.isAdmin === true) {
-          adminBoardSection.style.display = "block";
-          loadMissingMeters();
-		         loadDocLogs();
-
-        } else {
-          adminBoardSection.style.display = "none";
-        }
-      } catch (e) {
-        adminBoardSection.style.display = "none";
-      }
-    }
-
-    async function loadMissingMeters() {
-      const auth = getSavedAuth();
-      if (!auth || !adminMonthInput) return;
-      const month = adminMonthInput.value;
-      if (!month) return;
-
-      adminMissingStatus.textContent = "Проверяем таблицу показаний...";
-      adminMissingList.innerHTML = "";
-      adminCopyMissingBtn.style.display = "none";
-
-      const res = await sendToScript({
-        type: "get_missing",
-        plot: auth.plot,
-        code: auth.code,
-        month: month
-      }, false);
-
-      if (res.status !== "ok") {
-        adminMissingStatus.textContent = res.message || "Не удалось загрузить данные.";
-        return;
-      }
-
+    // Вспомогательные функции отрисовки списков правления
+    function renderMissingMetersData(res) {
       lastMissingPlots = res.missing || [];
       adminMissingStatus.textContent = `Передали: ${res.submittedCount} из ${res.total} участков • Не передали: ${lastMissingPlots.length}`;
 
       if (lastMissingPlots.length === 0) {
         adminMissingList.innerHTML = '<span style="color: #2e6f40; font-weight: 600;">Все участки передали показания за выбранный месяц!</span>';
+        adminCopyMissingBtn.style.display = "none";
         return;
       }
 
@@ -2653,8 +2634,112 @@
       adminCopyMissingBtn.style.display = "inline-flex";
     }
 
+    function renderDocLogsData(res) {
+      const logs = res.logs || [];
+      if (logs.length === 0) {
+        adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Закрытые документы пока никто не открывал.</span>';
+        return;
+      }
+
+      adminDocLogsList.innerHTML = logs.map(item => `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 0.9rem;">
+          <div><strong>Уч. №${item.plot}</strong> — ${item.docName}</div>
+          <div style="color: var(--muted); font-size: 0.82rem;">${item.date}</div>
+        </div>
+      `).join("");
+    }
+
+    async function checkAndLoadAdminPanel() {
+      const auth = getSavedAuth();
+      if (!auth || !adminBoardSection) {
+        if (adminBoardSection) adminBoardSection.style.display = "none";
+        return;
+      }
+
+      const ADMIN_FLAG_KEY = `snt_is_admin_${auth.plot}`;
+
+      // 1. Если права админа уже подтверждались — открываем панель и грузим списки мгновенно
+      if (localStorage.getItem(ADMIN_FLAG_KEY) === "1") {
+        adminBoardSection.style.display = "block";
+        loadMissingMeters();
+        loadDocLogs();
+      }
+
+      // 2. В фоне проверяем актуальность прав в таблице
+      try {
+        const res = await sendToScript({ type: "get_last", plot: auth.plot, code: auth.code }, false);
+        if (res && res.isAdmin === true) {
+          const wasHidden = adminBoardSection.style.display === "none";
+          localStorage.setItem(ADMIN_FLAG_KEY, "1");
+          adminBoardSection.style.display = "block";
+          if (wasHidden) {
+            loadMissingMeters();
+            loadDocLogs();
+          }
+        } else {
+          localStorage.removeItem(ADMIN_FLAG_KEY);
+          adminBoardSection.style.display = "none";
+        }
+      } catch (e) {
+        if (localStorage.getItem(ADMIN_FLAG_KEY) !== "1") {
+          adminBoardSection.style.display = "none";
+        }
+      }
+    }
+
+    async function loadMissingMeters(forceRefresh = false) {
+      const auth = getSavedAuth();
+      if (!auth || !adminMonthInput) return;
+      const month = adminMonthInput.value;
+      if (!month) return;
+
+      const CACHE_KEY = `snt_admin_missing_${month}`;
+      const cached = localStorage.getItem(CACHE_KEY);
+
+      // Мгновенно показываем данные из кэша, если есть
+      if (cached) {
+        try {
+          renderMissingMetersData(JSON.parse(cached));
+          if (forceRefresh) {
+            adminMissingStatus.textContent += " (обновляем...)";
+          }
+        } catch (e) {}
+      } else {
+        adminMissingStatus.textContent = "Проверяем таблицу показаний...";
+        adminMissingList.innerHTML = "";
+        adminCopyMissingBtn.style.display = "none";
+      }
+
+      // В фоне запрашиваем свежие данные из таблицы
+      try {
+        const res = await sendToScript({
+          type: "get_missing",
+          plot: auth.plot,
+          code: auth.code,
+          month: month
+        }, false);
+
+        if (res.status !== "ok") {
+          if (!cached) {
+            adminMissingStatus.textContent = res.message || "Не удалось загрузить данные.";
+          }
+          return;
+        }
+
+        const freshString = JSON.stringify(res);
+        if (freshString !== cached || forceRefresh) {
+          localStorage.setItem(CACHE_KEY, freshString);
+          renderMissingMetersData(res);
+        }
+      } catch (err) {
+        if (!cached) {
+          adminMissingStatus.textContent = "Ошибка связи при проверке показаний.";
+        }
+      }
+    }
+
     if (adminRefreshMissingBtn) {
-      adminRefreshMissingBtn.addEventListener("click", loadMissingMeters);
+      adminRefreshMissingBtn.addEventListener("click", () => loadMissingMeters(true));
     }
 
     if (adminCopyMissingBtn) {
@@ -2671,43 +2756,56 @@
         }
       });
     }
+
     // Загрузка журнала просмотров закрытых документов
     const adminRefreshLogsBtn = document.getElementById("adminRefreshLogsBtn");
     const adminDocLogsList = document.getElementById("adminDocLogsList");
 
-    async function loadDocLogs() {
+    async function loadDocLogs(forceRefresh = false) {
       const auth = getSavedAuth();
       if (!auth || !adminDocLogsList) return;
 
-      adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Загрузка истории просмотров...</span>';
+      const CACHE_KEY = "snt_admin_doc_logs_v1";
+      const cached = localStorage.getItem(CACHE_KEY);
 
-      const res = await sendToScript({
-        type: "get_doc_logs",
-        plot: auth.plot,
-        code: auth.code
-      }, false);
-
-      if (res.status !== "ok") {
-        adminDocLogsList.innerHTML = `<span style="color: #b42318; font-size: 0.9rem;">${res.message || "Ошибка загрузки журнала."}</span>`;
-        return;
+      // Мгновенно показываем журнал из кэша
+      if (cached) {
+        try {
+          renderDocLogsData(JSON.parse(cached));
+        } catch (e) {}
+      } else {
+        adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Загрузка истории просмотров...</span>';
       }
 
-      const logs = res.logs || [];
-      if (logs.length === 0) {
-        adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Закрытые документы пока никто не открывал.</span>';
-        return;
-      }
+      // В фоне подтягиваем свежий журнал из таблицы
+      try {
+        const res = await sendToScript({
+          type: "get_doc_logs",
+          plot: auth.plot,
+          code: auth.code
+        }, false);
 
-      adminDocLogsList.innerHTML = logs.map(item => `
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 0.9rem;">
-          <div><strong>Уч. №${item.plot}</strong> — ${item.docName}</div>
-          <div style="color: var(--muted); font-size: 0.82rem;">${item.date}</div>
-        </div>
-      `).join("");
+        if (res.status !== "ok") {
+          if (!cached) {
+            adminDocLogsList.innerHTML = `<span style="color: #b42318; font-size: 0.9rem;">${res.message || "Ошибка загрузки журнала."}</span>`;
+          }
+          return;
+        }
+
+        const freshString = JSON.stringify(res);
+        if (freshString !== cached || forceRefresh) {
+          localStorage.setItem(CACHE_KEY, freshString);
+          renderDocLogsData(res);
+        }
+      } catch (err) {
+        if (!cached) {
+          adminDocLogsList.innerHTML = '<span style="color: #b42318; font-size: 0.9rem;">Ошибка связи при загрузке журнала.</span>';
+        }
+      }
     }
 
     if (adminRefreshLogsBtn) {
-      adminRefreshLogsBtn.addEventListener("click", loadDocLogs);
+      adminRefreshLogsBtn.addEventListener("click", () => loadDocLogs(true));
     }
 
     // Запускаем проверку прав при открытии кабинета или перезагрузке страницы
@@ -2715,9 +2813,21 @@
     if (navTabCabinet) {
       navTabCabinet.addEventListener("click", checkAndLoadAdminPanel);
     }
-    if (gateForm) {
-      gateForm.addEventListener("submit", () => setTimeout(checkAndLoadAdminPanel, 900));
+        if (gateForm) {
+      gateForm.addEventListener("submit", () => {
+        let attempts = 0;
+        const waitLogin = setInterval(() => {
+          attempts++;
+          if (getSavedAuth()) {
+            clearInterval(waitLogin);
+            checkAndLoadAdminPanel();
+          } else if (attempts >= 20) {
+            clearInterval(waitLogin);
+          }
+        }, 400);
+      });
     }
+
     // Восстанавливаем открытую вкладку при обновлении страницы (F5)
     try {
       const savedTab = sessionStorage.getItem("snt_active_tab");
