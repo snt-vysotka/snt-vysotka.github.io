@@ -1669,6 +1669,11 @@
     const newsSubNav = document.getElementById("newsSubNav");
 
     function switchMainTab(tab) {
+      // Запоминаем активную вкладку на время текущей сессии (чтобы не кидало на главную при F5)
+      try {
+        sessionStorage.setItem("snt_active_tab", tab);
+      } catch (e) {}
+
       [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabPhoto].forEach((btn) => {
         if (btn) btn.classList.remove("active");
       });
@@ -1745,9 +1750,39 @@
     const metersPlotLabel = document.getElementById("metersPlotLabel");
     const appealsPlotLabel = document.getElementById("appealsPlotLabel");
 
+    // Таймер автоматического выхода через 20 минут бездействия
+    const INACTIVITY_LIMIT = 20 * 60 * 1000;
+    let inactivityTimer;
+
+    function resetInactivityTimer() {
+      clearTimeout(inactivityTimer);
+      if (getSavedAuth()) {
+        inactivityTimer = setTimeout(() => {
+          performLogout("Сессия в кабинете садовода завершена из-за 20 минут бездействия.");
+        }, INACTIVITY_LIMIT);
+      }
+    }
+
+    function performLogout(reasonMessage = "") {
+      try {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY); // очищаем старый кэш, если остался
+      } catch (e) {}
+      clearTimeout(inactivityTimer);
+      checkCabinetAccess();
+      if (reasonMessage) {
+        alert(reasonMessage);
+      }
+    }
+
+    ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach((evt) => {
+      document.addEventListener(evt, resetInactivityTimer, true);
+    });
+
     function getSavedAuth() {
       try {
-        const saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+        // Используем sessionStorage: вход живёт до закрытия вкладки/браузера
+        const saved = JSON.parse(sessionStorage.getItem(AUTH_KEY) || "null");
         if (saved && saved.plot && saved.code) {
           return { plot: String(saved.plot).trim(), code: String(saved.code).trim() };
         }
@@ -1768,24 +1803,24 @@
         cabinetContent.style.display = "block";
         cabinetSubNav.style.display = "flex";
         updatePlotLabels(saved.plot);
-      if (typeof renderDocsList === "function") renderDocsList();
-
+        resetInactivityTimer();
+        if (typeof renderDocsList === "function") renderDocsList();
         return;
       }
       authGate.style.display = "block";
       cabinetContent.style.display = "none";
       cabinetSubNav.style.display = "none";
       if (typeof renderDocsList === "function") renderDocsList();
-  
     }
 
     function saveAuth(plot, code) {
       const cleanPlot = String(plot).trim();
       const cleanCode = String(code).trim();
       try {
-        localStorage.setItem(AUTH_KEY, JSON.stringify({ plot: cleanPlot, code: cleanCode }));
+        sessionStorage.setItem(AUTH_KEY, JSON.stringify({ plot: cleanPlot, code: cleanCode }));
       } catch (e) {}
       updatePlotLabels(cleanPlot);
+      resetInactivityTimer();
     }
 
     // Безопасный запрос к Google Apps Script с поддержкой чтения JSON и резервного no-cors
@@ -1871,7 +1906,7 @@
 
     // Выход из кабинета
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(AUTH_KEY);
+      performLogout();
       document.getElementById("gateCode").value = "";
       document.getElementById("prevSingle").value = "";
       document.getElementById("currSingle").value = "";
@@ -1881,7 +1916,6 @@
       document.getElementById("currT2").value = "";
       document.getElementById("meterStatus").className = "status-msg";
       document.getElementById("appealStatus").className = "status-msg";
-      checkCabinetAccess();
     });
 
     // Переключение видимости пароля ("глаз")
@@ -2684,6 +2718,13 @@
     if (gateForm) {
       gateForm.addEventListener("submit", () => setTimeout(checkAndLoadAdminPanel, 900));
     }
+    // Восстанавливаем открытую вкладку при обновлении страницы (F5)
+    try {
+      const savedTab = sessionStorage.getItem("snt_active_tab");
+      if (savedTab) {
+        switchMainTab(savedTab);
+      }
+    } catch (e) {}
 
   </script>
 </body>
