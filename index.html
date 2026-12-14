@@ -1346,33 +1346,7 @@
             </div>
           </div>
         </div>
-        <!-- ПАНЕЛЬ ПРАВЛЕНИЯ (видна только участкам с ролью admin) -->
-        <section id="adminBoardSection" style="display: none;">
-          <div class="container">
-            <div class="card" style="border: 1px solid #c7d9cc; background: rgba(248, 252, 249, 0.92);">
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
-                <div>
-                  <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent, #2e6f40); background: #e3f1e7; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">Доступ правления</span>
-                  <h2 style="margin: 0;">Контроль передачи показаний</h2>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <label for="adminMonthInput" style="font-size: 0.9rem; font-weight: 600;">Месяц:</label>
-                  <input type="month" id="adminMonthInput" style="padding: 7px 10px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; font-family: inherit;">
-                  <button type="button" id="adminRefreshMissingBtn" class="btn btn-primary" style="padding: 8px 14px;">Проверить</button>
-                </div>
-              </div>
-              <p class="section-sub" style="margin-top: 8px;">Список участков из реестра, по которым ещё не поступили показания за выбранный месяц.</p>
 
-              <div id="adminMissingStatus" style="font-size: 0.95rem; font-weight: 600; margin: 12px 0;"></div>
-
-              <div id="adminMissingList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;"></div>
-
-              <button type="button" id="adminCopyMissingBtn" class="btn btn-secondary" style="display: none; padding: 8px 14px; font-size: 0.9rem;">
-                Скопировать список номеров для чата
-              </button>
-            </div>
-          </div>
-        </section>
         <section id="tariffs">
           <div class="container">
             <div class="card">
@@ -1488,7 +1462,41 @@
             </div>
           </div>
         </section>
+        <!-- ПАНЕЛЬ ПРАВЛЕНИЯ (видна только участкам с ролью admin) -->
+        <section id="adminBoardSection" style="display: none;">
+          <div class="container">
+            <div class="card" style="border: 1px solid #c7d9cc; background: rgba(248, 252, 249, 0.92);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div>
+                  <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent, #2e6f40); background: #e3f1e7; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">Доступ правления</span>
+                  <h2 style="margin: 0;">Контроль передачи показаний</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <label for="adminMonthInput" style="font-size: 0.9rem; font-weight: 600;">Месяц:</label>
+                  <input type="month" id="adminMonthInput" style="padding: 7px 10px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; font-family: inherit;">
+                  <button type="button" id="adminRefreshMissingBtn" class="btn btn-primary" style="padding: 8px 14px;">Проверить</button>
+                </div>
+              </div>
+              <p class="section-sub" style="margin-top: 8px;">Список участков из реестра, по которым ещё не поступили показания за выбранный месяц.</p>
 
+              <div id="adminMissingStatus" style="font-size: 0.95rem; font-weight: 600; margin: 12px 0;"></div>
+
+              <div id="adminMissingList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;"></div>
+
+              <button type="button" id="adminCopyMissingBtn" class="btn btn-secondary" style="display: none; padding: 8px 14px; font-size: 0.9rem;">
+                Скопировать список номеров для чата
+              </button>
+              <hr style="border: none; border-top: 1px solid #d5e2d8; margin: 22px 0 18px;">
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 1.1rem;">Журнал просмотра закрытых документов</h3>
+                <button type="button" id="adminRefreshLogsBtn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.88rem;">Обновить журнал</button>
+              </div>
+              <div id="adminDocLogsList" style="display: grid; gap: 6px; max-height: 260px; overflow-y: auto;"></div>
+  
+            </div>
+          </div>
+        </section>
         <section id="appeals">
           <div class="container">
             <div class="card">
@@ -1758,11 +1766,15 @@
         cabinetContent.style.display = "block";
         cabinetSubNav.style.display = "flex";
         updatePlotLabels(saved.plot);
+      if (typeof renderDocsList === "function") renderDocsList();
+
         return;
       }
       authGate.style.display = "block";
       cabinetContent.style.display = "none";
       cabinetSubNav.style.display = "none";
+      if (typeof renderDocsList === "function") renderDocsList();
+  
     }
 
     function saveAuth(plot, code) {
@@ -2407,21 +2419,85 @@
       });
     }
 
+    async function openProtectedDoc(fileId, btnEl) {
+      const auth = getSavedAuth();
+      if (!auth) {
+        switchMainTab("cabinet");
+        return;
+      }
+
+      const origText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = "Проверка доступа...";
+
+      // Сразу открываем пустую вкладку до асинхронного запроса, чтобы браузер не заблокировал окно
+      const popup = window.open("", "_blank");
+
+      try {
+        const res = await sendToScript({
+          type: "get_doc_url",
+          plot: auth.plot,
+          code: auth.code,
+          fileId: fileId
+        }, false);
+
+        if (res && res.status === "ok" && res.url) {
+          if (popup) {
+            popup.location.href = res.url;
+          } else {
+            window.location.href = res.url;
+          }
+        } else {
+          if (popup) popup.close();
+          alert((res && res.message) || "Доступ запрещён. Проверьте вход в кабинет садовода.");
+        }
+      } catch (e) {
+        if (popup) popup.close();
+        alert("Ошибка связи с сервером при открытии документа.");
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+    }
+
     function renderDocsList() {
       const listEl = document.getElementById("docsList");
+      if (!listEl) return;
+      const isAuthorized = Boolean(getSavedAuth());
+
       const filtered = currentDocCategory === "Все документы"
         ? allDocsData
         : allDocsData.filter(d => d.category === currentDocCategory);
 
-      listEl.innerHTML = filtered.map(doc => `
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: #fff;">
-          <div>
-            <div style="font-weight: 600; color: var(--text, #1f2937);">${doc.name}</div>
-            <div style="font-size: 0.85rem; color: var(--muted, #6b7280); margin-top: 2px;">Раздел: ${doc.category} • Обновлено: ${doc.updated}</div>
+      listEl.innerHTML = filtered.map(doc => {
+        const isLocked = doc.restricted && !isAuthorized;
+
+        let badgeHtml = "";
+        if (doc.restricted) {
+          badgeHtml = isLocked
+            ? `<span style="display: inline-block; font-size: 0.78rem; font-weight: 600; color: #b42318; background: #fef3f2; border: 1px solid #fecdca; padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;">🔒 Только для членов СНТ</span>`
+            : `<span style="display: inline-block; font-size: 0.78rem; font-weight: 600; color: #1b6535; background: #e8f5ec; border: 1px solid #b7e1c4; padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;">✓ Доступ открыт</span>`;
+        }
+
+        let actionHtml = "";
+        if (!doc.restricted) {
+          actionHtml = `<a href="${doc.url}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">Открыть / Скачать</a>`;
+        } else if (isLocked) {
+          actionHtml = `<button type="button" class="btn btn-secondary" onclick="switchMainTab('cabinet')" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">🔒 Войти для просмотра</button>`;
+        } else {
+          actionHtml = `<button type="button" class="btn btn-primary" onclick="openProtectedDoc('${doc.id}', this)" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap; background-color: #2e6f40; border-color: #2e6f40;">Открыть документ</button>`;
+        }
+
+        return `
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: #fff;">
+            <div>
+              <div style="font-weight: 600; color: var(--text, #1f2937);">${doc.name}${badgeHtml}</div>
+              <div style="font-size: 0.85rem; color: var(--muted, #6b7280); margin-top: 2px;">Раздел: ${doc.category} • Обновлено: ${doc.updated}</div>
+            </div>
+            ${actionHtml}
           </div>
-          <a href="${doc.url}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">Открыть / Скачать</a>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     loadDocsFromDrive();
@@ -2494,6 +2570,8 @@
         if (res && res.isAdmin === true) {
           adminBoardSection.style.display = "block";
           loadMissingMeters();
+		         loadDocLogs();
+
         } else {
           adminBoardSection.style.display = "none";
         }
@@ -2556,6 +2634,44 @@
           alert(text);
         }
       });
+    }
+    // Загрузка журнала просмотров закрытых документов
+    const adminRefreshLogsBtn = document.getElementById("adminRefreshLogsBtn");
+    const adminDocLogsList = document.getElementById("adminDocLogsList");
+
+    async function loadDocLogs() {
+      const auth = getSavedAuth();
+      if (!auth || !adminDocLogsList) return;
+
+      adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Загрузка истории просмотров...</span>';
+
+      const res = await sendToScript({
+        type: "get_doc_logs",
+        plot: auth.plot,
+        code: auth.code
+      }, false);
+
+      if (res.status !== "ok") {
+        adminDocLogsList.innerHTML = `<span style="color: #b42318; font-size: 0.9rem;">${res.message || "Ошибка загрузки журнала."}</span>`;
+        return;
+      }
+
+      const logs = res.logs || [];
+      if (logs.length === 0) {
+        adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Закрытые документы пока никто не открывал.</span>';
+        return;
+      }
+
+      adminDocLogsList.innerHTML = logs.map(item => `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 0.9rem;">
+          <div><strong>Уч. №${item.plot}</strong> — ${item.docName}</div>
+          <div style="color: var(--muted); font-size: 0.82rem;">${item.date}</div>
+        </div>
+      `).join("");
+    }
+
+    if (adminRefreshLogsBtn) {
+      adminRefreshLogsBtn.addEventListener("click", loadDocLogs);
     }
 
     // Запускаем проверку прав при открытии кабинета или перезагрузке страницы
