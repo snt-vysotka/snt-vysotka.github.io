@@ -1346,7 +1346,33 @@
             </div>
           </div>
         </div>
+        <!-- ПАНЕЛЬ ПРАВЛЕНИЯ (видна только участкам с ролью admin) -->
+        <section id="adminBoardSection" style="display: none;">
+          <div class="container">
+            <div class="card" style="border: 1px solid #c7d9cc; background: rgba(248, 252, 249, 0.92);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div>
+                  <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent, #2e6f40); background: #e3f1e7; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">Доступ правления</span>
+                  <h2 style="margin: 0;">Контроль передачи показаний</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <label for="adminMonthInput" style="font-size: 0.9rem; font-weight: 600;">Месяц:</label>
+                  <input type="month" id="adminMonthInput" style="padding: 7px 10px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; font-family: inherit;">
+                  <button type="button" id="adminRefreshMissingBtn" class="btn btn-primary" style="padding: 8px 14px;">Проверить</button>
+                </div>
+              </div>
+              <p class="section-sub" style="margin-top: 8px;">Список участков из реестра, по которым ещё не поступили показания за выбранный месяц.</p>
 
+              <div id="adminMissingStatus" style="font-size: 0.95rem; font-weight: 600; margin: 12px 0;"></div>
+
+              <div id="adminMissingList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;"></div>
+
+              <button type="button" id="adminCopyMissingBtn" class="btn btn-secondary" style="display: none; padding: 8px 14px; font-size: 0.9rem;">
+                Скопировать список номеров для чата
+              </button>
+            </div>
+          </div>
+        </section>
         <section id="tariffs">
           <div class="container">
             <div class="card">
@@ -2436,6 +2462,110 @@
     }
 
     loadBackgroundFromDrive();
+    // Панель правления: проверка не сдавших показания
+    const adminBoardSection = document.getElementById("adminBoardSection");
+    const adminMonthInput = document.getElementById("adminMonthInput");
+    const adminRefreshMissingBtn = document.getElementById("adminRefreshMissingBtn");
+    const adminMissingStatus = document.getElementById("adminMissingStatus");
+    const adminMissingList = document.getElementById("adminMissingList");
+    const adminCopyMissingBtn = document.getElementById("adminCopyMissingBtn");
+    let lastMissingPlots = [];
+
+      // Ставим по умолчанию текущий расчётный месяц (с 1 по 15 число показываем прошлый месяц)
+    if (adminMonthInput) {
+      const now = new Date();
+      if (now.getDate() <= 15) {
+        now.setDate(1);
+        now.setMonth(now.getMonth() - 1);
+      }
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      adminMonthInput.value = `${yyyy}-${mm}`;
+    }
+    async function checkAndLoadAdminPanel() {
+      const auth = getSavedAuth();
+      if (!auth || !adminBoardSection) {
+        if (adminBoardSection) adminBoardSection.style.display = "none";
+        return;
+      }
+
+      try {
+        const res = await sendToScript({ type: "get_last", plot: auth.plot, code: auth.code }, false);
+        if (res && res.isAdmin === true) {
+          adminBoardSection.style.display = "block";
+          loadMissingMeters();
+        } else {
+          adminBoardSection.style.display = "none";
+        }
+      } catch (e) {
+        adminBoardSection.style.display = "none";
+      }
+    }
+
+    async function loadMissingMeters() {
+      const auth = getSavedAuth();
+      if (!auth || !adminMonthInput) return;
+      const month = adminMonthInput.value;
+      if (!month) return;
+
+      adminMissingStatus.textContent = "Проверяем таблицу показаний...";
+      adminMissingList.innerHTML = "";
+      adminCopyMissingBtn.style.display = "none";
+
+      const res = await sendToScript({
+        type: "get_missing",
+        plot: auth.plot,
+        code: auth.code,
+        month: month
+      }, false);
+
+      if (res.status !== "ok") {
+        adminMissingStatus.textContent = res.message || "Не удалось загрузить данные.";
+        return;
+      }
+
+      lastMissingPlots = res.missing || [];
+      adminMissingStatus.textContent = `Передали: ${res.submittedCount} из ${res.total} участков • Не передали: ${lastMissingPlots.length}`;
+
+      if (lastMissingPlots.length === 0) {
+        adminMissingList.innerHTML = '<span style="color: #2e6f40; font-weight: 600;">Все участки передали показания за выбранный месяц!</span>';
+        return;
+      }
+
+      adminMissingList.innerHTML = lastMissingPlots.map(plotNum =>
+        `<span style="padding: 5px 11px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-weight: 600; font-size: 0.92rem;">Уч. №${plotNum}</span>`
+      ).join("");
+
+      adminCopyMissingBtn.style.display = "inline-flex";
+    }
+
+    if (adminRefreshMissingBtn) {
+      adminRefreshMissingBtn.addEventListener("click", loadMissingMeters);
+    }
+
+    if (adminCopyMissingBtn) {
+      adminCopyMissingBtn.addEventListener("click", async () => {
+        if (!lastMissingPlots.length) return;
+        const text = `Напоминаем: не переданы показания электросчётчиков по участкам: ${lastMissingPlots.join(", ")}.`;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = adminCopyMissingBtn.textContent;
+          adminCopyMissingBtn.textContent = "Список скопирован!";
+          setTimeout(() => { adminCopyMissingBtn.textContent = orig; }, 2000);
+        } catch (e) {
+          alert(text);
+        }
+      });
+    }
+
+    // Запускаем проверку прав при открытии кабинета или перезагрузке страницы
+    checkAndLoadAdminPanel();
+    if (navTabCabinet) {
+      navTabCabinet.addEventListener("click", checkAndLoadAdminPanel);
+    }
+    if (gateForm) {
+      gateForm.addEventListener("submit", () => setTimeout(checkAndLoadAdminPanel, 900));
+    }
 
   </script>
 </body>
