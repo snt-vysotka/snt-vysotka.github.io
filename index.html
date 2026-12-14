@@ -35,7 +35,8 @@
       max-width: 100%;
       overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: var(--bg) !important;
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, #dff1fb 0%, #e6f2e1 45%, #f6f3ee 100%);
       background-size: cover !important;
       background-position: center top !important;
       background-repeat: no-repeat !important;
@@ -1542,7 +1543,7 @@
         <div class="container">
           <div class="card">
             <h2>Общее собрание членов СНТ «Высотка»</h2>
-            <p class="section-sub">Уважаемые садоводы, приглашаем на общее собрание членов товарищества.</p>
+            <p class="section-sub">«Дата очередного общего собрания уточняется. Уведомление и повестка будут опубликованы здесь и в чате садоводов не позднее чем за 14 дней до проведения».</p>
             <!-- ЗАМЕНИТЕ: дату, время и место проведения собрания -->
             <div class="table-wrap">
               <table>
@@ -2392,21 +2393,44 @@
     }
 
     loadDocsFromDrive();
-    // Загрузка фонового изображения из папки «Фото» (файл или подпапка fon)
+    // Быстрая загрузка фона с мгновенным показом из кэша браузера
     async function loadBackgroundFromDrive() {
+      const BG_CACHE_KEY = "snt_vysotka_bg_url_v1";
+
+      // 1. Сразу ставим сохранённый фон из кэша (если человек уже заходил на сайт)
+      try {
+        const cachedBg = localStorage.getItem(BG_CACHE_KEY);
+        if (cachedBg) {
+          document.body.style.setProperty("background-image", `url("${cachedBg}")`, "important");
+        }
+      } catch (e) {}
+
+      // 2. В фоне проверяем, не обновился ли файл fon на Google Диске
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getGallery`);
         const data = await res.json();
         if (data.status === "ok" && data.bgUrl) {
-          document.body.style.setProperty("background-image", `url("${data.bgUrl}")`, "important");
+          // Уменьшаем размер с w1920 до w1440 для в 2 раза более быстрой загрузки
+          const fastBgUrl = data.bgUrl.replace("=w1920", "=w1440");
+          const currentBg = localStorage.getItem(BG_CACHE_KEY);
+
+          if (fastBgUrl !== currentBg) {
+            // Предзагружаем новую картинку перед заменой, чтобы не было моргания
+            const img = new Image();
+            img.onload = () => {
+              document.body.style.setProperty("background-image", `url("${fastBgUrl}")`, "important");
+              try { localStorage.setItem(BG_CACHE_KEY, fastBgUrl); } catch (e) {}
+            };
+            img.src = fastBgUrl;
+          }
         }
       } catch (err) {
-        console.warn("Не удалось загрузить фон:", err);
+        console.warn("Не удалось проверить обновление фона:", err);
       }
     }
 
     loadBackgroundFromDrive();
-	
+
   </script>
 </body>
 </html>
