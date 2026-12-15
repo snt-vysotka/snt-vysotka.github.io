@@ -1960,6 +1960,14 @@
       cabinetContent.style.display = "none";
       cabinetSubNav.style.display = "none";
       if (typeof renderDocsList === "function") renderDocsList();
+
+      // Очищаем график при выходе
+      const chartEl = document.getElementById("consumptionChart");
+      if (chartEl) chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
+      const summaryEl = document.getElementById("consumptionSummary");
+      if (summaryEl) summaryEl.textContent = "";
+      const legendEl = document.getElementById("consumptionLegend");
+      if (legendEl) legendEl.innerHTML = "";
     }
 
      function saveAuth(plot, token) {
@@ -2063,7 +2071,6 @@
 
      document.getElementById("logoutBtn").addEventListener("click", () => {
       performLogout();
-      if (typeof setTariff === "function") setTariff("single");
       document.getElementById("gateCode").value = "";
       document.getElementById("prevSingle").value = "";
       document.getElementById("currSingle").value = "";
@@ -2089,7 +2096,7 @@
     const singleFields = document.getElementById("singleFields");
     const twoFields = document.getElementById("twoFields");
 
-    function setTariff(tariff) {
+     function setTariff(tariff) {
       currentTariff = tariff;
       if (tariff === "single") {
         tabSingle.classList.add("active");
@@ -2101,6 +2108,10 @@
         tabSingle.classList.remove("active");
         singleFields.style.display = "none";
         twoFields.style.display = "block";
+      }
+      // Пересчитываем сумму после переключения
+      if (typeof updateElectricityCalc === "function") {
+        setTimeout(updateElectricityCalc, 20);
       }
     }
 
@@ -2265,11 +2276,20 @@
       try {
         const result = await sendToScript(payload, true);
 
-        if (result.status === "ok") {
+         if (result.status === "ok") {
           const now = new Date().toLocaleDateString("ru-RU");
           addHistory({ plot, date: now, summary });
           meterStatus.className = "status-msg ok";
           meterStatus.textContent = result.message || "Показания по участку №" + plot + " успешно записаны в таблицу!";
+
+          // Очищаем поля, чтобы не срабатывал beforeunload
+          ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+          const calcBox = document.getElementById("meterCalcBox");
+          if (calcBox) calcBox.style.display = "none";
+
           if (typeof loadConsumption === "function") loadConsumption();
         } else {
           meterStatus.className = "status-msg err";
@@ -2582,14 +2602,6 @@
     }
 
     const months = res.months;
-	    // Синхронизируем активную вкладку тарифа с последним месяцем
-    if (months.length) {
-      const lastTariff = months[months.length - 1].tariff || "single";
-      if (lastTariff !== currentTariff) {
-        currentTariff = lastTariff;
-        if (typeof setTariff === "function") setTariff(lastTariff);
-      }
-    }
     const maxVal = Math.max.apply(null, months.map(m => m.consumed || 0)) || 1;
     const monthNames = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
 
