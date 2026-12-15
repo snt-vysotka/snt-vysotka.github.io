@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>СНТ «Высотка» — д. Растовцы, Талдомский г.о.</title>
+
+  <meta name="description" content="СНТ «Высотка» — Талдомский г.о., д. Растовцы. Тарифы, передача показаний счётчиков, обращения в правление, документы и фотогалерея." />
+  <meta property="og:title" content="СНТ «Высотка»" />
+  <meta property="og:description" content="Тарифы, показания счётчиков, обращения в правление и документы СНТ «Высотка»." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c5e3b'/%3E%3Cpath d='M14 40 L32 18 L50 40 Z' fill='%23f6f3ee'/%3E%3Crect x='27' y='40' width='10' height='12' fill='%23b84a1e'/%3E%3C/svg%3E" type="image/svg+xml" />
+
   <style>
     :root {
       --bg: #f6f3ee;
@@ -20,9 +29,7 @@
       --shadow: 0 10px 30px rgba(31, 36, 31, 0.08);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -30,13 +37,18 @@
       overflow-x: clip;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
     body {
       margin: 0;
       max-width: 100%;
       overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-    background-color: var(--bg);
-    background-image: linear-gradient(180deg, #dff1fb 0%, #e6f2e1 45%, #f6f3ee 100%);
+      background-color: var(--bg);
+      background-image: linear-gradient(180deg, #dff1fb 0%, #e6f2e1 45%, #f6f3ee 100%);
       background-size: cover !important;
       background-position: center top !important;
       background-repeat: no-repeat !important;
@@ -52,9 +64,7 @@
       }
     }
 
-    img, iframe, video {
-      max-width: 100%;
-    }
+    img, iframe, video { max-width: 100%; }
 
     .container {
       max-width: 1120px;
@@ -70,92 +80,76 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
 
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding: 8px 0;
-    flex-wrap: wrap;
-  }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
 
-  .brand {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
-  }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
 
-  .main-tabs {
-    display: inline-flex;
-    margin-left: auto;
-    background: var(--surface-soft);
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    gap: 2px;
-    flex-wrap: wrap;
-  }
+    .main-tabs {
+      display: inline-flex;
+      margin-left: auto;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
 
-  .main-tab-btn {
-    border: none;
-    background: transparent;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: inherit;
-  }
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
 
-  .main-tab-btn.active {
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  }
+    .main-tab-btn.active {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
 
-  .nav-links {
-    display: flex;
-    width: 100%;
-    justify-content: flex-end;
-    gap: 14px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-weight: 500;
-    font-size: 0.88rem;
-    transition: color 0.15s;
-  }
-
-  .nav-links a:hover {
-    color: var(--accent);
-  }
+    .nav-links {
+      display: flex;
+      width: 100%;
+      justify-content: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
       font-weight: 500;
-      font-size: 0.88rem; /* Было 0.94rem */
+      font-size: 0.88rem;
       transition: color 0.15s;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+    .nav-links a:hover { color: var(--accent); }
 
-
-    .hero {
-      padding: 44px 0 28px;
-    }
+    .hero { padding: 44px 0 28px; }
 
     .hero-box {
       background: rgba(255, 255, 255, 0.76);
@@ -192,9 +186,7 @@
       margin: 0;
     }
 
-    section {
-      padding: 20px 0;
-    }
+    section { padding: 20px 0; }
 
     .card {
       background: rgba(255, 255, 255, 0.82);
@@ -235,11 +227,7 @@
       margin-bottom: 16px;
     }
 
-    .map-frame iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
 
     .btn-row {
       display: flex;
@@ -264,33 +252,13 @@
       font-family: inherit;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-green:hover {
-      background: var(--green-hover);
-    }
-
-    .btn-green:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn-green:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-secondary {
       background: rgba(240, 235, 226, 0.85);
@@ -298,19 +266,10 @@
       border-color: var(--border);
     }
 
-    .btn-secondary:hover {
-      background: rgba(230, 223, 211, 0.95);
-    }
+    .btn-secondary:hover { background: rgba(230, 223, 211, 0.95); }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 
-    .btn-secondary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
+    .btn-full { width: 100%; }
 
     .table-wrap {
       width: 100%;
@@ -338,9 +297,7 @@
       color: var(--text);
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     .notice {
       background: rgba(253, 246, 236, 0.85);
@@ -359,9 +316,7 @@
     }
 
     @media (max-width: 760px) {
-      .tariff-grid {
-        grid-template-columns: 1fr;
-      }
+      .tariff-grid { grid-template-columns: 1fr; }
     }
 
     .tariff-card {
@@ -393,10 +348,7 @@
       color: var(--muted);
     }
 
-    .tariff-note {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .tariff-note { font-size: 0.88rem; color: var(--muted); }
 
     .meter-grid {
       display: grid;
@@ -406,9 +358,7 @@
     }
 
     @media (max-width: 860px) {
-      .meter-grid {
-        grid-template-columns: 1fr;
-      }
+      .meter-grid { grid-template-columns: 1fr; }
     }
 
     .tabs {
@@ -448,9 +398,7 @@
     }
 
     @media (max-width: 540px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .form-grid-2 { grid-template-columns: 1fr; }
     }
 
     .field {
@@ -493,9 +441,7 @@
       align-items: center;
     }
 
-    .password-wrap input {
-      padding-right: 42px;
-    }
+    .password-wrap input { padding-right: 42px; }
 
     .eye-btn {
       position: absolute;
@@ -510,9 +456,7 @@
       justify-content: center;
     }
 
-    .eye-btn:hover {
-      color: var(--text);
-    }
+    .eye-btn:hover { color: var(--text); }
 
     .load-last-bar {
       display: flex;
@@ -608,10 +552,7 @@
       padding: 8px 0;
     }
 
-    .auth-card {
-      max-width: 540px;
-      margin: 28px auto;
-    }
+    .auth-card { max-width: 540px; margin: 28px auto; }
 
     .cabinet-bar {
       display: flex;
@@ -647,71 +588,21 @@
     }
 
     @media (max-width: 600px) {
-      .container {
-        padding: 0 14px;
-      }
-
-      .card, .hero-box {
-        padding: 18px 16px;
-        border-radius: 16px;
-      }
-
-      .nav {
-        gap: 10px;
-        padding: 10px 0;
-      }
-
-      .nav-links {
-        gap: 10px 14px;
-      }
-
-      .nav-links a {
-        font-size: 0.88rem;
-      }
-
-      .main-tab-btn {
-        padding: 10px 18px;
-        font-size: 0.98rem;
-      }
-
-      .hero {
-        padding: 24px 0 16px;
-      }
-
-      .btn {
-        width: 100%;
-        padding: 11px 16px;
-        font-size: 0.92rem;
-      }
-
-      #copyEmailBtn {
-        width: auto;
-        margin-left: 0 !important;
-        margin-top: 6px;
-      }
-
-      th, td {
-        padding: 9px 8px;
-        font-size: 0.88rem;
-        word-break: break-word;
-      }
-
-      .map-frame {
-        height: 260px;
-      }
-
-      .tabs {
-        width: 100%;
-      }
-
-      .tab-btn {
-        flex: 1 1 auto;
-        text-align: center;
-        padding: 8px 12px;
-        font-size: 0.88rem;
-      }
+      .container { padding: 0 14px; }
+      .card, .hero-box { padding: 18px 16px; border-radius: 16px; }
+      .nav { gap: 10px; padding: 10px 0; }
+      .nav-links { gap: 10px 14px; }
+      .nav-links a { font-size: 0.88rem; }
+      .main-tab-btn { padding: 10px 18px; font-size: 0.98rem; }
+      .hero { padding: 24px 0 16px; }
+      .btn { width: 100%; padding: 11px 16px; font-size: 0.92rem; }
+      #copyEmailBtn { width: auto; margin-left: 0 !important; margin-top: 6px; }
+      th, td { padding: 9px 8px; font-size: 0.88rem; word-break: break-word; }
+      .map-frame { height: 260px; }
+      .tabs { width: 100%; }
+      .tab-btn { flex: 1 1 auto; text-align: center; padding: 8px 12px; font-size: 0.88rem; }
     }
-       /* Стили фотогалереи */
+
     .gallery-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -767,9 +658,7 @@
       transition: transform 0.3s ease;
     }
 
-    .gal-card:hover img {
-      transform: scale(1.05);
-    }
+    .gal-card:hover img { transform: scale(1.05); }
 
     .gal-caption {
       position: absolute;
@@ -829,16 +718,166 @@
       gap: 12px;
     }
 
-  
-    header {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
-    }
-
     section[id],
     .hero {
       scroll-margin-top: 110px;
     }
 
+    .skeleton-row {
+      height: 62px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(240,235,226,0.6) 25%, rgba(255,255,255,0.9) 50%, rgba(240,235,226,0.6) 75%);
+      background-size: 200% 100%;
+      animation: sk 1.2s ease-in-out infinite;
+    }
+
+    @keyframes sk {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .error-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      color: #b42318;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .snt-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(20, 24, 20, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .snt-modal {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .snt-modal h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .snt-modal p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    .snt-modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .docs-search-wrap {
+      margin-bottom: 14px;
+    }
+
+    .docs-search-wrap input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(240, 235, 226, 0.78);
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .docs-search-wrap input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    /* График потребления */
+    .consumption-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      min-width: 44px;
+      flex: 1 1 44px;
+      height: 100%;
+    }
+
+    .consumption-bar-fill {
+      width: 100%;
+      max-width: 38px;
+      background: linear-gradient(180deg, #2c5e3b, #4a8a5c);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
+      min-height: 4px;
+    }
+
+    .consumption-bar-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .consumption-bar-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+	    .consumption-bar-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      width: 100%;
+      max-width: 38px;
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+    }
+    .consumption-bar-day {
+      background: linear-gradient(180deg, #e0a030, #c8861a);
+    }
+    .consumption-bar-night {
+      background: linear-gradient(180deg, #3a4a8a, #2a366a);
+    }
+    .consumption-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .consumption-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .consumption-legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -847,13 +886,13 @@
     <div class="container nav">
       <a href="#" class="brand" id="brandHomeBtn">СНТ «Высотка»</a>
 
-             <div class="main-tabs" role="tablist">
-      <button type="button" class="main-tab-btn active" id="navTabPublic">Главная</button>
-      <button type="button" class="main-tab-btn" id="navTabNews">Новости</button>
-      <button type="button" class="main-tab-btn" id="navTabDocs">Документы</button>
-      <button type="button" class="main-tab-btn" id="navTabPhoto">Фото</button>
-      <button type="button" class="main-tab-btn" id="navTabCabinet">Кабинет садовода</button>
-    </div>
+      <div class="main-tabs" role="tablist">
+        <button type="button" class="main-tab-btn active" id="navTabPublic">Главная</button>
+        <button type="button" class="main-tab-btn" id="navTabNews">Новости</button>
+        <button type="button" class="main-tab-btn" id="navTabDocs">Документы</button>
+        <button type="button" class="main-tab-btn" id="navTabPhoto">Фото</button>
+        <button type="button" class="main-tab-btn" id="navTabCabinet">Кабинет садовода</button>
+      </div>
 
       <nav class="nav-links" id="publicSubNav">
         <a href="#route">Проезд</a>
@@ -862,10 +901,10 @@
         <a href="#requisites">Реквизиты</a>
       </nav>
 
-
       <nav class="nav-links" id="cabinetSubNav" style="display: none;">
         <a href="#tariffs">Тарифы</a>
         <a href="#meters">Счётчики</a>
+        <a href="#consumptionSection">Потребление</a>
         <a href="#appeals">Обращения</a>
       </nav>
 
@@ -877,7 +916,6 @@
   </header>
 
   <main>
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ (ОТКРЫТАЯ) -->
     <div id="publicView">
       <section class="hero">
         <div class="container">
@@ -953,7 +991,7 @@
           <div class="card">
             <h2>Обращения в правление</h2>
             <p class="section-sub">Оперативные объявления правления, новости об отключениях электроэнергии, приезд техники и общение соседей.</p>
-			            <div class="notice" style="margin-bottom: 18px;">
+            <div class="notice" style="margin-bottom: 18px;">
               Для вступления в закрытый чат СНТ «Высотка» при подаче заявки укажите <strong>номер вашего участка и ФИО собственника</strong>.
             </div>
             <div class="btn-row">
@@ -969,238 +1007,235 @@
           <div class="card">
             <h2>Реквизиты СНТ «Высотка»</h2>
             <p class="section-sub">Официальные регистрационные данные, банковские реквизиты и контакты правления товарищества.</p>
-			<!-- НАЧАЛО БЛОКА С QR-КОДОМ -->
-<div id="snt-qr-container" style="text-align: center; padding: 20px; border: 1px solid #e0e0e0; border-radius: 12px; max-width: 480px; margin: 20px auto; font-family: sans-serif; background: #fff;">
-  <h3 style="margin-top: 0; font-size: 18px; color: #222;">Оплата по QR-коду</h3>
-  <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Отсканируйте код в приложении банка, введите сумму и в поле <b>«Назначение платежа»</b> укажите номер участка и вид взноса</p>
-  
-  <div style="display: flex; justify-content: center; margin: 15px 0;">
-    <canvas id="snt-qr-canvas" width="260" height="260" style="border: 1px solid #f0f0f0; border-radius: 8px;"></canvas>
-  </div>
-  
-  <button id="download-qr-btn" type="button" style="margin-top: 10px; padding: 10px 16px; font-size: 14px; background-color: #0066cc; color: #fff; border: none; border-radius: 6px; cursor: pointer;">
-    Скачать QR-код (PNG)
-  </button>
-</div>
 
-<script>
-(function() {
-  const QR = (function() {
-    const EXP = new Uint8Array(256), LOG = new Uint8Array(256);
-    for (let i = 0, x = 1; i < 255; i++) {
-      EXP[i] = x; LOG[x] = i;
-      x = (x << 1) ^ (x & 128 ? 0x11d : 0);
-    }
-    function mul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
-    function polyMul(p, q) {
-      const r = new Uint8Array(p.length + q.length - 1);
-      for (let i = 0; i < p.length; i++)
-        for (let j = 0; j < q.length; j++) r[i + j] ^= mul(p[i], q[j]);
-      return r;
-    }
-    function rsGen(n) {
-      let g = new Uint8Array([1]);
-      for (let i = 0; i < n; i++) g = polyMul(g, new Uint8Array([1, EXP[i]]));
-      return g;
-    }
-    function rsRem(data, ecLen) {
-      const gen = rsGen(ecLen), res = new Uint8Array(data.length + ecLen);
-      res.set(data);
-      for (let i = 0; i < data.length; i++) {
-        const c = res[i];
-        if (c) for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
-      }
-      return res.slice(data.length);
-    }
+            <div id="snt-qr-container" style="text-align: center; padding: 20px; border: 1px solid #e0e0e0; border-radius: 12px; max-width: 480px; margin: 20px auto; font-family: sans-serif; background: #fff;">
+              <h3 style="margin-top: 0; font-size: 18px; color: #222;">Оплата по QR-коду</h3>
+              <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Отсканируйте код в приложении банка, введите сумму и в поле <b>«Назначение платежа»</b> укажите номер участка и вид взноса</p>
+              <div style="display: flex; justify-content: center; margin: 15px 0;">
+                <canvas id="snt-qr-canvas" width="260" height="260" style="border: 1px solid #f0f0f0; border-radius: 8px;"></canvas>
+              </div>
+              <button id="download-qr-btn" type="button" style="margin-top: 10px; padding: 10px 16px; font-size: 14px; background-color: #0066cc; color: #fff; border: none; border-radius: 6px; cursor: pointer;">
+                Скачать QR-код (PNG)
+              </button>
+            </div>
 
-    const VERSIONS = [
-      null,
-      [26, 7, 1, 19, 0, 0, []],
-      [44, 10, 1, 34, 0, 0, [6, 18]],
-      [70, 15, 1, 55, 0, 0, [6, 22]],
-      [100, 20, 1, 80, 0, 0, [6, 26]],
-      [134, 26, 1, 108, 0, 0, [6, 30]],
-      [172, 18, 2, 68, 0, 0, [6, 34]],
-      [196, 20, 2, 78, 0, 0, [6, 22, 38]],
-      [242, 24, 2, 97, 0, 0, [6, 24, 42]],
-      [292, 30, 2, 116, 0, 0, [6, 26, 46]],
-      [346, 18, 2, 68, 2, 69, [6, 28, 50]],
-      [404, 20, 4, 81, 0, 0, [6, 30, 54]],
-      [466, 24, 2, 92, 2, 93, [6, 32, 58]],
-      [532, 26, 4, 107, 0, 0, [6, 34, 62]],
-      [581, 30, 3, 115, 1, 116, [6, 26, 46, 66]],
-      [655, 22, 5, 87, 1, 88, [6, 26, 48, 70]]
-    ];
+            <script>
+            (function() {
+              const QR = (function() {
+                const EXP = new Uint8Array(256), LOG = new Uint8Array(256);
+                for (let i = 0, x = 1; i < 255; i++) {
+                  EXP[i] = x; LOG[x] = i;
+                  x = (x << 1) ^ (x & 128 ? 0x11d : 0);
+                }
+                function mul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+                function polyMul(p, q) {
+                  const r = new Uint8Array(p.length + q.length - 1);
+                  for (let i = 0; i < p.length; i++)
+                    for (let j = 0; j < q.length; j++) r[i + j] ^= mul(p[i], q[j]);
+                  return r;
+                }
+                function rsGen(n) {
+                  let g = new Uint8Array([1]);
+                  for (let i = 0; i < n; i++) g = polyMul(g, new Uint8Array([1, EXP[i]]));
+                  return g;
+                }
+                function rsRem(data, ecLen) {
+                  const gen = rsGen(ecLen), res = new Uint8Array(data.length + ecLen);
+                  res.set(data);
+                  for (let i = 0; i < data.length; i++) {
+                    const c = res[i];
+                    if (c) for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], c);
+                  }
+                  return res.slice(data.length);
+                }
 
-    return function makeQR(str) {
-      const bytes = new TextEncoder().encode(str);
-      let ver = 1;
-      for (; ver < VERSIONS.length; ver++) {
-        const v = VERSIONS[ver];
-        const cap = v[2] * v[3] + v[4] * v[5];
-        const hdr = ver < 10 ? 2 : 3;
-        if (bytes.length + hdr <= cap) break;
-      }
-      const v = VERSIONS[ver], size = ver * 4 + 17;
-      const totalData = v[2] * v[3] + v[4] * v[5];
+                const VERSIONS = [
+                  null,
+                  [26, 7, 1, 19, 0, 0, []],
+                  [44, 10, 1, 34, 0, 0, [6, 18]],
+                  [70, 15, 1, 55, 0, 0, [6, 22]],
+                  [100, 20, 1, 80, 0, 0, [6, 26]],
+                  [134, 26, 1, 108, 0, 0, [6, 30]],
+                  [172, 18, 2, 68, 0, 0, [6, 34]],
+                  [196, 20, 2, 78, 0, 0, [6, 22, 38]],
+                  [242, 24, 2, 97, 0, 0, [6, 24, 42]],
+                  [292, 30, 2, 116, 0, 0, [6, 26, 46]],
+                  [346, 18, 2, 68, 2, 69, [6, 28, 50]],
+                  [404, 20, 4, 81, 0, 0, [6, 30, 54]],
+                  [466, 24, 2, 92, 2, 93, [6, 32, 58]],
+                  [532, 26, 4, 107, 0, 0, [6, 34, 62]],
+                  [581, 30, 3, 115, 1, 116, [6, 26, 46, 66]],
+                  [655, 22, 5, 87, 1, 88, [6, 26, 48, 70]]
+                ];
 
-      const bits = [];
-      const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-      push(4, 4);
-      push(bytes.length, ver < 10 ? 8 : 16);
-      bytes.forEach(b => push(b, 8));
-      push(0, Math.min(4, totalData * 8 - bits.length));
-      while (bits.length % 8) bits.push(0);
-      const cw = [];
-      for (let i = 0; i < bits.length; i += 8) {
-        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-        cw.push(b);
-      }
-      for (let pad = 0; cw.length < totalData; pad ^= 1) cw.push(pad ? 0x11 : 0xec);
+                return function makeQR(str) {
+                  const bytes = new TextEncoder().encode(str);
+                  let ver = 1;
+                  for (; ver < VERSIONS.length; ver++) {
+                    const v = VERSIONS[ver];
+                    const cap = v[2] * v[3] + v[4] * v[5];
+                    const hdr = ver < 10 ? 2 : 3;
+                    if (bytes.length + hdr <= cap) break;
+                  }
+                  const v = VERSIONS[ver], size = ver * 4 + 17;
+                  const totalData = v[2] * v[3] + v[4] * v[5];
 
-      const blocks = [], ecs = [];
-      let idx = 0;
-      for (let g = 0; g < 2; g++) {
-        const cnt = g ? v[4] : v[2], len = g ? v[5] : v[3];
-        for (let b = 0; b < cnt; b++) {
-          const blk = new Uint8Array(cw.slice(idx, idx + len));
-          idx += len;
-          blocks.push(blk);
-          ecs.push(rsRem(blk, v[1]));
-        }
-      }
-      const finalCw = [];
-      const maxLen = Math.max(v[3], v[5]);
-      for (let i = 0; i < maxLen; i++) blocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
-      for (let i = 0; i < v[1]; i++) ecs.forEach(e => finalCw.push(e[i]));
+                  const bits = [];
+                  const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+                  push(4, 4);
+                  push(bytes.length, ver < 10 ? 8 : 16);
+                  bytes.forEach(b => push(b, 8));
+                  push(0, Math.min(4, totalData * 8 - bits.length));
+                  while (bits.length % 8) bits.push(0);
+                  const cw = [];
+                  for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    cw.push(b);
+                  }
+                  for (let pad = 0; cw.length < totalData; pad ^= 1) cw.push(pad ? 0x11 : 0xec);
 
-      const mat = Array.from({ length: size }, () => new Int8Array(size));
-      const res = Array.from({ length: size }, () => new Uint8Array(size));
-      const setMod = (r, c, val, rsv) => {
-        if (r >= 0 && r < size && c >= 0 && c < size) {
-          mat[r][c] = val ? 1 : -1;
-          if (rsv) res[r][c] = 1;
-        }
-      };
+                  const blocks = [], ecs = [];
+                  let idx = 0;
+                  for (let g = 0; g < 2; g++) {
+                    const cnt = g ? v[4] : v[2], len = g ? v[5] : v[3];
+                    for (let b = 0; b < cnt; b++) {
+                      const blk = new Uint8Array(cw.slice(idx, idx + len));
+                      idx += len;
+                      blocks.push(blk);
+                      ecs.push(rsRem(blk, v[1]));
+                    }
+                  }
+                  const finalCw = [];
+                  const maxLen = Math.max(v[3], v[5]);
+                  for (let i = 0; i < maxLen; i++) blocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+                  for (let i = 0; i < v[1]; i++) ecs.forEach(e => finalCw.push(e[i]));
 
-      const finder = (r, c) => {
-        for (let dr = -1; dr <= 7; dr++)
-          for (let dc = -1; dc <= 7; dc++) {
-            const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-            const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
-            setMod(r + dr, c + dc, dark, 1);
-          }
-      };
-      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+                  const mat = Array.from({ length: size }, () => new Int8Array(size));
+                  const res = Array.from({ length: size }, () => new Uint8Array(size));
+                  const setMod = (r, c, val, rsv) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                      mat[r][c] = val ? 1 : -1;
+                      if (rsv) res[r][c] = 1;
+                    }
+                  };
 
-      const ap = v[6];
-      for (let i = 0; i < ap.length; i++)
-        for (let j = 0; j < ap.length; j++) {
-          if ((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
-          const cr = ap[i], cc = ap[j];
-          for (let dr = -2; dr <= 2; dr++)
-            for (let dc = -2; dc <= 2; dc++)
-              setMod(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (!dr && !dc), 1);
-        }
+                  const finder = (r, c) => {
+                    for (let dr = -1; dr <= 7; dr++)
+                      for (let dc = -1; dc <= 7; dc++) {
+                        const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                        const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                        setMod(r + dr, c + dc, dark, 1);
+                      }
+                  };
+                  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
 
-      for (let i = 8; i < size - 8; i++) {
-        if (!res[6][i]) setMod(6, i, i % 2 === 0, 1);
-        if (!res[i][6]) setMod(i, 6, i % 2 === 0, 1);
-      }
-      setMod(size - 8, 8, 1, 1);
+                  const ap = v[6];
+                  for (let i = 0; i < ap.length; i++)
+                    for (let j = 0; j < ap.length; j++) {
+                      if ((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
+                      const cr = ap[i], cc = ap[j];
+                      for (let dr = -2; dr <= 2; dr++)
+                        for (let dc = -2; dc <= 2; dc++)
+                          setMod(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (!dr && !dc), 1);
+                    }
 
-      for (let i = 0; i < 9; i++) { res[8][i] = 1; res[i][8] = 1; }
-      for (let i = 0; i < 8; i++) { res[8][size - 1 - i] = 1; res[size - 1 - i][8] = 1; }
-      if (ver >= 7) {
-        for (let i = 0; i < 6; i++)
-          for (let j = 0; j < 3; j++) { res[i][size - 11 + j] = 1; res[size - 11 + j][i] = 1; }
-      }
+                  for (let i = 8; i < size - 8; i++) {
+                    if (!res[6][i]) setMod(6, i, i % 2 === 0, 1);
+                    if (!res[i][6]) setMod(i, 6, i % 2 === 0, 1);
+                  }
+                  setMod(size - 8, 8, 1, 1);
 
-      let bitIdx = 0;
-      const totalBits = finalCw.length * 8;
-      for (let right = size - 1; right >= 1; right -= 2) {
-        if (right === 6) right = 5;
-        const up = ((right + 1) & 2) === 0;
-        for (let step = 0; step < size; step++) {
-          const r = up ? size - 1 - step : step;
-          for (let dx = 0; dx < 2; dx++) {
-            const c = right - dx;
-            if (!res[r][c]) {
-              let bit = bitIdx < totalBits ? (finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
-              bitIdx++;
-              if ((r + c) % 2 === 0) bit ^= 1;
-              setMod(r, c, bit, 0);
-            }
-          }
-        }
-      }
+                  for (let i = 0; i < 9; i++) { res[8][i] = 1; res[i][8] = 1; }
+                  for (let i = 0; i < 8; i++) { res[8][size - 1 - i] = 1; res[size - 1 - i][8] = 1; }
+                  if (ver >= 7) {
+                    for (let i = 0; i < 6; i++)
+                      for (let j = 0; j < 3; j++) { res[i][size - 11 + j] = 1; res[size - 11 + j][i] = 1; }
+                  }
 
-      const fmt = 0x77c4;
-      for (let i = 0; i < 6; i++) setMod(8, i, (fmt >> (14 - i)) & 1, 1);
-      setMod(8, 7, (fmt >> 8) & 1, 1);
-      setMod(8, 8, (fmt >> 7) & 1, 1);
-      setMod(7, 8, (fmt >> 6) & 1, 1);
-      for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >> (5 - i)) & 1, 1);
-      for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1, 1);
-      for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1, 1);
+                  let bitIdx = 0;
+                  const totalBits = finalCw.length * 8;
+                  for (let right = size - 1; right >= 1; right -= 2) {
+                    if (right === 6) right = 5;
+                    const up = ((right + 1) & 2) === 0;
+                    for (let step = 0; step < size; step++) {
+                      const r = up ? size - 1 - step : step;
+                      for (let dx = 0; dx < 2; dx++) {
+                        const c = right - dx;
+                        if (!res[r][c]) {
+                          let bit = bitIdx < totalBits ? (finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
+                          bitIdx++;
+                          if ((r + c) % 2 === 0) bit ^= 1;
+                          setMod(r, c, bit, 0);
+                        }
+                      }
+                    }
+                  }
 
-      if (ver >= 7) {
-        let vInfo = ver << 12;
-        for (let i = 5; i >= 0; i--) if ((vInfo >> (i + 12)) & 1) vInfo ^= (0x1f25 << i);
-        vInfo = (ver << 12) | vInfo;
-        for (let i = 0; i < 18; i++) {
-          const bit = (vInfo >> i) & 1;
-          setMod(Math.floor(i / 3), size - 11 + (i % 3), bit, 1);
-          setMod(size - 11 + (i % 3), Math.floor(i / 3), bit, 1);
-        }
-      }
+                  const fmt = 0x77c4;
+                  for (let i = 0; i < 6; i++) setMod(8, i, (fmt >> (14 - i)) & 1, 1);
+                  setMod(8, 7, (fmt >> 8) & 1, 1);
+                  setMod(8, 8, (fmt >> 7) & 1, 1);
+                  setMod(7, 8, (fmt >> 6) & 1, 1);
+                  for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >> (5 - i)) & 1, 1);
+                  for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1, 1);
+                  for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1, 1);
 
-      return mat;
-    };
-  })();
+                  if (ver >= 7) {
+                    let vInfo = ver << 12;
+                    for (let i = 5; i >= 0; i--) if ((vInfo >> (i + 12)) & 1) vInfo ^= (0x1f25 << i);
+                    vInfo = (ver << 12) | vInfo;
+                    for (let i = 0; i < 18; i++) {
+                      const bit = (vInfo >> i) & 1;
+                      setMod(Math.floor(i / 3), size - 11 + (i % 3), bit, 1);
+                      setMod(size - 11 + (i % 3), Math.floor(i / 3), bit, 1);
+                    }
+                  }
 
-  const paymentString = [
-    "ST00012",
-    "Name=СНТ «Высотка»",
-    "PersonalAcc=40703810200000003129",
-    "BankName=Филиал «Центральный» Банка ВТБ (ПАО)",
-    "BIC=044525411",
-    "CorrespAcc=30101810145250000411",
-    "PayeeINN=5078006575",
-    "KPP=507801001"
-  ].join("|");
+                  return mat;
+                };
+              })();
 
-  const matrix = QR(paymentString);
-  const canvas = document.getElementById("snt-qr-canvas");
-  const ctx = canvas.getContext("2d");
-  const quiet = 4;
-  const modules = matrix.length + quiet * 2;
-  const scale = Math.floor(260 / modules);
-  const fullSize = modules * scale;
+              const paymentString = [
+                "ST00012",
+                "Name=СНТ «Высотка»",
+                "PersonalAcc=40703810200000003129",
+                "BankName=Филиал «Центральный» Банка ВТБ (ПАО)",
+                "BIC=044525411",
+                "CorrespAcc=30101810145250000411",
+                "PayeeINN=5078006575",
+                "KPP=507801001"
+              ].join("|");
 
-  canvas.width = fullSize;
-  canvas.height = fullSize;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, fullSize, fullSize);
-  ctx.fillStyle = "#000000";
+              const matrix = QR(paymentString);
+              const canvas = document.getElementById("snt-qr-canvas");
+              const ctx = canvas.getContext("2d");
+              const quiet = 4;
+              const modules = matrix.length + quiet * 2;
+              const scale = Math.floor(260 / modules);
+              const fullSize = modules * scale;
 
-  for (let r = 0; r < matrix.length; r++) {
-    for (let c = 0; c < matrix.length; c++) {
-      if (matrix[r][c] === 1) {
-        ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-      }
-    }
-  }
+              canvas.width = fullSize;
+              canvas.height = fullSize;
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, fullSize, fullSize);
+              ctx.fillStyle = "#000000";
 
-  document.getElementById("download-qr-btn").addEventListener("click", function () {
-    const link = document.createElement("a");
-    link.href = canvas.toDataURL("image/png");
-    link.download = "QR_SNT_Vysotka.png";
-    link.click();
-  });
-})();
-</script>
-<!-- КОНЕЦ БЛОКА С QR-КОДОМ -->
+              for (let r = 0; r < matrix.length; r++) {
+                for (let c = 0; c < matrix.length; c++) {
+                  if (matrix[r][c] === 1) {
+                    ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+                  }
+                }
+              }
+
+              document.getElementById("download-qr-btn").addEventListener("click", function () {
+                const link = document.createElement("a");
+                link.href = canvas.toDataURL("image/png");
+                link.download = "QR_SNT_Vysotka.png";
+                link.click();
+              });
+            })();
+            </script>
 
             <div class="table-wrap">
               <table>
@@ -1266,7 +1301,7 @@
         </div>
       </section>
     </div>
-    <!-- ВКЛАДКА: ДОКУМЕНТЫ -->
+
     <div id="docsView" style="display: none;">
       <section>
         <div class="container">
@@ -1274,16 +1309,23 @@
             <h2>Документы СНТ «Высотка»</h2>
             <p class="section-sub">Устав товарищества, договоры, протоколы общих собраний, сметы и финансово-экономические обоснования.</p>
 
-            <div id="docsTabs" class="gallery-tabs">
-              <button type="button" class="gal-tab-btn active">Загрузка документов...</button>
+            <div class="docs-search-wrap">
+              <input type="search" id="docsSearchInput" placeholder="Поиск по названию документа…" aria-label="Поиск по документам" />
             </div>
-            <div id="docsList" style="display: grid; gap: 10px; margin-top: 16px;"></div>
+
+            <div id="docsTabs" class="gallery-tabs">
+              <div class="skeleton-row" style="width: 140px;"></div>
+            </div>
+            <div id="docsList" style="display: grid; gap: 10px; margin-top: 16px;">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- ВКЛАДКА: ФОТО -->
     <div id="photoView" style="display: none;">
       <section id="gallery">
         <div class="container">
@@ -1291,15 +1333,18 @@
             <h2>Фотогалерея СНТ «Высотка»</h2>
             <p class="section-sub">Жизнь нашего товарищества: субботники, ремонт дорог, праздники и природа.</p>
             <div id="galleryTabs" class="gallery-tabs">
-              <button type="button" class="gal-tab-btn active">Загрузка альбомов...</button>
+              <div class="skeleton-row" style="width: 140px;"></div>
             </div>
-            <div id="galleryGrid" class="gallery-grid"></div>
+            <div id="galleryGrid" class="gallery-grid">
+              <div class="skeleton-row" style="aspect-ratio: 4/3;"></div>
+              <div class="skeleton-row" style="aspect-ratio: 4/3;"></div>
+              <div class="skeleton-row" style="aspect-ratio: 4/3;"></div>
+            </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- ВКЛАДКА 2: КАБИНЕТ САДОВОДА (ЗАКРЫТАЯ) -->
     <div id="cabinetView" style="display: none;">
       <section id="authGate">
         <div class="container">
@@ -1340,6 +1385,7 @@
           <div class="cabinet-bar">
             <div>
               Вы вошли в реестр СНТ · <strong>Участок №<span id="loggedPlotLabel"></span></strong>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 2px;">Сессия действует до закрытия вкладки браузера</div>
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-secondary" id="logoutBtn" style="padding: 8px 16px; font-size: 0.88rem;">Выйти / сменить участок</button>
@@ -1381,8 +1427,7 @@
           <div class="container">
             <div class="card">
               <h2>Показания счётчиков · Участок №<span id="metersPlotLabel"></span></h2>
-              <p class="section-sub">Приём показаний осуществляется с <strong>25-го</strong> числа текущего месяца по <strong>3-е</strong> число следующего (включительно). 
-			  Указывайте целые значения до запятой — показания автоматически привязываются к вашему участку. Оплата квитанций производится до <strong>10-го</strong> числа месяца, следующего за отчётным (включительно) на расчетный счет СНТ.</p>
+              <p class="section-sub">Приём показаний осуществляется с <strong>25-го</strong> числа текущего месяца по <strong>3-е</strong> число следующего (включительно). Указывайте целые значения до запятой — показания автоматически привязываются к вашему участку. Оплата квитанций производится до <strong>10-го</strong> числа месяца, следующего за отчётным (включительно) на расчетный счет СНТ.</p>
 
               <div class="meter-grid">
                 <div>
@@ -1413,7 +1458,7 @@
                       </div>
                     </div>
 
-                                        <div id="twoFields" style="display: none;">
+                    <div id="twoFields" style="display: none;">
                       <div class="sub-caption">Двухтарифный счётчик (День Т1 / Ночь Т2)</div>
                       <div class="form-grid-2">
                         <div class="field">
@@ -1444,7 +1489,6 @@
 
                     <div class="btn-row" style="margin-top: 8px;">
                       <button type="submit" class="btn btn-primary" id="submitMeterBtn">Отправить показания в таблицу</button>
-                      <!-- <button type="button" class="btn btn-secondary" disabled>Открыть Google Форму</button> -->
                     </div>
 
                     <div id="meterStatus" class="status-msg"></div>
@@ -1452,17 +1496,26 @@
                 </div>
 
                 <aside class="history-panel">
-  <h3>Последние записи в этом браузере</h3>
-  <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания также можно загрузить напрямую из таблицы правления.</p>
- <div id="historyList" class="history-list" style="max-height: 252px; overflow-y: auto; padding-right: 4px;"></div>
-  <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn" style="margin-top: 10px;">Очистить локальную историю</button>
-</aside>
+                  <h3>Последние записи в этом браузере</h3>
+                  <p>Удобно сверить, что передавали в прошлом месяце. Предыдущие показания также можно загрузить напрямую из таблицы правления.</p>
+                  <div id="historyList" class="history-list" style="max-height: 252px; overflow-y: auto; padding-right: 4px;"></div>
+                  <button type="button" class="btn btn-secondary btn-full" id="clearHistoryBtn" style="margin-top: 10px;">Очистить локальную историю</button>
+                </aside>
+              </div>
 
+              <div id="consumptionSection" style="margin-top: 28px;">
+                <h3 style="margin-bottom: 8px;">Потребление по месяцам</h3>
+                <p class="section-sub" style="margin-bottom: 14px;">Сколько кВт·ч вы израсходовали за последние месяцы (по вашим переданным показаниям).</p>
+                <div id="consumptionChart" style="display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 12px 8px; background: rgba(240,235,226,0.55); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto;">
+                  <div class="history-empty">Загрузка…</div>
+                </div>
+                <div id="consumptionLegend"></div>				
+                <div id="consumptionSummary" style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);"></div>
               </div>
             </div>
           </div>
         </section>
-        <!-- ПАНЕЛЬ ПРАВЛЕНИЯ (видна только участкам с ролью admin) -->
+
         <section id="adminBoardSection" style="display: none;">
           <div class="container">
             <div class="card" style="border: 1px solid #c7d9cc; background: rgba(248, 252, 249, 0.92);">
@@ -1493,10 +1546,10 @@
                 <button type="button" id="adminRefreshLogsBtn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.88rem;">Обновить журнал</button>
               </div>
               <div id="adminDocLogsList" style="display: grid; gap: 6px; max-height: 260px; overflow-y: auto;"></div>
-  
             </div>
           </div>
         </section>
+
         <section id="appeals">
           <div class="container">
             <div class="card">
@@ -1534,14 +1587,13 @@
         </section>
       </div>
     </div>
-    <!-- ВКЛАДКА 3: НОВОСТИ И ОБЪЯВЛЕНИЯ -->
+
     <div id="newsView" style="display: none;">
       <section id="water">
         <div class="container">
           <div class="card">
             <h2>Водоснабжение: отключение и включение воды</h2>
             <p class="section-sub">Актуальная информация о работах на водопроводе СНТ «Высотка».</p>
-            <!-- ЗАМЕНИТЕ: реальные даты и время работ -->
             <div class="table-wrap">
               <table>
                 <thead>
@@ -1583,10 +1635,9 @@
         <div class="container">
           <div class="card">
             <h2>Общее собрание членов СНТ «Высотка»</h2>
-        <div class="notice" style="margin: 12px 0 18px;">
-          Дата очередного общего собрания уточняется. Уведомление и повестка будут опубликованы здесь и в чате садоводов не позднее чем за 14 дней до проведения.
-        </div>
-            <!-- ЗАМЕНИТЕ: дату, время и место проведения собрания -->
+            <div class="notice" style="margin: 12px 0 18px;">
+              Дата очередного общего собрания уточняется. Уведомление и повестка будут опубликованы здесь и в чате садоводов не позднее чем за 14 дней до проведения.
+            </div>
             <div class="table-wrap">
               <table>
                 <tbody>
@@ -1616,7 +1667,6 @@
               <li>Благоустройство: дороги, вывоз мусора, водоснабжение.</li>
               <li>Разное.</li>
             </ol>
-            <!-- ЗАМЕНИТЕ: дату публикации -->
             <div class="notice">
               Опубликовано: ДД.ММ.2026 · Правление СНТ «Высотка»
             </div>
@@ -1624,7 +1674,6 @@
         </div>
       </section>
     </div>
-
   </main>
 
   <footer>
@@ -1634,7 +1683,8 @@
       </div>
     </div>
   </footer>
-    <div id="galleryLightbox" class="lightbox-overlay">
+
+  <div id="galleryLightbox" class="lightbox-overlay">
     <button type="button" id="lbCloseBtn" class="lightbox-close" aria-label="Закрыть">&times;</button>
     <img id="lbImage" class="lightbox-img" src="" alt="" />
     <div id="lbCaption" class="lightbox-caption"></div>
@@ -1644,14 +1694,84 @@
     </div>
   </div>
 
+  <div id="sntModalOverlay" class="snt-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sntModalTitle">
+    <div class="snt-modal">
+      <h3 id="sntModalTitle">Подтверждение</h3>
+      <p id="sntModalText"></p>
+      <div class="snt-modal-actions">
+        <button type="button" class="btn btn-secondary" id="sntModalCancel">Отмена</button>
+        <button type="button" class="btn btn-primary" id="sntModalOk">ОК</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopBtn" title="Наверх" aria-label="Наверх" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; border: none; background: #2e7d32; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+    ↑
+  </button>
+
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKIGeeOqiA410qDm6unVvAVPIYN1S5c9IUDwfvwnEQvuMJNb1V_KPgetT7G1cLXLWK/exec";
+    // ========== УТИЛИТЫ ==========
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+
+    const modalOverlay = document.getElementById("sntModalOverlay");
+    const modalTitle = document.getElementById("sntModalTitle");
+    const modalText = document.getElementById("sntModalText");
+    const modalOk = document.getElementById("sntModalOk");
+    const modalCancel = document.getElementById("sntModalCancel");
+
+    function showModal({ title = "Подтверждение", text = "", okText = "ОК", cancelText = "Отмена", showCancel = true }) {
+      return new Promise((resolve) => {
+        modalTitle.textContent = title;
+        modalText.textContent = text;
+        modalOk.textContent = okText;
+        modalCancel.textContent = cancelText;
+        modalCancel.style.display = showCancel ? "inline-flex" : "none";
+        modalOverlay.style.display = "flex";
+
+        const cleanup = () => {
+          modalOverlay.style.display = "none";
+          modalOk.removeEventListener("click", onOk);
+          modalCancel.removeEventListener("click", onCancel);
+          modalOverlay.removeEventListener("click", onOverlay);
+          document.removeEventListener("keydown", onKey);
+        };
+        const onOk = () => { cleanup(); resolve(true); };
+        const onCancel = () => { cleanup(); resolve(false); };
+        const onOverlay = (e) => { if (e.target === modalOverlay) onCancel(); };
+        const onKey = (e) => {
+          if (e.key === "Escape") onCancel();
+          if (e.key === "Enter") onOk();
+        };
+
+        modalOk.addEventListener("click", onOk);
+        modalCancel.addEventListener("click", onCancel);
+        modalOverlay.addEventListener("click", onOverlay);
+        document.addEventListener("keydown", onKey);
+      });
+    }
+
+    function alertModal(text, title = "Сообщение") {
+      return showModal({ title, text, okText: "Понятно", showCancel: false });
+    }
+
+    function confirmModal(text, title = "Подтверждение") {
+      return showModal({ title, text, okText: "ОК", cancelText: "Отмена", showCancel: true });
+    }
+
+    // ========== КОНСТАНТЫ ==========
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUsLaz06EH1RnPcKAoCT_Be8RXCYsdwvIS_y_eB-xWbAdqATuFKztsnlQ1Cm78RjBR/exec";
     const STORAGE_KEY = "snt_vysotka_meters_v1";
-    const AUTH_KEY = "snt_vysotka_auth_v1";
+    const AUTH_KEY = "snt_vysotka_auth_v2";
+
+    const TARIFF_SINGLE = 9.51;
+    const TARIFF_T1 = 11.68;
+    const TARIFF_T2 = 5.30;
 
     let currentTariff = "single";
 
-    // Переключение между 5 главными вкладками
+    // ========== ВКЛАДКИ ==========
     const navTabPublic = document.getElementById("navTabPublic");
     const navTabCabinet = document.getElementById("navTabCabinet");
     const navTabNews = document.getElementById("navTabNews");
@@ -1669,19 +1789,14 @@
     const newsSubNav = document.getElementById("newsSubNav");
 
     function switchMainTab(tab) {
-      // Запоминаем активную вкладку на время текущей сессии (чтобы не кидало на главную при F5)
-      try {
-        sessionStorage.setItem("snt_active_tab", tab);
-      } catch (e) {}
+      try { sessionStorage.setItem("snt_active_tab", tab); } catch (e) {}
 
       [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabPhoto].forEach((btn) => {
         if (btn) btn.classList.remove("active");
       });
-
       [publicView, cabinetView, newsView, docsView, photoView].forEach((view) => {
         if (view) view.style.display = "none";
       });
-
       [publicSubNav, cabinetSubNav, newsSubNav].forEach((sub) => {
         if (sub) sub.style.display = "none";
       });
@@ -1697,19 +1812,27 @@
       } else if (tab === "docs") {
         navTabDocs.classList.add("active");
         docsView.style.display = "block";
+        if (typeof loadDocsFromDrive === "function" && !window.__docsLoaded) {
+          window.__docsLoaded = true;
+          loadDocsFromDrive();
+        }
       } else if (tab === "photo") {
         navTabPhoto.classList.add("active");
         photoView.style.display = "block";
+        if (typeof loadGallery === "function" && !window.__galleryLoaded) {
+          window.__galleryLoaded = true;
+          loadGallery();
+        }
       } else {
         navTabPublic.classList.add("active");
         publicView.style.display = "block";
         publicSubNav.style.display = "flex";
       }
 
+      if (typeof resetInactivityTimer === "function") resetInactivityTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Ссылки «Водопровод» и «Собрание» в подменю новостей
     newsSubNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -1721,7 +1844,6 @@
       });
     });
 
-    // Кнопка «Подробнее в чате садоводов» — на главную к разделу чата
     document.getElementById("newsGoChatBtn").addEventListener("click", () => {
       switchMainTab("public");
       setTimeout(() => {
@@ -1743,14 +1865,13 @@
     document.getElementById("heroGoCabinetBtn").addEventListener("click", () => switchMainTab("cabinet"));
     document.getElementById("chatGoCabinetBtn").addEventListener("click", () => switchMainTab("cabinet"));
 
-    // Проверка и отображение доступа в кабинет садовода
+    // ========== АВТОРИЗАЦИЯ (ТОКЕНЫ) ==========
     const authGate = document.getElementById("authGate");
     const cabinetContent = document.getElementById("cabinetContent");
     const loggedPlotLabel = document.getElementById("loggedPlotLabel");
     const metersPlotLabel = document.getElementById("metersPlotLabel");
     const appealsPlotLabel = document.getElementById("appealsPlotLabel");
 
-    // Таймер автоматического выхода через 20 минут бездействия
     const INACTIVITY_LIMIT = 20 * 60 * 1000;
     let inactivityTimer;
 
@@ -1763,16 +1884,44 @@
       }
     }
 
-    function performLogout(reasonMessage = "") {
+      async function performLogout(reasonMessage = "") {
+      const auth = getSavedAuth();
+      if (auth && auth.token) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ type: "logout", token: auth.token })
+          });
+        } catch (e) {}
+      }
+
       try {
         sessionStorage.removeItem(AUTH_KEY);
-        localStorage.removeItem(AUTH_KEY); // очищаем старый кэш, если остался
+        localStorage.removeItem("snt_vysotka_auth_v1");
       } catch (e) {}
       clearTimeout(inactivityTimer);
       checkCabinetAccess();
-      if (reasonMessage) {
-        alert(reasonMessage);
-      }
+
+      // Сброс тарифа и полей
+      currentTariff = "single";
+      if (typeof setTariff === "function") setTariff("single");
+      ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const calcBox = document.getElementById("meterCalcBox");
+      if (calcBox) calcBox.style.display = "none";
+
+      const chartEl = document.getElementById("consumptionChart");
+      if (chartEl) chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
+      const summaryEl = document.getElementById("consumptionSummary");
+      if (summaryEl) summaryEl.textContent = "";
+      const legendEl = document.getElementById("consumptionLegend");
+      if (legendEl) legendEl.innerHTML = "";
+
+      if (reasonMessage) alertModal(reasonMessage, "Сессия завершена");
     }
 
     ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach((evt) => {
@@ -1781,10 +1930,9 @@
 
     function getSavedAuth() {
       try {
-        // Используем sessionStorage: вход живёт до закрытия вкладки/браузера
         const saved = JSON.parse(sessionStorage.getItem(AUTH_KEY) || "null");
-        if (saved && saved.plot && saved.code) {
-          return { plot: String(saved.plot).trim(), code: String(saved.code).trim() };
+        if (saved && saved.plot && saved.token) {
+          return { plot: String(saved.plot).trim(), token: String(saved.token).trim() };
         }
       } catch (e) {}
       return null;
@@ -1796,7 +1944,7 @@
       appealsPlotLabel.textContent = plot;
     }
 
-    function checkCabinetAccess() {
+     function checkCabinetAccess() {
       const saved = getSavedAuth();
       if (saved) {
         authGate.style.display = "none";
@@ -1805,6 +1953,7 @@
         updatePlotLabels(saved.plot);
         resetInactivityTimer();
         if (typeof renderDocsList === "function") renderDocsList();
+        if (typeof loadConsumption === "function") loadConsumption();
         return;
       }
       authGate.style.display = "block";
@@ -1813,17 +1962,26 @@
       if (typeof renderDocsList === "function") renderDocsList();
     }
 
-    function saveAuth(plot, code) {
+     function saveAuth(plot, token) {
       const cleanPlot = String(plot).trim();
-      const cleanCode = String(code).trim();
+      const cleanToken = String(token).trim();
       try {
-        sessionStorage.setItem(AUTH_KEY, JSON.stringify({ plot: cleanPlot, code: cleanCode }));
+        sessionStorage.setItem(AUTH_KEY, JSON.stringify({ plot: cleanPlot, token: cleanToken }));
       } catch (e) {}
       updatePlotLabels(cleanPlot);
       resetInactivityTimer();
+
+      // Очищаем поля от прошлого участка
+      ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("meterStatus").className = "status-msg";
+      document.getElementById("appealStatus").className = "status-msg";
+      currentTariff = "single";
+      if (typeof setTariff === "function") setTariff("single");
     }
 
-    // Безопасный запрос к Google Apps Script с поддержкой чтения JSON и резервного no-cors
     async function sendToScript(payload, allowNoCorsFallback = false) {
       try {
         const response = await fetch(SCRIPT_URL, {
@@ -1865,7 +2023,7 @@
       }
     }
 
-    // Форма входа в кабинет (проверка в реестре)
+    // ========== ФОРМА ВХОДА ==========
     const gateForm = document.getElementById("gateForm");
     const gateStatus = document.getElementById("gateStatus");
     const gateSubmitBtn = document.getElementById("gateSubmitBtn");
@@ -1886,14 +2044,13 @@
       gateStatus.textContent = "Проверяем регистрацию участка в реестре...";
 
       try {
-        const result = await sendToScript({ type: "get_last", plot, code }, false);
-        const msgLower = String(result.message || "").toLowerCase();
-        const isWrongAuth = msgLower.includes("неверн") || msgLower.includes("не найден") || msgLower.includes("ошибк");
+        const result = await sendToScript({ type: "login", plot, code }, false);
 
-        if (result.status === "ok" || result.status === "empty" || (!isWrongAuth && result.authorized === true)) {
-          saveAuth(plot, code);
+        if (result.status === "ok" && result.token) {
+          saveAuth(result.plot || plot, result.token);
           gateStatus.className = "status-msg";
           gateStatus.textContent = "";
+          document.getElementById("gateCode").value = "";
           checkCabinetAccess();
         } else {
           gateStatus.className = "status-msg err";
@@ -1904,9 +2061,9 @@
       }
     });
 
-    // Выход из кабинета
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+     document.getElementById("logoutBtn").addEventListener("click", () => {
       performLogout();
+      if (typeof setTariff === "function") setTariff("single");
       document.getElementById("gateCode").value = "";
       document.getElementById("prevSingle").value = "";
       document.getElementById("currSingle").value = "";
@@ -1918,7 +2075,6 @@
       document.getElementById("appealStatus").className = "status-msg";
     });
 
-    // Переключение видимости пароля ("глаз")
     document.querySelectorAll(".eye-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.target);
@@ -1927,7 +2083,7 @@
       });
     });
 
-    // Переключение тарифов счётчика
+    // ========== ТАРИФЫ СЧЁТЧИКА ==========
     const tabSingle = document.getElementById("tabSingle");
     const tabTwo = document.getElementById("tabTwo");
     const singleFields = document.getElementById("singleFields");
@@ -1951,7 +2107,7 @@
     tabSingle.addEventListener("click", () => setTariff("single"));
     tabTwo.addEventListener("click", () => setTariff("two"));
 
-    // Загрузка прошлых показаний из Google Таблицы по авторизованному участку
+    // ========== ЗАГРУЗКА ПРОШЛЫХ ПОКАЗАНИЙ ==========
     const loadLastBtn = document.getElementById("loadLastBtn");
     const meterStatus = document.getElementById("meterStatus");
 
@@ -1964,14 +2120,13 @@
         return;
       }
 
-      const { plot, code } = auth;
-
+      const { plot, token } = auth;
       loadLastBtn.disabled = true;
       meterStatus.className = "status-msg loading";
       meterStatus.textContent = "Загружаем последние показания по участку №" + plot + "...";
 
       try {
-        const result = await sendToScript({ type: "get_last", plot, code }, false);
+        const result = await sendToScript({ type: "get_last", token }, false);
 
         if (result.status === "ok" && result.data) {
           setTariff(result.data.tariff || "single");
@@ -1997,13 +2152,10 @@
       }
     });
 
-    // Локальная история в браузере
+    // ========== ЛОКАЛЬНАЯ ИСТОРИЯ ==========
     function getHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch (e) { return []; }
     }
 
     function addHistory(entry) {
@@ -2023,10 +2175,10 @@
       list.innerHTML = items.map((item) => `
         <div class="history-item">
           <div class="history-item-top">
-            <span>Участок №${item.plot}</span>
-            <span style="color: var(--muted); font-weight: 500;">${item.date}</span>
+            <span>Участок №${esc(item.plot)}</span>
+            <span style="color: var(--muted); font-weight: 500;">${esc(item.date)}</span>
           </div>
-          <div>${item.summary}</div>
+          <div>${esc(item.summary)}</div>
         </div>
       `).join("");
     }
@@ -2036,7 +2188,7 @@
       renderHistory();
     });
 
-    // Отправка показаний счётчиков (данные участка и кода берутся из сессии входа)
+    // ========== ОТПРАВКА ПОКАЗАНИЙ ==========
     const meterForm = document.getElementById("meterForm");
     const submitMeterBtn = document.getElementById("submitMeterBtn");
 
@@ -2050,18 +2202,11 @@
         return;
       }
 
-      const { plot, code } = auth;
-
-      const payload = {
-        type: "meters",
-        tariff: currentTariff,
-        plot,
-        code
-      };
-
+      const { plot, token } = auth;
+      const payload = { type: "meters", tariff: currentTariff, token };
       let summary = "";
 
-      function validateReading(prevStr, currStr, label) {
+      async function validateReading(prevStr, currStr, label) {
         const curr = Number(currStr);
         const prev = prevStr !== "" ? Number(prevStr) : NaN;
 
@@ -2073,13 +2218,15 @@
 
         if (!isNaN(prev) && prev > 0) {
           if (curr < prev) {
-            return confirm(
-              `Внимание! Текущие показания (${label}: ${curr}) меньше предыдущих (${prev}).\n\nЕсли произошла замена или сброс счётчика — нажмите «ОК». Если ошиблись при вводе — нажмите «Отмена».`
+            return confirmModal(
+              `Внимание! Текущие показания (${label}: ${curr}) меньше предыдущих (${prev}).\n\nЕсли произошла замена или сброс счётчика — нажмите «ОК». Если ошиблись при вводе — нажмите «Отмена».`,
+              "Проверьте показания"
             );
           }
           if (curr - prev > 3000) {
-            return confirm(
-              `Расход по шкале «${label}» составил ${curr - prev} кВт·ч — это очень много. Проверьте, не ввели ли вы лишнюю цифру.\n\nВсё верно, отправить?`
+            return confirmModal(
+              `Расход по шкале «${label}» составил ${curr - prev} кВт·ч — это очень много. Проверьте, не ввели ли вы лишнюю цифру.\n\nВсё верно, отправить?`,
+              "Большой расход"
             );
           }
         }
@@ -2090,7 +2237,7 @@
         const prevSingle = document.getElementById("prevSingle").value.trim();
         const currSingle = document.getElementById("currSingle").value.trim();
 
-        if (!validateReading(prevSingle, currSingle, "Однотарифный")) return;
+        if (!(await validateReading(prevSingle, currSingle, "Однотарифный"))) return;
 
         payload.prevSingle = prevSingle;
         payload.currSingle = currSingle;
@@ -2101,8 +2248,8 @@
         const prevT2 = document.getElementById("prevT2").value.trim();
         const currT2 = document.getElementById("currT2").value.trim();
 
-        if (!validateReading(prevT1, currT1, "День Т1")) return;
-        if (!validateReading(prevT2, currT2, "Ночь Т2")) return;
+        if (!(await validateReading(prevT1, currT1, "День Т1"))) return;
+        if (!(await validateReading(prevT2, currT2, "Ночь Т2"))) return;
 
         payload.prevT1 = prevT1;
         payload.currT1 = currT1;
@@ -2123,6 +2270,7 @@
           addHistory({ plot, date: now, summary });
           meterStatus.className = "status-msg ok";
           meterStatus.textContent = result.message || "Показания по участку №" + plot + " успешно записаны в таблицу!";
+          if (typeof loadConsumption === "function") loadConsumption();
         } else {
           meterStatus.className = "status-msg err";
           meterStatus.textContent = result.message || "Не удалось записать показания.";
@@ -2135,7 +2283,7 @@
       }
     });
 
-    // Отправка обращения в правление (данные участка и кода берутся из сессии входа)
+    // ========== ОБРАЩЕНИЯ ==========
     const appealForm = document.getElementById("appealForm");
     const appealStatus = document.getElementById("appealStatus");
     const submitAppealBtn = document.getElementById("submitAppealBtn");
@@ -2150,7 +2298,7 @@
         return;
       }
 
-      const { plot, code } = auth;
+      const { plot, token } = auth;
       const contact = document.getElementById("appealContact").value.trim();
       const topic = document.getElementById("appealTopic").value;
       const text = document.getElementById("appealText").value.trim();
@@ -2166,7 +2314,7 @@
       appealStatus.textContent = "Отправляем обращение от участка №" + plot + "...";
 
       try {
-        const result = await sendToScript({ type: "appeal", plot, code, contact, topic, text }, true);
+        const result = await sendToScript({ type: "appeal", token, contact, topic, text }, true);
 
         if (result.status === "ok") {
           document.getElementById("appealText").value = "";
@@ -2184,7 +2332,7 @@
       }
     });
 
-    // Копирование координат, расчётного счёта и e-mail
+    // ========== КОПИРОВАНИЕ ==========
     document.getElementById("copyCoordsBtn").addEventListener("click", async function () {
       try {
         await navigator.clipboard.writeText("56.644176, 37.628591");
@@ -2211,7 +2359,8 @@
         setTimeout(() => (this.textContent = old), 2000);
       } catch (e) {}
     });
-       // Загрузка и отображение фотогалереи с Google Диска
+
+    // ========== ГАЛЕРЕЯ ==========
     let galleryAlbums = [];
     let galleryActivePhotos = [];
     let galleryCurrentIndex = 0;
@@ -2225,18 +2374,23 @@
         const res = await fetch(SCRIPT_URL + "?action=getGallery");
         const data = await res.json();
 
-                if (data.status !== "ok" || !Array.isArray(data.albums) || !data.albums.length) {
-          tabsEl.innerHTML = '<div class="notice">Альбомы пока пусты. Добавьте подпапки с фотографиями на Google Диск.</div>';
+        if (data.status !== "ok" || !Array.isArray(data.albums) || !data.albums.length) {
+          tabsEl.innerHTML = '';
+          gridEl.innerHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Альбомы пока пусты. Добавьте подпапки с фотографиями на Google Диск.</div>';
           return;
         }
 
         galleryAlbums = data.albums;
-
         renderGalleryTabs();
-        document.getElementById("galleryGrid").innerHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
+        gridEl.innerHTML = '<div class="notice" style="grid-column: 1 / -1; text-align: center;">Выберите альбом выше («Все фото», «Дороги» или «Субботник»), чтобы посмотреть фотографии</div>';
       } catch (err) {
         console.error("Ошибка галереи:", err);
-        tabsEl.innerHTML = '<div class="notice">Не удалось загрузить фотогалерею. Проверьте доступ к папке на Google Диске.</div>';
+        tabsEl.innerHTML = '';
+        gridEl.innerHTML = `
+          <div class="error-box" style="grid-column: 1 / -1;">
+            <span>Не удалось загрузить фотогалерею. Проверьте доступ к папке на Google Диске.</span>
+            <button type="button" class="btn btn-secondary" onclick="loadGallery()">Повторить</button>
+          </div>`;
       }
     }
 
@@ -2249,7 +2403,7 @@
       let html = `<button type="button" class="gal-tab-btn" data-album="all">Все фото (${totalCount})</button>`;
 
       galleryAlbums.forEach((album) => {
-        html += `<button type="button" class="gal-tab-btn" data-album="${album.name}">${album.name} (${album.photos.length})</button>`;
+        html += `<button type="button" class="gal-tab-btn" data-album="${esc(album.name)}">${esc(album.name)} (${album.photos.length})</button>`;
       });
 
       html += `<button type="button" id="galHideBtn" class="gal-tab-btn" style="display: none; background: #f0f0f0; color: #444;">✕ Скрыть фото</button>`;
@@ -2262,23 +2416,13 @@
         hideBtn.style.display = "none";
         galleryActivePhotos = [];
         gridEl.innerHTML = placeholderHTML;
-
-        // Плавная прокрутка к началу блока галереи
- //      const gallerySection = tabsEl.closest("section") || tabsEl.parentElement;
- //      if (gallerySection) {
- //        gallerySection.scrollIntoView({ behavior: "smooth", block: "start" });
- //       }
       }
 
       hideBtn.addEventListener("click", closeGallery);
 
       tabsEl.querySelectorAll(".gal-tab-btn[data-album]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (btn.classList.contains("active")) {
-            closeGallery();
-            return;
-          }
-
+          if (btn.classList.contains("active")) { closeGallery(); return; }
           tabsEl.querySelectorAll(".gal-tab-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           hideBtn.style.display = "inline-block";
@@ -2286,7 +2430,7 @@
         });
       });
     }
-    
+
     function renderGalleryPhotos(albumName) {
       const gridEl = document.getElementById("galleryGrid");
       galleryActivePhotos = [];
@@ -2300,8 +2444,8 @@
 
       gridEl.innerHTML = galleryActivePhotos.map((photo, index) => `
         <div class="gal-card" data-index="${index}">
-          <img src="${photo.thumb}" alt="${photo.title}" loading="lazy" />
-          <div class="gal-caption">${photo.title}</div>
+          <img src="${esc(photo.thumb)}" alt="${esc(photo.title)}" loading="lazy" />
+          <div class="gal-caption">${esc(photo.title)}</div>
         </div>
       `).join("");
 
@@ -2355,11 +2499,7 @@
       if (e.key === "ArrowRight") document.getElementById("lbNextBtn").click();
     });
 
-    loadGallery();
-
-    checkCabinetAccess();
-    renderHistory();
-        // --- ПЛАВАЮЩАЯ КНОПКА «НАВЕРХ» ---
+    // ========== КНОПКА «НАВЕРХ» ==========
     window.addEventListener("scroll", () => {
       const btn = document.getElementById("scrollTopBtn");
       if (btn) btn.style.display = window.scrollY > 400 ? "block" : "none";
@@ -2370,21 +2510,15 @@
       }
     });
 
-    
-        // --- АВТОРАСЧЁТ СУММЫ ЗА ЭЛЕКТРОЭНЕРГИЮ ---
-    const TARIFF_SINGLE = 9.51;  // Однотарифный (базовая ставка)
-    const TARIFF_T1 = 11.68;     // День Т1 (базовая ставка)
-    const TARIFF_T2 = 5.30;      // Ночь Т2 (базовая ставка)
-
-
+    // ========== АВТОРАСЧЁТ ЭЛЕКТРОЭНЕРГИИ ==========
     function updateElectricityCalc() {
       const calcBox = document.getElementById("meterCalcBox");
       const calcDetails = document.getElementById("meterCalcDetails");
       const calcTotal = document.getElementById("meterCalcTotal");
-      const singleFields = document.getElementById("singleFields");
-      if (!calcBox || !singleFields) return;
+      const singleFieldsEl = document.getElementById("singleFields");
+      if (!calcBox || !singleFieldsEl) return;
 
-      const isSingle = singleFields.style.display !== "none";
+      const isSingle = singleFieldsEl.style.display !== "none";
       let htmlDetails = "";
       let sum = 0;
 
@@ -2394,7 +2528,7 @@
         if (!isNaN(prev) && !isNaN(curr) && curr >= prev) {
           const diff = curr - prev;
           sum = diff * TARIFF_SINGLE;
-              htmlDetails = `Расход: <b>${diff} кВт·ч</b> (тариф: ${TARIFF_SINGLE.toFixed(2).replace(".", ",")} ₽/кВт·ч)`;
+          htmlDetails = `Расход: <b>${diff} кВт·ч</b> (тариф: ${TARIFF_SINGLE.toFixed(2).replace(".", ",")} ₽/кВт·ч)`;
         }
       } else {
         const prev1 = parseFloat(document.getElementById("prevT1")?.value);
@@ -2425,15 +2559,98 @@
     document.getElementById("tabSingle")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
     document.getElementById("tabTwo")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
     document.getElementById("loadLastBtn")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 800));
-	
-  </script>  
-  <button type="button" id="scrollTopBtn" title="Наверх" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; border: none; background: #2e7d32; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
-    ↑
-  </button>
-     <script>
-    // Загрузка документов из Google Диска
+
+    // ========== ГРАФИК ПОТРЕБЛЕНИЯ ==========
+ async function loadConsumption() {
+  const chartEl = document.getElementById("consumptionChart");
+  const summaryEl = document.getElementById("consumptionSummary");
+  if (!chartEl) return;
+
+  const auth = getSavedAuth();
+  if (!auth) {
+    chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
+    if (summaryEl) summaryEl.textContent = "";
+    return;
+  }
+
+  try {
+    const res = await sendToScript({ type: "get_consumption", token: auth.token }, false);
+    if (res.status !== "ok" || !Array.isArray(res.months) || !res.months.length) {
+      chartEl.innerHTML = '<div class="history-empty">Пока нет данных для графика.</div>';
+      if (summaryEl) summaryEl.textContent = "";
+      return;
+    }
+
+    const months = res.months;
+	    // Синхронизируем активную вкладку тарифа с последним месяцем
+    if (months.length) {
+      const lastTariff = months[months.length - 1].tariff || "single";
+      if (lastTariff !== currentTariff) {
+        currentTariff = lastTariff;
+        if (typeof setTariff === "function") setTariff(lastTariff);
+      }
+    }
+    const maxVal = Math.max.apply(null, months.map(m => m.consumed || 0)) || 1;
+    const monthNames = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+
+    chartEl.innerHTML = months.map(m => {
+      const parts = m.month.split("-");
+      const y = parts[0], mm = parts[1];
+      const label = monthNames[parseInt(mm, 10) - 1] + " " + y.slice(2);
+      const total = m.consumed || 0;
+      const totalH = Math.max(4, Math.round((total / maxVal) * 140));
+
+      if (m.tariff === "two") {
+        const day = m.dayConsumed || 0;
+        const night = m.nightConsumed || 0;
+        const dayH = total > 0 ? Math.round(totalH * (day / total)) : 0;
+        const nightH = totalH - dayH;
+        return `
+          <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч (день ${day}, ночь ${night})">
+            <div class="consumption-bar-val">${total}</div>
+            <div class="consumption-bar-stack" style="height:${totalH}px;">
+              <div class="consumption-bar-day" style="height:${dayH}px;"></div>
+              <div class="consumption-bar-night" style="height:${nightH}px;"></div>
+            </div>
+            <div class="consumption-bar-label">${esc(label)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч">
+          <div class="consumption-bar-val">${total}</div>
+          <div class="consumption-bar-fill" style="height:${totalH}px;"></div>
+          <div class="consumption-bar-label">${esc(label)}</div>
+        </div>
+      `;
+    }).join("");
+
+    const hasTwo = months.some(m => m.tariff === "two");
+    const legendHost = document.getElementById("consumptionLegend");
+    if (legendHost) {
+      legendHost.innerHTML = hasTwo ? `
+        <div class="consumption-legend">
+          <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-day"></span> День (Т1)</span>
+          <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-night"></span> Ночь (Т2)</span>
+        </div>
+      ` : "";
+    }
+
+    const total = months.reduce((s, m) => s + (m.consumed || 0), 0);
+    const avg = total / months.length;
+    if (summaryEl) {
+      summaryEl.textContent = `Всего за ${months.length} мес.: ${total.toFixed(1)} кВт·ч · В среднем: ${avg.toFixed(1)} кВт·ч/мес.`;
+    }
+  } catch (err) {
+    chartEl.innerHTML = '<div class="history-empty">Не удалось загрузить график.</div>';
+  }
+}
+
+    // ========== ДОКУМЕНТЫ ==========
     let allDocsData = [];
     let currentDocCategory = "Все документы";
+    let docsSearchQuery = "";
 
     async function loadDocsFromDrive() {
       const tabsEl = document.getElementById("docsTabs");
@@ -2455,7 +2672,11 @@
         renderDocsList();
       } catch (err) {
         tabsEl.innerHTML = "";
-        listEl.innerHTML = '<p style="color: #b42318;">Не удалось загрузить список документов. Попробуйте обновить страницу.</p>';
+        listEl.innerHTML = `
+          <div class="error-box">
+            <span>Не удалось загрузить список документов. Попробуйте обновить страницу.</span>
+            <button type="button" class="btn btn-secondary" onclick="loadDocsFromDrive()">Повторить</button>
+          </div>`;
       }
     }
 
@@ -2465,7 +2686,7 @@
 
       tabsEl.innerHTML = categories.map(cat => {
         const activeClass = currentDocCategory === cat ? "active" : "";
-        return `<button type="button" class="gal-tab-btn ${activeClass}" data-doc-cat="${cat}">${cat}</button>`;
+        return `<button type="button" class="gal-tab-btn ${activeClass}" data-doc-cat="${esc(cat)}">${esc(cat)}</button>`;
       }).join("");
 
       tabsEl.querySelectorAll("button").forEach(btn => {
@@ -2488,30 +2709,25 @@
       btnEl.disabled = true;
       btnEl.textContent = "Проверка доступа...";
 
-      // Сразу открываем пустую вкладку до асинхронного запроса, чтобы браузер не заблокировал окно
       const popup = window.open("", "_blank");
 
       try {
         const res = await sendToScript({
           type: "get_doc_url",
-          plot: auth.plot,
-          code: auth.code,
+          token: auth.token,
           fileId: fileId
         }, false);
 
         if (res && res.status === "ok" && res.url) {
-          if (popup) {
-            popup.location.href = res.url;
-          } else {
-            window.location.href = res.url;
-          }
+          if (popup) popup.location.href = res.url;
+          else window.location.href = res.url;
         } else {
           if (popup) popup.close();
-          alert((res && res.message) || "Доступ запрещён. Проверьте вход в кабинет садовода.");
+          alertModal((res && res.message) || "Доступ запрещён. Проверьте вход в кабинет садовода.", "Доступ запрещён");
         }
       } catch (e) {
         if (popup) popup.close();
-        alert("Ошибка связи с сервером при открытии документа.");
+        alertModal("Ошибка связи с сервером при открытии документа.", "Ошибка");
       } finally {
         btnEl.disabled = false;
         btnEl.textContent = origText;
@@ -2523,9 +2739,19 @@
       if (!listEl) return;
       const isAuthorized = Boolean(getSavedAuth());
 
-      const filtered = currentDocCategory === "Все документы"
+      let filtered = currentDocCategory === "Все документы"
         ? allDocsData
         : allDocsData.filter(d => d.category === currentDocCategory);
+
+      if (docsSearchQuery) {
+        const q = docsSearchQuery.toLowerCase();
+        filtered = filtered.filter(d => String(d.name).toLowerCase().includes(q));
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<p style="color: var(--muted);">Ничего не найдено.</p>';
+        return;
+      }
 
       listEl.innerHTML = filtered.map(doc => {
         const isLocked = doc.restricted && !isAuthorized;
@@ -2539,18 +2765,18 @@
 
         let actionHtml = "";
         if (!doc.restricted) {
-          actionHtml = `<a href="${doc.url}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">Открыть / Скачать</a>`;
+          actionHtml = `<a href="${esc(doc.url)}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">Открыть / Скачать</a>`;
         } else if (isLocked) {
           actionHtml = `<button type="button" class="btn btn-secondary" onclick="switchMainTab('cabinet')" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">🔒 Войти для просмотра</button>`;
         } else {
-          actionHtml = `<button type="button" class="btn btn-primary" onclick="openProtectedDoc('${doc.id}', this)" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap; background-color: #2e6f40; border-color: #2e6f40;">Открыть документ</button>`;
+          actionHtml = `<button type="button" class="btn btn-primary" onclick="openProtectedDoc('${esc(doc.id)}', this)" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap; background-color: #2e6f40; border-color: #2e6f40;">Открыть документ</button>`;
         }
 
         return `
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: #fff;">
             <div>
-              <div style="font-weight: 600; color: var(--text, #1f2937);">${doc.name}${badgeHtml}</div>
-              <div style="font-size: 0.85rem; color: var(--muted, #6b7280); margin-top: 2px;">Раздел: ${doc.category} • Обновлено: ${doc.updated}</div>
+              <div style="font-weight: 600; color: var(--text, #1f2937);">${esc(doc.name)}${badgeHtml}</div>
+              <div style="font-size: 0.85rem; color: var(--muted, #6b7280); margin-top: 2px;">Раздел: ${esc(doc.category)} • Обновлено: ${esc(doc.updated)}</div>
             </div>
             ${actionHtml}
           </div>
@@ -2558,12 +2784,17 @@
       }).join("");
     }
 
-    loadDocsFromDrive();
-    // Быстрая загрузка фона с мгновенным показом из кэша браузера
+    const docsSearchInput = document.getElementById("docsSearchInput");
+    if (docsSearchInput) {
+      docsSearchInput.addEventListener("input", () => {
+        docsSearchQuery = docsSearchInput.value.trim();
+        renderDocsList();
+      });
+    }
+
+    // ========== ФОН ==========
     async function loadBackgroundFromDrive() {
       const BG_CACHE_KEY = "snt_vysotka_bg_url_v1";
-
-      // 1. Сразу ставим сохранённый фон из кэша (если человек уже заходил на сайт)
       try {
         const cachedBg = localStorage.getItem(BG_CACHE_KEY);
         if (cachedBg) {
@@ -2571,17 +2802,14 @@
         }
       } catch (e) {}
 
-      // 2. В фоне проверяем, не обновился ли файл fon на Google Диске
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getGallery`);
         const data = await res.json();
         if (data.status === "ok" && data.bgUrl) {
-          // Уменьшаем размер с w1920 до w1440 для в 2 раза более быстрой загрузки
           const fastBgUrl = data.bgUrl.replace("=w1920", "=w1440");
           const currentBg = localStorage.getItem(BG_CACHE_KEY);
 
           if (fastBgUrl !== currentBg) {
-            // Предзагружаем новую картинку перед заменой, чтобы не было моргания
             const img = new Image();
             img.onload = () => {
               document.body.style.setProperty("background-image", `url("${fastBgUrl}")`, "important");
@@ -2595,8 +2823,7 @@
       }
     }
 
-    loadBackgroundFromDrive();
-    // Панель правления: проверка не сдавших показания
+    // ========== ПАНЕЛЬ ПРАВЛЕНИЯ ==========
     const adminBoardSection = document.getElementById("adminBoardSection");
     const adminMonthInput = document.getElementById("adminMonthInput");
     const adminRefreshMissingBtn = document.getElementById("adminRefreshMissingBtn");
@@ -2605,7 +2832,6 @@
     const adminCopyMissingBtn = document.getElementById("adminCopyMissingBtn");
     let lastMissingPlots = [];
 
-      // Ставим по умолчанию текущий расчётный месяц (с 1 по 15 число показываем прошлый месяц)
     if (adminMonthInput) {
       const now = new Date();
       if (now.getDate() <= 15) {
@@ -2616,7 +2842,7 @@
       const mm = String(now.getMonth() + 1).padStart(2, "0");
       adminMonthInput.value = `${yyyy}-${mm}`;
     }
-    // Вспомогательные функции отрисовки списков правления
+
     function renderMissingMetersData(res) {
       lastMissingPlots = res.missing || [];
       adminMissingStatus.textContent = `Передали: ${res.submittedCount} из ${res.total} участков • Не передали: ${lastMissingPlots.length}`;
@@ -2628,7 +2854,7 @@
       }
 
       adminMissingList.innerHTML = lastMissingPlots.map(plotNum =>
-        `<span style="padding: 5px 11px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-weight: 600; font-size: 0.92rem;">Уч. №${plotNum}</span>`
+        `<span style="padding: 5px 11px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-weight: 600; font-size: 0.92rem;">Уч. №${esc(plotNum)}</span>`
       ).join("");
 
       adminCopyMissingBtn.style.display = "inline-flex";
@@ -2643,8 +2869,8 @@
 
       adminDocLogsList.innerHTML = logs.map(item => `
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 0.9rem;">
-          <div><strong>Уч. №${item.plot}</strong> — ${item.docName}</div>
-          <div style="color: var(--muted); font-size: 0.82rem;">${item.date}</div>
+          <div><strong>Уч. №${esc(item.plot)}</strong> — ${esc(item.docName)}</div>
+          <div style="color: var(--muted); font-size: 0.82rem;">${esc(item.date)}</div>
         </div>
       `).join("");
     }
@@ -2658,16 +2884,14 @@
 
       const ADMIN_FLAG_KEY = `snt_is_admin_${auth.plot}`;
 
-      // 1. Если права админа уже подтверждались — открываем панель и грузим списки мгновенно
       if (localStorage.getItem(ADMIN_FLAG_KEY) === "1") {
         adminBoardSection.style.display = "block";
         loadMissingMeters();
         loadDocLogs();
       }
 
-      // 2. В фоне проверяем актуальность прав в таблице
       try {
-        const res = await sendToScript({ type: "get_last", plot: auth.plot, code: auth.code }, false);
+        const res = await sendToScript({ type: "get_last", token: auth.token }, false);
         if (res && res.isAdmin === true) {
           const wasHidden = adminBoardSection.style.display === "none";
           localStorage.setItem(ADMIN_FLAG_KEY, "1");
@@ -2696,13 +2920,10 @@
       const CACHE_KEY = `snt_admin_missing_${month}`;
       const cached = localStorage.getItem(CACHE_KEY);
 
-      // Мгновенно показываем данные из кэша, если есть
       if (cached) {
         try {
           renderMissingMetersData(JSON.parse(cached));
-          if (forceRefresh) {
-            adminMissingStatus.textContent += " (обновляем...)";
-          }
+          if (forceRefresh) adminMissingStatus.textContent += " (обновляем...)";
         } catch (e) {}
       } else {
         adminMissingStatus.textContent = "Проверяем таблицу показаний...";
@@ -2710,19 +2931,15 @@
         adminCopyMissingBtn.style.display = "none";
       }
 
-      // В фоне запрашиваем свежие данные из таблицы
       try {
         const res = await sendToScript({
           type: "get_missing",
-          plot: auth.plot,
-          code: auth.code,
+          token: auth.token,
           month: month
         }, false);
 
         if (res.status !== "ok") {
-          if (!cached) {
-            adminMissingStatus.textContent = res.message || "Не удалось загрузить данные.";
-          }
+          if (!cached) adminMissingStatus.textContent = res.message || "Не удалось загрузить данные.";
           return;
         }
 
@@ -2732,9 +2949,7 @@
           renderMissingMetersData(res);
         }
       } catch (err) {
-        if (!cached) {
-          adminMissingStatus.textContent = "Ошибка связи при проверке показаний.";
-        }
+        if (!cached) adminMissingStatus.textContent = "Ошибка связи при проверке показаний.";
       }
     }
 
@@ -2752,12 +2967,11 @@
           adminCopyMissingBtn.textContent = "Список скопирован!";
           setTimeout(() => { adminCopyMissingBtn.textContent = orig; }, 2000);
         } catch (e) {
-          alert(text);
+          alertModal(text, "Список для чата");
         }
       });
     }
 
-    // Загрузка журнала просмотров закрытых документов
     const adminRefreshLogsBtn = document.getElementById("adminRefreshLogsBtn");
     const adminDocLogsList = document.getElementById("adminDocLogsList");
 
@@ -2768,27 +2982,20 @@
       const CACHE_KEY = "snt_admin_doc_logs_v1";
       const cached = localStorage.getItem(CACHE_KEY);
 
-      // Мгновенно показываем журнал из кэша
       if (cached) {
-        try {
-          renderDocLogsData(JSON.parse(cached));
-        } catch (e) {}
+        try { renderDocLogsData(JSON.parse(cached)); } catch (e) {}
       } else {
         adminDocLogsList.innerHTML = '<span style="color: var(--muted); font-size: 0.9rem;">Загрузка истории просмотров...</span>';
       }
 
-      // В фоне подтягиваем свежий журнал из таблицы
       try {
         const res = await sendToScript({
           type: "get_doc_logs",
-          plot: auth.plot,
-          code: auth.code
+          token: auth.token
         }, false);
 
         if (res.status !== "ok") {
-          if (!cached) {
-            adminDocLogsList.innerHTML = `<span style="color: #b42318; font-size: 0.9rem;">${res.message || "Ошибка загрузки журнала."}</span>`;
-          }
+          if (!cached) adminDocLogsList.innerHTML = `<span style="color: #b42318; font-size: 0.9rem;">${esc(res.message || "Ошибка загрузки журнала.")}</span>`;
           return;
         }
 
@@ -2798,9 +3005,7 @@
           renderDocLogsData(res);
         }
       } catch (err) {
-        if (!cached) {
-          adminDocLogsList.innerHTML = '<span style="color: #b42318; font-size: 0.9rem;">Ошибка связи при загрузке журнала.</span>';
-        }
+        if (!cached) adminDocLogsList.innerHTML = '<span style="color: #b42318; font-size: 0.9rem;">Ошибка связи при загрузке журнала.</span>';
       }
     }
 
@@ -2808,12 +3013,34 @@
       adminRefreshLogsBtn.addEventListener("click", () => loadDocLogs(true));
     }
 
-    // Запускаем проверку прав при открытии кабинета или перезагрузке страницы
+    // ========== ПРЕДУПРЕЖДЕНИЕ ПРИ ЗАКРЫТИИ ==========
+    window.addEventListener("beforeunload", (e) => {
+      const auth = getSavedAuth();
+      if (!auth) return;
+
+      const singleFilled = document.getElementById("currSingle")?.value.trim();
+      const t1Filled = document.getElementById("currT1")?.value.trim();
+      const t2Filled = document.getElementById("currT2")?.value.trim();
+
+      if (singleFilled || t1Filled || t2Filled) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // ========== СТАРТ ==========
+    loadGallery();
+    loadDocsFromDrive();
+    loadBackgroundFromDrive();
+    checkCabinetAccess();
+    renderHistory();
     checkAndLoadAdminPanel();
+
     if (navTabCabinet) {
       navTabCabinet.addEventListener("click", checkAndLoadAdminPanel);
     }
-        if (gateForm) {
+
+    if (gateForm) {
       gateForm.addEventListener("submit", () => {
         let attempts = 0;
         const waitLogin = setInterval(() => {
@@ -2828,15 +3055,10 @@
       });
     }
 
-    // Восстанавливаем открытую вкладку при обновлении страницы (F5)
     try {
       const savedTab = sessionStorage.getItem("snt_active_tab");
-      if (savedTab) {
-        switchMainTab(savedTab);
-      }
+      if (savedTab) switchMainTab(savedTab);
     } catch (e) {}
-
   </script>
 </body>
 </html>
-
