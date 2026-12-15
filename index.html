@@ -845,7 +845,8 @@
       color: var(--muted);
       white-space: nowrap;
     }
-	    .consumption-bar-stack {
+
+    .consumption-bar-stack {
       display: flex;
       flex-direction: column-reverse;
       width: 100%;
@@ -853,12 +854,15 @@
       border-radius: 6px 6px 0 0;
       overflow: hidden;
     }
+
     .consumption-bar-day {
       background: linear-gradient(180deg, #e0a030, #c8861a);
     }
+
     .consumption-bar-night {
       background: linear-gradient(180deg, #3a4a8a, #2a366a);
     }
+
     .consumption-legend {
       display: flex;
       flex-wrap: wrap;
@@ -867,11 +871,13 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
+
     .consumption-legend-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
+
     .consumption-legend-swatch {
       width: 14px;
       height: 14px;
@@ -1509,7 +1515,7 @@
                 <div id="consumptionChart" style="display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 12px 8px; background: rgba(240,235,226,0.55); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto;">
                   <div class="history-empty">Загрузка…</div>
                 </div>
-                <div id="consumptionLegend"></div>				
+                <div id="consumptionLegend"></div>
                 <div id="consumptionSummary" style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);"></div>
               </div>
             </div>
@@ -1705,6 +1711,31 @@
     </div>
   </div>
 
+  <!-- Модальное окно входа для открытия закрытого документа -->
+  <div id="docLoginOverlay" class="snt-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="docLoginTitle">
+    <div class="snt-modal">
+      <h3 id="docLoginTitle">Вход для членов СНТ</h3>
+      <p>Чтобы открыть закрытый документ, подтвердите номер участка и код доступа.</p>
+      <form id="docLoginForm" novalidate>
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="docLoginPlot">Номер участка *</label>
+          <input type="text" id="docLoginPlot" placeholder="Например: 374" required />
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="docLoginCode">Код доступа участка *</label>
+          <div class="password-wrap">
+            <input type="password" id="docLoginCode" placeholder="Код из реестра правления" required />
+          </div>
+        </div>
+        <div id="docLoginStatus" class="status-msg"></div>
+        <div class="snt-modal-actions" style="margin-top: 16px;">
+          <button type="button" class="btn btn-secondary" id="docLoginCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="docLoginSubmit">Войти и открыть</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <button type="button" id="scrollTopBtn" title="Наверх" aria-label="Наверх" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 46px; height: 46px; border-radius: 50%; border: none; background: #2e7d32; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
     ↑
   </button>
@@ -1884,7 +1915,7 @@
       }
     }
 
-      async function performLogout(reasonMessage = "") {
+    async function performLogout(reasonMessage = "") {
       const auth = getSavedAuth();
       if (auth && auth.token) {
         try {
@@ -1902,7 +1933,6 @@
         localStorage.removeItem("snt_vysotka_auth_v1");
       } catch (e) {}
       clearTimeout(inactivityTimer);
-      checkCabinetAccess();
 
       // Сброс тарифа и полей
       currentTariff = "single";
@@ -1913,13 +1943,12 @@
       });
       const calcBox = document.getElementById("meterCalcBox");
       if (calcBox) calcBox.style.display = "none";
+      const mStatus = document.getElementById("meterStatus");
+      if (mStatus) mStatus.className = "status-msg";
+      const aStatus = document.getElementById("appealStatus");
+      if (aStatus) aStatus.className = "status-msg";
 
-      const chartEl = document.getElementById("consumptionChart");
-      if (chartEl) chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
-      const summaryEl = document.getElementById("consumptionSummary");
-      if (summaryEl) summaryEl.textContent = "";
-      const legendEl = document.getElementById("consumptionLegend");
-      if (legendEl) legendEl.innerHTML = "";
+      checkCabinetAccess();
 
       if (reasonMessage) alertModal(reasonMessage, "Сессия завершена");
     }
@@ -1944,7 +1973,7 @@
       appealsPlotLabel.textContent = plot;
     }
 
-     function checkCabinetAccess() {
+    function checkCabinetAccess() {
       const saved = getSavedAuth();
       if (saved) {
         authGate.style.display = "none";
@@ -1961,7 +1990,6 @@
       cabinetSubNav.style.display = "none";
       if (typeof renderDocsList === "function") renderDocsList();
 
-      // Очищаем график при выходе
       const chartEl = document.getElementById("consumptionChart");
       if (chartEl) chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
       const summaryEl = document.getElementById("consumptionSummary");
@@ -1970,7 +1998,7 @@
       if (legendEl) legendEl.innerHTML = "";
     }
 
-     function saveAuth(plot, token) {
+    function saveAuth(plot, token) {
       const cleanPlot = String(plot).trim();
       const cleanToken = String(token).trim();
       try {
@@ -1979,7 +2007,6 @@
       updatePlotLabels(cleanPlot);
       resetInactivityTimer();
 
-      // Очищаем поля от прошлого участка
       ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -2069,17 +2096,8 @@
       }
     });
 
-     document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("logoutBtn").addEventListener("click", () => {
       performLogout();
-      document.getElementById("gateCode").value = "";
-      document.getElementById("prevSingle").value = "";
-      document.getElementById("currSingle").value = "";
-      document.getElementById("prevT1").value = "";
-      document.getElementById("currT1").value = "";
-      document.getElementById("prevT2").value = "";
-      document.getElementById("currT2").value = "";
-      document.getElementById("meterStatus").className = "status-msg";
-      document.getElementById("appealStatus").className = "status-msg";
     });
 
     document.querySelectorAll(".eye-btn").forEach((btn) => {
@@ -2096,7 +2114,7 @@
     const singleFields = document.getElementById("singleFields");
     const twoFields = document.getElementById("twoFields");
 
-     function setTariff(tariff) {
+    function setTariff(tariff) {
       currentTariff = tariff;
       if (tariff === "single") {
         tabSingle.classList.add("active");
@@ -2109,7 +2127,6 @@
         singleFields.style.display = "none";
         twoFields.style.display = "block";
       }
-      // Пересчитываем сумму после переключения
       if (typeof updateElectricityCalc === "function") {
         setTimeout(updateElectricityCalc, 20);
       }
@@ -2151,6 +2168,7 @@
           }
           meterStatus.className = "status-msg ok";
           meterStatus.textContent = "Прошлые показания по участку №" + plot + " загружены из таблицы.";
+          if (typeof updateElectricityCalc === "function") updateElectricityCalc();
         } else if (result.status === "empty") {
           meterStatus.className = "status-msg err";
           meterStatus.textContent = result.message || "По участку №" + plot + " пока нет записей в таблице.";
@@ -2276,13 +2294,12 @@
       try {
         const result = await sendToScript(payload, true);
 
-         if (result.status === "ok") {
+        if (result.status === "ok") {
           const now = new Date().toLocaleDateString("ru-RU");
           addHistory({ plot, date: now, summary });
           meterStatus.className = "status-msg ok";
           meterStatus.textContent = result.message || "Показания по участку №" + plot + " успешно записаны в таблицу!";
 
-          // Очищаем поля, чтобы не срабатывал beforeunload
           ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = "";
@@ -2578,86 +2595,98 @@
     }
     document.getElementById("tabSingle")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
     document.getElementById("tabTwo")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 20));
-    document.getElementById("loadLastBtn")?.addEventListener("click", () => setTimeout(updateElectricityCalc, 800));
 
     // ========== ГРАФИК ПОТРЕБЛЕНИЯ ==========
- async function loadConsumption() {
-  const chartEl = document.getElementById("consumptionChart");
-  const summaryEl = document.getElementById("consumptionSummary");
-  if (!chartEl) return;
+    async function loadConsumption() {
+      const chartEl = document.getElementById("consumptionChart");
+      const summaryEl = document.getElementById("consumptionSummary");
+      if (!chartEl) return;
 
-  const auth = getSavedAuth();
-  if (!auth) {
-    chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
-    if (summaryEl) summaryEl.textContent = "";
-    return;
-  }
-
-  try {
-    const res = await sendToScript({ type: "get_consumption", token: auth.token }, false);
-    if (res.status !== "ok" || !Array.isArray(res.months) || !res.months.length) {
-      chartEl.innerHTML = '<div class="history-empty">Пока нет данных для графика.</div>';
-      if (summaryEl) summaryEl.textContent = "";
-      return;
-    }
-
-    const months = res.months;
-    const maxVal = Math.max.apply(null, months.map(m => m.consumed || 0)) || 1;
-    const monthNames = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
-
-    chartEl.innerHTML = months.map(m => {
-      const parts = m.month.split("-");
-      const y = parts[0], mm = parts[1];
-      const label = monthNames[parseInt(mm, 10) - 1] + " " + y.slice(2);
-      const total = m.consumed || 0;
-      const totalH = Math.max(4, Math.round((total / maxVal) * 140));
-
-      if (m.tariff === "two") {
-        const day = m.dayConsumed || 0;
-        const night = m.nightConsumed || 0;
-        const dayH = total > 0 ? Math.round(totalH * (day / total)) : 0;
-        const nightH = totalH - dayH;
-        return `
-          <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч (день ${day}, ночь ${night})">
-            <div class="consumption-bar-val">${total}</div>
-            <div class="consumption-bar-stack" style="height:${totalH}px;">
-              <div class="consumption-bar-day" style="height:${dayH}px;"></div>
-              <div class="consumption-bar-night" style="height:${nightH}px;"></div>
-            </div>
-            <div class="consumption-bar-label">${esc(label)}</div>
-          </div>
-        `;
+      const auth = getSavedAuth();
+      if (!auth) {
+        chartEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть график.</div>';
+        if (summaryEl) summaryEl.textContent = "";
+        return;
       }
 
-      return `
-        <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч">
-          <div class="consumption-bar-val">${total}</div>
-          <div class="consumption-bar-fill" style="height:${totalH}px;"></div>
-          <div class="consumption-bar-label">${esc(label)}</div>
-        </div>
-      `;
-    }).join("");
+      try {
+        const res = await sendToScript({ type: "get_consumption", token: auth.token }, false);
 
-    const hasTwo = months.some(m => m.tariff === "two");
-    const legendHost = document.getElementById("consumptionLegend");
-    if (legendHost) {
-      legendHost.innerHTML = hasTwo ? `
-        <div class="consumption-legend">
-          <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-day"></span> День (Т1)</span>
-          <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-night"></span> Ночь (Т2)</span>
-        </div>
-      ` : "";
-    }
+        if (res.status !== "ok") {
+          chartEl.innerHTML = `<div class="history-empty">${esc(res.message || "Не удалось загрузить график.")}</div>`;
+          if (summaryEl) summaryEl.textContent = "";
+          return;
+        }
 
-    const total = months.reduce((s, m) => s + (m.consumed || 0), 0);
-    const avg = total / months.length;
-    if (summaryEl) {
-      summaryEl.textContent = `Всего за ${months.length} мес.: ${total.toFixed(1)} кВт·ч · В среднем: ${avg.toFixed(1)} кВт·ч/мес.`;
+        if (!Array.isArray(res.months) || !res.months.length) {
+          chartEl.innerHTML = '<div class="history-empty">Пока нет данных для графика.</div>';
+          if (summaryEl) summaryEl.textContent = "";
+          return;
+        }
+
+        const months = res.months;
+        const maxVal = Math.max.apply(null, months.map(m => m.consumed || 0)) || 1;
+        const monthNames = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+
+        const hasAnyConsumption = months.some(m => (m.consumed || 0) > 0);
+
+        chartEl.innerHTML = months.map(m => {
+          const parts = m.month.split("-");
+          const y = parts[0], mm = parts[1];
+          const label = monthNames[parseInt(mm, 10) - 1] + " " + y.slice(2);
+          const total = m.consumed || 0;
+          const totalH = Math.max(4, Math.round((total / maxVal) * 140));
+
+          if (m.tariff === "two") {
+            const day = m.dayConsumed || 0;
+            const night = m.nightConsumed || 0;
+            const dayH = total > 0 ? Math.round(totalH * (day / total)) : 0;
+            const nightH = totalH - dayH;
+            return `
+              <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч (день ${day}, ночь ${night})">
+                <div class="consumption-bar-val">${total}</div>
+                <div class="consumption-bar-stack" style="height:${totalH}px;">
+                  <div class="consumption-bar-day" style="height:${dayH}px;"></div>
+                  <div class="consumption-bar-night" style="height:${nightH}px;"></div>
+                </div>
+                <div class="consumption-bar-label">${esc(label)}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="consumption-bar" title="${esc(m.month)}: ${total} кВт·ч">
+              <div class="consumption-bar-val">${total}</div>
+              <div class="consumption-bar-fill" style="height:${totalH}px;"></div>
+              <div class="consumption-bar-label">${esc(label)}</div>
+            </div>
+          `;
+        }).join("");
+
+        const hasTwo = months.some(m => m.tariff === "two");
+        const legendHost = document.getElementById("consumptionLegend");
+        if (legendHost) {
+          legendHost.innerHTML = hasTwo ? `
+            <div class="consumption-legend">
+              <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-day"></span> День (Т1)</span>
+              <span class="consumption-legend-item"><span class="consumption-legend-swatch consumption-bar-night"></span> Ночь (Т2)</span>
+            </div>
+          ` : "";
+        }
+
+        const total = months.reduce((s, m) => s + (m.consumed || 0), 0);
+        const avg = total / months.length;
+        if (summaryEl) {
+          if (!hasAnyConsumption) {
+            summaryEl.textContent = "Пока нет расхода за выбранные месяцы.";
+          } else {
+            summaryEl.textContent = `Всего за ${months.length} мес.: ${total.toFixed(1)} кВт·ч · В среднем: ${avg.toFixed(1)} кВт·ч/мес.`;
+          }
+        }
+      } catch (err) {
+        chartEl.innerHTML = '<div class="history-empty">Не удалось загрузить график.</div>';
+      }
     }
-  } catch (err) {
-    chartEl.innerHTML = '<div class="history-empty">Не удалось загрузить график.</div>';
-  }
-}
 
     // ========== ДОКУМЕНТЫ ==========
     let allDocsData = [];
@@ -2712,8 +2741,9 @@
 
     async function openProtectedDoc(fileId, btnEl) {
       const auth = getSavedAuth();
+
       if (!auth) {
-        switchMainTab("cabinet");
+        openDocLoginModal(fileId, btnEl);
         return;
       }
 
@@ -2735,6 +2765,13 @@
           else window.location.href = res.url;
         } else {
           if (popup) popup.close();
+
+          if (res && res.message && /сессия|войдите/i.test(res.message)) {
+            try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
+            openDocLoginModal(fileId, btnEl);
+            return;
+          }
+
           alertModal((res && res.message) || "Доступ запрещён. Проверьте вход в кабинет садовода.", "Доступ запрещён");
         }
       } catch (e) {
@@ -2757,7 +2794,10 @@
 
       if (docsSearchQuery) {
         const q = docsSearchQuery.toLowerCase();
-        filtered = filtered.filter(d => String(d.name).toLowerCase().includes(q));
+        filtered = filtered.filter(d =>
+          String(d.name).toLowerCase().includes(q) ||
+          String(d.category || "").toLowerCase().includes(q)
+        );
       }
 
       if (!filtered.length) {
@@ -2779,9 +2819,9 @@
         if (!doc.restricted) {
           actionHtml = `<a href="${esc(doc.url)}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">Открыть / Скачать</a>`;
         } else if (isLocked) {
-          actionHtml = `<button type="button" class="btn btn-secondary" onclick="switchMainTab('cabinet')" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">🔒 Войти для просмотра</button>`;
+          actionHtml = `<button type="button" class="btn btn-secondary js-open-doc" data-doc-id="${esc(doc.id)}" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap;">🔒 Войти для просмотра</button>`;
         } else {
-          actionHtml = `<button type="button" class="btn btn-primary" onclick="openProtectedDoc('${esc(doc.id)}', this)" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap; background-color: #2e6f40; border-color: #2e6f40;">Открыть документ</button>`;
+          actionHtml = `<button type="button" class="btn btn-primary js-open-doc" data-doc-id="${esc(doc.id)}" style="padding: 8px 14px; font-size: 0.9rem; white-space: nowrap; background-color: #2e6f40; border-color: #2e6f40;">Открыть документ</button>`;
         }
 
         return `
@@ -2794,6 +2834,12 @@
           </div>
         `;
       }).join("");
+
+      listEl.querySelectorAll(".js-open-doc").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openProtectedDoc(btn.dataset.docId, btn);
+        });
+      });
     }
 
     const docsSearchInput = document.getElementById("docsSearchInput");
@@ -2803,6 +2849,84 @@
         renderDocsList();
       });
     }
+
+    // ========== МОДАЛЬНЫЙ ВХОД ДЛЯ ЗАКРЫТЫХ ДОКУМЕНТОВ ==========
+    const docLoginOverlay = document.getElementById("docLoginOverlay");
+    const docLoginForm = document.getElementById("docLoginForm");
+    const docLoginPlot = document.getElementById("docLoginPlot");
+    const docLoginCode = document.getElementById("docLoginCode");
+    const docLoginStatus = document.getElementById("docLoginStatus");
+    const docLoginCancel = document.getElementById("docLoginCancel");
+    const docLoginSubmit = document.getElementById("docLoginSubmit");
+
+    let pendingDocFileId = null;
+    let pendingDocBtn = null;
+
+    function openDocLoginModal(fileId, btnEl) {
+      pendingDocFileId = fileId;
+      pendingDocBtn = btnEl || null;
+      docLoginPlot.value = "";
+      docLoginCode.value = "";
+      docLoginStatus.className = "status-msg";
+      docLoginStatus.textContent = "";
+      docLoginOverlay.style.display = "flex";
+      setTimeout(() => docLoginPlot.focus(), 50);
+    }
+
+    function closeDocLoginModal() {
+      docLoginOverlay.style.display = "none";
+      pendingDocFileId = null;
+      pendingDocBtn = null;
+    }
+
+    docLoginCancel.addEventListener("click", closeDocLoginModal);
+    docLoginOverlay.addEventListener("click", (e) => {
+      if (e.target === docLoginOverlay) closeDocLoginModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (docLoginOverlay.style.display === "flex" && e.key === "Escape") {
+        closeDocLoginModal();
+      }
+    });
+
+    docLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const plot = docLoginPlot.value.trim();
+      const code = docLoginCode.value.trim();
+
+      if (!plot || !code) {
+        docLoginStatus.className = "status-msg err";
+        docLoginStatus.textContent = "Введите номер участка и код доступа.";
+        return;
+      }
+
+      docLoginSubmit.disabled = true;
+      docLoginStatus.className = "status-msg loading";
+      docLoginStatus.textContent = "Проверяем участок в реестре...";
+
+      try {
+        const loginRes = await sendToScript({ type: "login", plot, code }, false);
+
+        if (loginRes.status !== "ok" || !loginRes.token) {
+          docLoginStatus.className = "status-msg err";
+          docLoginStatus.textContent = loginRes.message || "Неверный номер участка или код доступа.";
+          return;
+        }
+
+        saveAuth(loginRes.plot || plot, loginRes.token);
+        updatePlotLabels(loginRes.plot || plot);
+
+        const fileId = pendingDocFileId;
+        const btnEl = pendingDocBtn;
+        closeDocLoginModal();
+
+        if (fileId) {
+          openProtectedDoc(fileId, btnEl || { textContent: "", disabled: false });
+        }
+      } finally {
+        docLoginSubmit.disabled = false;
+      }
+    });
 
     // ========== ФОН ==========
     async function loadBackgroundFromDrive() {
@@ -3033,15 +3157,21 @@
       const singleFilled = document.getElementById("currSingle")?.value.trim();
       const t1Filled = document.getElementById("currT1")?.value.trim();
       const t2Filled = document.getElementById("currT2")?.value.trim();
+      const prevFilled =
+        document.getElementById("prevSingle")?.value.trim() ||
+        document.getElementById("prevT1")?.value.trim() ||
+        document.getElementById("prevT2")?.value.trim();
 
-      if (singleFilled || t1Filled || t2Filled) {
+      if (singleFilled || t1Filled || t2Filled || prevFilled) {
         e.preventDefault();
         e.returnValue = "";
       }
     });
 
     // ========== СТАРТ ==========
+    window.__galleryLoaded = true;
     loadGallery();
+    window.__docsLoaded = true;
     loadDocsFromDrive();
     loadBackgroundFromDrive();
     checkCabinetAccess();
