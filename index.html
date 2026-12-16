@@ -884,6 +884,43 @@
       border-radius: 4px;
       display: inline-block;
     }
+
+    /* Взносы */
+    .fees-wrap {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .fee-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .fee-face {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fee-main { min-width: 0; }
+    .fee-title { font-weight: 700; font-size: 0.98rem; }
+    .fee-lines { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+    .fee-lines span { display: inline-block; margin-right: 12px; }
+    .fee-side { text-align: right; font-size: 0.9rem; }
+    .fee-paid { color: var(--green); font-weight: 600; }
+    .fee-due { color: #a50e0e; font-weight: 700; }
+    .fee-ok { color: var(--green); font-weight: 700; }
+    .fee-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -896,6 +933,7 @@
         <button type="button" class="main-tab-btn active" id="navTabPublic">Главная</button>
         <button type="button" class="main-tab-btn" id="navTabNews">Новости</button>
         <button type="button" class="main-tab-btn" id="navTabDocs">Документы</button>
+        <button type="button" class="main-tab-btn" id="navTabFees">Взносы</button>
         <button type="button" class="main-tab-btn" id="navTabPhoto">Фото</button>
         <button type="button" class="main-tab-btn" id="navTabCabinet">Кабинет садовода</button>
       </div>
@@ -909,6 +947,7 @@
 
       <nav class="nav-links" id="cabinetSubNav" style="display: none;">
         <a href="#tariffs">Тарифы</a>
+        <a href="#fees-cabinet">Взносы</a>
         <a href="#meters">Счётчики</a>
         <a href="#consumptionSection">Потребление</a>
         <a href="#appeals">Обращения</a>
@@ -1308,6 +1347,7 @@
       </section>
     </div>
 
+    <!-- ВКЛАДКА: ДОКУМЕНТЫ -->
     <div id="docsView" style="display: none;">
       <section>
         <div class="container">
@@ -1332,6 +1372,36 @@
       </section>
     </div>
 
+    <!-- ВКЛАДКА: ВЗНОСЫ -->
+    <div id="feesView" style="display: none;">
+      <section id="fees-public">
+        <div class="container">
+          <div class="card">
+            <h2>Взносы 2027</h2>
+ <!--              <p class="section-sub">
+              Срок оплаты: 1-я половина членских взносов — до <strong>01.04.2027</strong>,
+              2-я половина — до <strong>15.07.2027</strong>.-->
+            </p>
+            <div class="notice" style="margin-bottom: 18px;">
+              <strong>Решение общего собрания членов СНТ «Высотка» от 29 августа 2026 года (протокол № 3):</strong><br>
+              установлен размер членского взноса на 2027 год — <strong>9 500 ₽</strong>
+              (для отдельных участков — <strong>8 000 ₽</strong>).<br>
+              Оплата 1-й половины — до <strong>01.04.2027</strong>, 2-й половины — до <strong>15.07.2027</strong>.
+             </div>
+            <div id="feesPublicList" class="fees-wrap">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+            <div class="fee-note">
+              🟢 — членские оплачены полностью · 🟡 — оплачено частично · 🔴 — оплаты не было
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ВКЛАДКА: ФОТО -->
     <div id="photoView" style="display: none;">
       <section id="gallery">
         <div class="container">
@@ -1351,6 +1421,7 @@
       </section>
     </div>
 
+    <!-- ВКЛАДКА: КАБИНЕТ -->
     <div id="cabinetView" style="display: none;">
       <section id="authGate">
         <div class="container">
@@ -1424,6 +1495,25 @@
               <div class="notice">
                 <strong>Справочно:</strong> базовые ставки утверждены Распоряжением Комитета по ценам и тарифам Московской области от 29.12.2025 № 396-Р (с учётом НДС).<br>
                 <strong>Как формируется итоговый тариф в СНТ:</strong> к базовой ставке поставщика добавляется <strong>1% + 10 копеек за каждый кВт·ч</strong> на компенсацию технологических потерь электроэнергии во внутренних сетях и трансформаторе СНТ (согласно решению общего собрания).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="fees-cabinet">
+          <div class="container">
+            <div class="card">
+              <h2>Взносы 2027 · Участок №<span id="feesPlotLabel"></span></h2>
+                <p class="section-sub">
+ <!--              Ваши начисления, оплаты и остаток. Сроки: 1-я половина — до <strong>01.04.2027</strong>, 2-я — до <strong>15.07.2027</strong>. -->
+              </p>
+              <div class="notice" style="margin-bottom: 18px;">
+                <strong>Решение общего собрания членов СНТ «Высотка» от 29 августа 2026 года (протокол № 3):</strong><br>
+                размер членского взноса на 2027 год — <strong>9 500 ₽</strong>
+                (для отдельных участков — <strong>8 000 ₽</strong>).
+              </div>
+              <div id="feesCabinetList" class="fees-wrap">
+                <div class="history-empty">Войдите в кабинет, чтобы увидеть свои взносы.</div>
               </div>
             </div>
           </div>
@@ -1594,6 +1684,7 @@
       </div>
     </div>
 
+    <!-- ВКЛАДКА: НОВОСТИ -->
     <div id="newsView" style="display: none;">
       <section id="water">
         <div class="container">
@@ -1711,7 +1802,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно входа для открытия закрытого документа -->
   <div id="docLoginOverlay" class="snt-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="docLoginTitle">
     <div class="snt-modal">
       <h3 id="docLoginTitle">Вход для членов СНТ</h3>
@@ -1807,12 +1897,14 @@
     const navTabCabinet = document.getElementById("navTabCabinet");
     const navTabNews = document.getElementById("navTabNews");
     const navTabDocs = document.getElementById("navTabDocs");
+    const navTabFees = document.getElementById("navTabFees");
     const navTabPhoto = document.getElementById("navTabPhoto");
 
     const publicView = document.getElementById("publicView");
     const cabinetView = document.getElementById("cabinetView");
     const newsView = document.getElementById("newsView");
     const docsView = document.getElementById("docsView");
+    const feesView = document.getElementById("feesView");
     const photoView = document.getElementById("photoView");
 
     const publicSubNav = document.getElementById("publicSubNav");
@@ -1822,10 +1914,10 @@
     function switchMainTab(tab) {
       try { sessionStorage.setItem("snt_active_tab", tab); } catch (e) {}
 
-      [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabPhoto].forEach((btn) => {
+      [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabFees, navTabPhoto].forEach((btn) => {
         if (btn) btn.classList.remove("active");
       });
-      [publicView, cabinetView, newsView, docsView, photoView].forEach((view) => {
+      [publicView, cabinetView, newsView, docsView, feesView, photoView].forEach((view) => {
         if (view) view.style.display = "none";
       });
       [publicSubNav, cabinetSubNav, newsSubNav].forEach((sub) => {
@@ -1846,6 +1938,13 @@
         if (typeof loadDocsFromDrive === "function" && !window.__docsLoaded) {
           window.__docsLoaded = true;
           loadDocsFromDrive();
+        }
+      } else if (tab === "fees") {
+        navTabFees.classList.add("active");
+        feesView.style.display = "block";
+        if (typeof loadFeesPublic === "function" && !window.__feesPublicLoaded) {
+          window.__feesPublicLoaded = true;
+          loadFeesPublic();
         }
       } else if (tab === "photo") {
         navTabPhoto.classList.add("active");
@@ -1887,6 +1986,7 @@
     navTabCabinet.addEventListener("click", () => switchMainTab("cabinet"));
     navTabNews.addEventListener("click", () => switchMainTab("news"));
     navTabDocs.addEventListener("click", () => switchMainTab("docs"));
+    navTabFees.addEventListener("click", () => switchMainTab("fees"));
     navTabPhoto.addEventListener("click", () => switchMainTab("photo"));
 
     document.getElementById("brandHomeBtn").addEventListener("click", (e) => {
@@ -1934,7 +2034,6 @@
       } catch (e) {}
       clearTimeout(inactivityTimer);
 
-      // Сброс тарифа и полей
       currentTariff = "single";
       if (typeof setTariff === "function") setTariff("single");
       ["prevSingle", "currSingle", "prevT1", "currT1", "prevT2", "currT2"].forEach(id => {
@@ -1943,6 +2042,8 @@
       });
       const calcBox = document.getElementById("meterCalcBox");
       if (calcBox) calcBox.style.display = "none";
+      const feesEl = document.getElementById("feesCabinetList");
+      if (feesEl) feesEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть свои взносы.</div>';
       const mStatus = document.getElementById("meterStatus");
       if (mStatus) mStatus.className = "status-msg";
       const aStatus = document.getElementById("appealStatus");
@@ -1983,6 +2084,7 @@
         resetInactivityTimer();
         if (typeof renderDocsList === "function") renderDocsList();
         if (typeof loadConsumption === "function") loadConsumption();
+        if (typeof loadFeesForPlot === "function") loadFeesForPlot();
         return;
       }
       authGate.style.display = "block";
@@ -2685,6 +2787,165 @@
         }
       } catch (err) {
         chartEl.innerHTML = '<div class="history-empty">Не удалось загрузить график.</div>';
+      }
+    }
+
+    // ========== ВЗНОСЫ ==========
+    function feeFaceSvg(status) {
+	      if (status === "warn") {
+        return `<svg viewBox="0 0 28 28" width="34" height="34" aria-label="Нет начислений">
+          <circle cx="14" cy="14" r="13" fill="#b0b7bf"/>
+          <rect x="12.5" y="6" width="3" height="10" rx="1.5" fill="#fff"/>
+          <circle cx="14" cy="20" r="1.7" fill="#fff"/>
+        </svg>`;
+      }
+      if (status === "green") {
+        return `<svg viewBox="0 0 28 28" width="34" height="34" aria-label="Оплачено">
+          <circle cx="14" cy="14" r="13" fill="#43a047"/>
+          <circle cx="9" cy="11" r="1.6" fill="#fff"/>
+          <circle cx="19" cy="11" r="1.6" fill="#fff"/>
+          <path d="M9 18 Q14 22 19 18" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (status === "yellow") {
+        return `<svg viewBox="0 0 28 28" width="34" height="34" aria-label="Частично">
+          <circle cx="14" cy="14" r="13" fill="#fbc02d"/>
+          <circle cx="9" cy="11" r="1.6" fill="#333"/>
+          <circle cx="19" cy="11" r="1.6" fill="#333"/>
+          <path d="M9 19 Q14 17 19 19" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 28 28" width="34" height="34" aria-label="Нет оплаты">
+        <circle cx="14" cy="14" r="13" fill="#e53935"/>
+        <circle cx="9" cy="11" r="1.6" fill="#fff"/>
+        <circle cx="19" cy="11" r="1.6" fill="#fff"/>
+        <path d="M9 19 Q14 14 19 19" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    async function loadFeesPublic() {
+      const listEl = document.getElementById("feesPublicList");
+      if (!listEl) return;
+
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=fees_public");
+        const data = await res.json();
+
+        if (data.status !== "ok" || !Array.isArray(data.rows) || !data.rows.length) {
+          listEl.innerHTML = '<div class="history-empty">Пока нет данных по взносам.</div>';
+          return;
+        }
+
+        listEl.innerHTML = data.rows.map(r => {
+          const hasTarget = (r.target || 0) > 0;
+          return `
+            <div class="fee-row">
+              <div class="fee-face">${feeFaceSvg(r.status)}</div>
+              <div class="fee-main">
+                <div class="fee-title">№${esc(r.plot)}</div>
+                <div class="fee-lines">
+                  <span>Членские: <strong>${r.memberYear} ₽</strong></span>
+                  ${r.paidMember > 0 ? `<span>оплачено: ${r.paidMember} ₽</span>` : ""}
+                  ${hasTarget ? `<span>Целевые: ${r.target} ₽ (оплачено ${r.targetPaid} ₽)</span>` : ""}
+                </div>
+              </div>
+               <div class="fee-side">
+                ${r.status === "warn"
+                  ? `<div class="fee-ok" style="color: var(--muted);">нет начислений</div>`
+                  : `${r.paidMember > 0 ? `<div class="fee-paid">уже оплачено: ${r.paidMember} ₽</div>` : ""}
+                     ${r.rest > 0
+                       ? `<div class="fee-due">к оплате: ${r.rest} ₽</div>`
+                       : `<div class="fee-ok">оплачено</div>`}`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        listEl.innerHTML = '<div class="history-empty">Не удалось загрузить данные по взносам.</div>';
+      }
+    }
+
+    async function loadFeesForPlot() {
+      const listEl = document.getElementById("feesCabinetList");
+      if (!listEl) return;
+
+      const auth = getSavedAuth();
+      if (!auth) {
+        listEl.innerHTML = '<div class="history-empty">Войдите в кабинет, чтобы увидеть свои взносы.</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=fees_plot&plot=" + encodeURIComponent(auth.plot));
+        const data = await res.json();
+
+        if (data.status !== "ok" || !data.row) {
+          listEl.innerHTML = `<div class="history-empty">${esc(data.message || "Участок не найден.")}</div>`;
+          return;
+        }
+
+        const r = data.row;
+        const totalTarget = r.target || 0;
+        const totalCable = r.cable || 0;
+
+        listEl.innerHTML = `
+          <div class="fee-row">
+            <div class="fee-face">${feeFaceSvg(r.status)}</div>
+            <div class="fee-main">
+              <div class="fee-title">Членские взносы 2027</div>
+              <div class="fee-lines">
+                <span>Начислено: <strong>${r.memberYear} ₽</strong></span>
+                <span>Оплачено 1 пол: ${r.paid1} ₽</span>
+                <span>Оплачено 2 пол: ${r.paid2} ₽</span>
+                ${r.debt > 0 ? `<span>Долги прошлых лет: ${r.debt} ₽</span>` : ""}
+              </div>
+            </div>
+             <div class="fee-side">
+              ${r.status === "warn"
+                ? `<div class="fee-ok" style="color: var(--muted);">нет начислений</div>`
+                : `<div class="fee-paid">уже оплачено: ${r.paidMember} ₽</div>
+                   ${r.rest > 0
+                     ? `<div class="fee-due">к оплате: ${r.rest} ₽</div>`
+                     : `<div class="fee-ok">оплачено</div>`}`}
+            </div>
+          </div>
+
+          ${totalTarget > 0 ? `
+          <div class="fee-row">
+            <div class="fee-face">${feeFaceSvg(r.targetRest > 0 ? (r.targetPaid > 0 ? "yellow" : "red") : "green")}</div>
+            <div class="fee-main">
+              <div class="fee-title">Целевые взносы 2027</div>
+              <div class="fee-lines">
+                <span>Начислено: <strong>${r.target} ₽</strong></span>
+                <span>Оплачено: ${r.targetPaid} ₽</span>
+              </div>
+            </div>
+            <div class="fee-side">
+              ${r.targetRest > 0
+                ? `<div class="fee-due">к оплате: ${r.targetRest} ₽</div>`
+                : `<div class="fee-ok">оплачено</div>`}
+            </div>
+          </div>
+          ` : ""}
+
+          ${totalCable > 0 ? `
+          <div class="fee-row">
+            <div class="fee-face">${feeFaceSvg("yellow")}</div>
+            <div class="fee-main">
+              <div class="fee-title">Замена кабеля (предоплата)</div>
+              <div class="fee-lines">
+                <span>Начислено: <strong>${r.cable} ₽</strong></span>
+              </div>
+            </div>
+            <div class="fee-side"></div>
+          </div>
+          ` : ""}
+        `;
+
+        const label = document.getElementById("feesPlotLabel");
+        if (label) label.textContent = r.plot;
+      } catch (err) {
+        listEl.innerHTML = '<div class="history-empty">Не удалось загрузить данные по взносам.</div>';
       }
     }
 
