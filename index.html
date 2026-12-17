@@ -3026,18 +3026,34 @@
       const wind = cur.wind_speed_10m;
       const code = cur.weather_code;
 
-      const desc = {
-        0: "Ясно", 1: "Малооблачно", 2: "Облачно", 3: "Пасмурно",
-        45: "Туман", 48: "Изморозь",
-        51: "Морось", 53: "Морось", 55: "Морось",
-        61: "Дождь", 63: "Дождь", 65: "Сильный дождь",
-        71: "Снег", 73: "Снег", 75: "Сильный снег",
-        80: "Ливень", 81: "Ливень", 82: "Сильный ливень",
-        95: "Гроза", 96: "Гроза", 99: "Гроза"
-      }[code] || "—";
+      const map = {
+        0: { icon: "☀️", text: "Ясно" },
+        1: { icon: "🌤", text: "Малооблачно" },
+        2: { icon: "⛅", text: "Облачно" },
+        3: { icon: "☁️", text: "Пасмурно" },
+        45: { icon: "🌫", text: "Туман" },
+        48: { icon: "🌫", text: "Изморозь" },
+        51: { icon: "🌦", text: "Морось" },
+        53: { icon: "🌦", text: "Морось" },
+        55: { icon: "🌧", text: "Морось" },
+        61: { icon: "🌧", text: "Дождь" },
+        63: { icon: "🌧", text: "Дождь" },
+        65: { icon: "🌧", text: "Сильный дождь" },
+        71: { icon: "🌨", text: "Снег" },
+        73: { icon: "🌨", text: "Снег" },
+        75: { icon: "❄️", text: "Сильный снег" },
+        80: { icon: "🌦", text: "Ливень" },
+        81: { icon: "🌦", text: "Ливень" },
+        82: { icon: "⛈", text: "Сильный ливень" },
+        95: { icon: "⛈", text: "Гроза" },
+        96: { icon: "⛈", text: "Гроза" },
+        99: { icon: "⛈", text: "Гроза" }
+      };
+
+      const w = map[code] || { icon: "🌡", text: "—" };
 
       document.getElementById("weatherTemp").textContent = temp + "°C";
-      document.getElementById("weatherDesc").textContent = desc;
+      document.getElementById("weatherDesc").textContent = w.icon + " " + w.text;
       document.getElementById("weatherMeta").textContent =
         `Ветер: ${wind} м/с · Обновлено: ${new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`;
     }
