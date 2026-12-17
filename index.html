@@ -185,7 +185,44 @@
       max-width: 740px;
       margin: 0;
     }
-
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .hero-layout { grid-template-columns: 1fr; }
+    }
+    .weather-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .weather-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .weather-temp {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .weather-desc {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .weather-meta {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
     section { padding: 20px 0; }
 
     .card {
@@ -964,13 +1001,21 @@
     <div id="publicView">
       <section class="hero">
         <div class="container">
-          <div class="hero-box">
-            <span class="eyebrow">Московская область, Талдомский г.о., д. Растовцы</span>
-            <h1>СНТ «Высотка»</h1>
-            <p>Добро пожаловать домой — туда, где тишина леса, чистый воздух и добрые соседи. Здесь собрано всё для спокойной загородной жизни: удобный проезд, актуальные тарифы, передача показаний за пару кликов и прямая связь с правлением.</p>
-            <div class="btn-row" style="margin-top: 20px;">
-              <button type="button" class="btn btn-primary" id="heroGoCabinetBtn">Передать показания / Войти в кабинет</button>
+          <div class="hero-layout">
+            <div class="hero-box">
+              <span class="eyebrow">Московская область, Талдомский г.о., д. Растовцы</span>
+              <h1>СНТ «Высотка»</h1>
+              <p>Добро пожаловать домой — туда, где тишина леса, чистый воздух и добрые соседи. Здесь собрано всё для спокойной загородной жизни: удобный проезд, актуальные тарифы, передача показаний за пару кликов и прямая связь с правлением.</p>
+              <div class="btn-row" style="margin-top: 20px;">
+                <button type="button" class="btn btn-primary" id="heroGoCabinetBtn">Передать показания / Войти в кабинет</button>
+              </div>
             </div>
+            <aside class="weather-card" id="weatherCard">
+              <h3>Погода в Растовцах</h3>
+              <div class="weather-temp" id="weatherTemp">—</div>
+              <div class="weather-desc" id="weatherDesc">Загрузка…</div>
+              <div class="weather-meta" id="weatherMeta"></div>
+            </aside>
           </div>
         </div>
       </section>
@@ -2948,7 +2993,54 @@
         listEl.innerHTML = '<div class="history-empty">Не удалось загрузить данные по взносам.</div>';
       }
     }
+    // ========== ПОГОДА (Open-Meteo, без ключа) ==========
+    async function loadWeather() {
+      const card = document.getElementById("weatherCard");
+      if (!card) return;
 
+      const CACHE_KEY = "snt_weather_v1";
+      const LAT = 56.644176, LON = 37.628591;
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && cached.ts && (Date.now() - cached.ts) < 30 * 60 * 1000) {
+          renderWeather(cached.data);
+          return;
+        }
+
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms&timezone=Europe%2FMoscow`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !data.current) throw new Error("нет данных");
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        renderWeather(data);
+      } catch (err) {
+        document.getElementById("weatherDesc").textContent = "Не удалось загрузить погоду.";
+      }
+    }
+
+    function renderWeather(data) {
+      const cur = data.current;
+      const temp = Math.round(cur.temperature_2m);
+      const wind = cur.wind_speed_10m;
+      const code = cur.weather_code;
+
+      const desc = {
+        0: "Ясно", 1: "Малооблачно", 2: "Облачно", 3: "Пасмурно",
+        45: "Туман", 48: "Изморозь",
+        51: "Морось", 53: "Морось", 55: "Морось",
+        61: "Дождь", 63: "Дождь", 65: "Сильный дождь",
+        71: "Снег", 73: "Снег", 75: "Сильный снег",
+        80: "Ливень", 81: "Ливень", 82: "Сильный ливень",
+        95: "Гроза", 96: "Гроза", 99: "Гроза"
+      }[code] || "—";
+
+      document.getElementById("weatherTemp").textContent = temp + "°C";
+      document.getElementById("weatherDesc").textContent = desc;
+      document.getElementById("weatherMeta").textContent =
+        `Ветер: ${wind} м/с · Обновлено: ${new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`;
+    }
     // ========== ДОКУМЕНТЫ ==========
     let allDocsData = [];
     let currentDocCategory = "Все документы";
@@ -3432,6 +3524,7 @@
     // ========== СТАРТ ==========
     window.__galleryLoaded = true;
     loadGallery();
+	loadWeather();
     window.__docsLoaded = true;
     loadDocsFromDrive();
     loadBackgroundFromDrive();
