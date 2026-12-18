@@ -979,6 +979,65 @@
       font-weight: 500;
       color: #7f1d1d;
       margin-top: 6px;
+    }
+    /* Календарь садовода */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .cal-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(31, 36, 31, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 36, 31, 0.10);
+    }
+    .cal-card.current {
+      border: 2px solid var(--green);
+      background: linear-gradient(180deg, rgba(228, 239, 231, 0.95), rgba(255, 255, 255, 0.9));
+      box-shadow: 0 6px 18px rgba(44, 94, 59, 0.18);
+    }
+    .cal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cal-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--green);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cal-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .cal-card li {
+      margin-bottom: 4px;
+    }
+    .cal-card li:last-child {
+      margin-bottom: 0;
     }	
   </style>
 </head>
@@ -3618,6 +3677,46 @@
     window.__galleryLoaded = true;
     loadGallery();
 	loadWeather();
+    const GARDEN_CALENDAR = [
+      { month: "Январь", works: ["Посев перцев и баклажанов на рассаду (с досветкой)", "Проверка хранилищ овощей", "Планирование сезона, заказ семян"] },
+      { month: "Февраль", works: ["Посев томатов на рассаду", "Обновление побелки деревьев", "Проверка инвентаря"] },
+      { month: "Март", works: ["Посев капусты на рассаду", "Обработка теплиц", "Обрезка кустарников и деревьев"] },
+      { month: "Апрель", works: ["Деление многолетников", "Обработка от вредителей", "Проверка системы полива"] },
+      { month: "Май", works: ["Высадка рассады в грунт/теплицу", "Посадка картофеля", "Посадка деревьев и кустарников"] },
+      { month: "Июнь", works: ["Посев зелени, редиса", "Защита от вредителей", "Пасынкование томатов"] },
+      { month: "Июль", works: ["Сбор урожая ягод и ранних овощей", "Формирование растений", "Полив и подкормка"] },
+      { month: "Август", works: ["Уборка картофеля, лука", "Посев сидератов", "Посадка клубники"] },
+      { month: "Сентябрь", works: ["Уборка корнеплодов", "Посадка чеснока", "Посадка земляники"] },
+      { month: "Октябрь", works: ["Посадка тюльпанов, деревьев, кустарников", "Влагозарядный полив", "Уборка теплиц"] },
+      { month: "Ноябрь", works: ["Укрытие роз", "Подготовка к зиме", "Уборка инструмента"] },
+      { month: "Декабрь", works: ["Проверка хранилищ", "Планирование следующего сезона", "Заказ семян"] }
+    ];
+
+    const MONTH_INDEX = {
+      "Январь": 0, "Февраль": 1, "Март": 2, "Апрель": 3, "Май": 4, "Июнь": 5,
+      "Июль": 6, "Август": 7, "Сентябрь": 8, "Октябрь": 9, "Ноябрь": 10, "Декабрь": 11
+    };
+
+    function loadCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      if (!grid) return;
+
+      const currentMonth = new Date().getMonth();
+
+      grid.innerHTML = GARDEN_CALENDAR.map(item => {
+        const isCurrent = MONTH_INDEX[item.month] === currentMonth;
+        const works = item.works.map(w => `<li>${esc(w)}</li>`).join("");
+        return `
+          <div class="cal-card ${isCurrent ? "current" : ""}">
+            <div class="cal-title">
+              <span>${esc(item.month)}</span>
+              ${isCurrent ? `<span class="cal-badge">сейчас</span>` : ""}
+            </div>
+            <ul>${works}</ul>
+          </div>
+        `;
+      }).join("");
+    }	
     window.__docsLoaded = true;
     loadDocsFromDrive();
     loadBackgroundFromDrive();
