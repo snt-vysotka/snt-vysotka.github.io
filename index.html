@@ -958,6 +958,28 @@
       color: var(--muted);
       margin-top: 8px;
     }
+    .debt-banner {
+      background: #fde8e8;
+      border: 2px solid #e53935;
+      color: #7f1d1d;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 12px;
+      box-shadow: 0 4px 14px rgba(229, 57, 53, 0.25);
+    }
+    .debt-banner strong {
+      font-weight: 800;
+      color: #b91c1c;
+    }
+    .debt-banner-sub {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #7f1d1d;
+      margin-top: 6px;
+    }	
   </style>
 </head>
 <body>
@@ -969,8 +991,9 @@
       <div class="main-tabs" role="tablist">
         <button type="button" class="main-tab-btn active" id="navTabPublic">Главная</button>
         <button type="button" class="main-tab-btn" id="navTabNews">Новости</button>
-        <button type="button" class="main-tab-btn" id="navTabDocs">Документы</button>
+         <button type="button" class="main-tab-btn" id="navTabDocs">Документы</button>
         <button type="button" class="main-tab-btn" id="navTabFees">Взносы</button>
+        <button type="button" class="main-tab-btn" id="navTabCalendar">Календарь</button>
         <button type="button" class="main-tab-btn" id="navTabPhoto">Фото</button>
         <button type="button" class="main-tab-btn" id="navTabCabinet">Кабинет садовода</button>
       </div>
@@ -1445,7 +1468,24 @@
         </div>
       </section>
     </div>
-
+    <!-- ВКЛАДКА: КАЛЕНДАРЬ САДОВОДА -->
+    <div id="calendarView" style="display: none;">
+      <section id="calendar">
+        <div class="container">
+          <div class="card">
+            <h2>Календарь садовода</h2>
+            <p class="section-sub">
+              Основные работы по месяцам для средней полосы. Ориентир — не приговор: погода может сдвигать сроки.
+            </p>
+            <div id="calendarGrid" class="calendar-grid">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
     <!-- ВКЛАДКА: ФОТО -->
     <div id="photoView" style="display: none;">
       <section id="gallery">
@@ -1514,7 +1554,17 @@
             </div>
           </div>
         </div>
-
+         <div class="container">
+          <div id="cabinetDebtBanner" class="debt-banner" style="display: none;">
+            <strong>⚠️ У вас есть задолженность по взносам:</strong>
+            <span id="cabinetDebtText"></span>
+            <span class="debt-banner-sub">
+              Сроки: 1-я половина — до <strong>01.04.2027</strong>, 2-я — до <strong>15.07.2027</strong>.
+              Оплатить можно по QR-коду в разделе «Реквизиты».
+            </span>
+          </div>
+        </div>
+		
         <section id="tariffs">
           <div class="container">
             <div class="card">
@@ -1944,14 +1994,14 @@
     const navTabDocs = document.getElementById("navTabDocs");
     const navTabFees = document.getElementById("navTabFees");
     const navTabPhoto = document.getElementById("navTabPhoto");
-
+    const navTabCalendar = document.getElementById("navTabCalendar");
     const publicView = document.getElementById("publicView");
     const cabinetView = document.getElementById("cabinetView");
     const newsView = document.getElementById("newsView");
     const docsView = document.getElementById("docsView");
     const feesView = document.getElementById("feesView");
     const photoView = document.getElementById("photoView");
-
+    const calendarView = document.getElementById("calendarView");
     const publicSubNav = document.getElementById("publicSubNav");
     const cabinetSubNav = document.getElementById("cabinetSubNav");
     const newsSubNav = document.getElementById("newsSubNav");
@@ -1959,10 +2009,10 @@
     function switchMainTab(tab) {
       try { sessionStorage.setItem("snt_active_tab", tab); } catch (e) {}
 
-      [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabFees, navTabPhoto].forEach((btn) => {
+      [navTabPublic, navTabCabinet, navTabNews, navTabDocs, navTabFees, navTabCalendar, navTabPhoto].forEach((btn) => {
         if (btn) btn.classList.remove("active");
       });
-      [publicView, cabinetView, newsView, docsView, feesView, photoView].forEach((view) => {
+       [publicView, cabinetView, newsView, docsView, feesView, calendarView, photoView].forEach((view) => {
         if (view) view.style.display = "none";
       });
       [publicSubNav, cabinetSubNav, newsSubNav].forEach((sub) => {
@@ -1991,6 +2041,14 @@
           window.__feesPublicLoaded = true;
           loadFeesPublic();
         }
+      } else if (tab === "calendar") {
+        navTabCalendar.classList.add("active");
+        calendarView.style.display = "block";
+        if (typeof loadCalendar === "function" && !window.__calendarLoaded) {
+          window.__calendarLoaded = true;
+          loadCalendar();
+        }
+	
       } else if (tab === "photo") {
         navTabPhoto.classList.add("active");
         photoView.style.display = "block";
@@ -2032,6 +2090,7 @@
     navTabNews.addEventListener("click", () => switchMainTab("news"));
     navTabDocs.addEventListener("click", () => switchMainTab("docs"));
     navTabFees.addEventListener("click", () => switchMainTab("fees"));
+    navTabCalendar.addEventListener("click", () => switchMainTab("calendar"));
     navTabPhoto.addEventListener("click", () => switchMainTab("photo"));
 
     document.getElementById("brandHomeBtn").addEventListener("click", (e) => {
@@ -2093,7 +2152,8 @@
       if (mStatus) mStatus.className = "status-msg";
       const aStatus = document.getElementById("appealStatus");
       if (aStatus) aStatus.className = "status-msg";
-
+      const debtBanner = document.getElementById("cabinetDebtBanner");
+      if (debtBanner) debtBanner.style.display = "none";
       checkCabinetAccess();
 
       if (reasonMessage) alertModal(reasonMessage, "Сессия завершена");
@@ -2986,13 +3046,30 @@
           </div>
           ` : ""}
         `;
-
+         const banner = document.getElementById("cabinetDebtBanner");
+        const bannerText = document.getElementById("cabinetDebtText");
+        if (banner && bannerText) {
+          const memberDebt = (r.rest || 0) > 0 ? (r.rest || 0) : 0;
+          const targetDebt = (r.targetRest || 0) > 0 ? (r.targetRest || 0) : 0;
+          const totalDebt = memberDebt + targetDebt;
+          if (totalDebt > 0) {
+            let parts = [];
+            if (memberDebt > 0) parts.push(`членские — ${memberDebt} ₽`);
+            if (targetDebt > 0) parts.push(`целевые — ${targetDebt} ₽`);
+            bannerText.textContent = parts.join(", ") + `. Всего: ${totalDebt} ₽.`;
+            banner.style.display = "block";
+          } else {
+            banner.style.display = "none";
+            bannerText.textContent = "";
+          }
+        }
         const label = document.getElementById("feesPlotLabel");
         if (label) label.textContent = r.plot;
       } catch (err) {
         listEl.innerHTML = '<div class="history-empty">Не удалось загрузить данные по взносам.</div>';
       }
     }
+	
     // ========== ПОГОДА (Open-Meteo, без ключа) ==========
     async function loadWeather() {
       const card = document.getElementById("weatherCard");
